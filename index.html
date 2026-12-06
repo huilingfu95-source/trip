@@ -315,6 +315,8 @@ nav.tabs a{font-size:.74rem}
 .mapwrap{position:relative}
 .mapbox.closed .mapwrap{display:none}
 #dayMap{height:400px}
+#volMap{height:380px;background:#dfe9f1}
+#vgfab{top:12px}
 .mapsearch{position:absolute;top:10px;left:10px;right:10px;z-index:600}
 .mapsearch input{width:100%;border:0;border-radius:999px;padding:12px 18px;font:500 .95rem var(--fun);background:#fff;color:#0F2A3F;box-shadow:0 4px 16px rgba(0,0,0,.18);-webkit-appearance:none;appearance:none}
 .mapsearch input:focus{outline:2px solid var(--gold)}
@@ -365,7 +367,7 @@ nav.tabs a{font-size:.74rem}
 
 <main class="sheet" id="sheet"><div class="wrap">
   <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div class="mapwrap"><div id="dayMap"></div><div class="mapsearch"><input id="mapQ" type="search" autocomplete="off" enterkeyhint="search"><div class="sug" id="mapSug"></div></div><a class="gfab" id="gfab" target="_blank" rel="noopener"></a><div class="pickcard" id="pickCard" hidden></div></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
-  <section class="view" id="view-volcano"></section>
+  <section class="view" id="view-volcano"><div id="volHead"></div><div class="mapbox"><div class="mapwrap"><div id="volMap"></div><a class="gfab" id="vgfab" target="_blank" rel="noopener"></a></div><div class="mapbar" id="volBar"></div></div><div id="volBody"></div></section>
   <section class="view" id="view-food"></section>
   <section class="view" id="view-notes">
     <h2 class="title" data-i="notesT"></h2>
@@ -429,7 +431,7 @@ const UI={
   v18:"预计 12/18 喷发：落地取车后可以直接开去火山公园（约 2.5 小时），看完再回 Kona。行程没有自动改。",
   vManual:"你选择了保持原计划。",vKeep:"保持原计划",vApply:"按喷发预测调整",vRaw:"USGS 原文（英文）",vUpd:(n,f)=>`通报 ${n} · 读取于 ${f}`,
   movedTip:o=>`这天的行程从 12/${o} 换过来（火山调整）。`,
-  mapShow:"展开地图",mapHide:"收起地图",mapClosed:"地图已收起",mapHint:"点地图任意位置，可以把那里加进行程。",mapDrive:(km,t)=>`开车约 ${km} 公里 · 约 ${t}（不含停留）`,mapLoading:"正在计算路线…",mapRouteFail:"路线暂时算不出来，虚线只表示顺序。",mapNoCar:"欧胡岛没车：虚线只表示游览顺序。",mapNoCarShort:"欧胡岛虚线只表示顺序",mapEmpty:"这天没有可以显示在地图上的点。",mapFail:"地图加载失败，请检查网络。",addHere:"＋ 把这里加进行程",fSearch:"地点：搜索，或在下面地图上点一下",fSearchBtn:"搜索",fPickHint:"还没选位置：在地图上点一下，或者搜索。",fPos:"已选位置",fAfter:"放在哪一站后面",fEnd:"当天最后",noResults:"没找到，换个关键词，或直接在地图上点。",hotelStart:"酒店（出发）",hotelBack:"酒店（回程）",mapQ:"🔍 搜索地点，或直接点地图",mapQAfter:n=>`🔍 搜索或点地图：加在「${n}」之后`,gOpen:"Google 地图 ↗",pkLoading:"正在找这里是哪儿…",pkHere:"地图上选的位置",pkNear:"附近还有：",pkAdd:"加入行程",pkG:"在 Google 地图看",pkAfter:"放在",pkAfter2:"之后",gPlace:"Google 地图",alertT:"喷发提醒推送",alertL:t=>`每 12 小时在后台查一次 USGS，不用打开网页。有新的喷发预测或正在喷发，会推送到手机：装免费的 ntfy App，订阅主题 ${t}。`,alertOpen:"在网页上订阅"},
+  mapShow:"展开地图",mapHide:"收起地图",mapClosed:"地图已收起",mapHint:"点地图任意位置，可以把那里加进行程。",mapDrive:(km,t)=>`开车约 ${km} 公里 · 约 ${t}（不含停留）`,mapLoading:"正在计算路线…",mapRouteFail:"路线暂时算不出来，虚线只表示顺序。",mapNoCar:"欧胡岛没车：虚线只表示游览顺序。",mapNoCarShort:"欧胡岛虚线只表示顺序",mapEmpty:"这天没有可以显示在地图上的点。",mapFail:"地图加载失败，请检查网络。",addHere:"＋ 把这里加进行程",fSearch:"地点：搜索，或在下面地图上点一下",fSearchBtn:"搜索",fPickHint:"还没选位置：在地图上点一下，或者搜索。",fPos:"已选位置",fAfter:"放在哪一站后面",fEnd:"当天最后",noResults:"没找到，换个关键词，或直接在地图上点。",hotelStart:"酒店（出发）",hotelBack:"酒店（回程）",mapQ:"🔍 搜索地点，或直接点地图",mapQAfter:n=>`🔍 搜索或点地图：加在「${n}」之后`,gOpen:"Google 地图 ↗",pkLoading:"正在找这里是哪儿…",pkHere:"地图上选的位置",pkNear:"附近还有：",pkAdd:"加入行程",pkG:"在 Google 地图看",pkAfter:"放在",pkAfter2:"之后",gPlace:"Google 地图",volMapHint:"只画火山公园里的点，按下面的顺序；取消的站不显示。",alertT:"喷发提醒推送",alertL:t=>`每 12 小时在后台查一次 USGS，不用打开网页。有新的喷发预测或正在喷发，会推送到手机：装免费的 ntfy App，订阅主题 ${t}。`,alertOpen:"在网页上订阅"},
  en:{when:"December 18 — 25, 2026",heroSub:"Five days driving the Big Island · a car-free Christmas on Oʻahu",route:"Full-day route",stops:n=>`${n} stops`,nav:"Directions",map:"Map",bus:"Transit",uber:"Uber",opt:"Optional",free:"Free",
   hint:"Tap a circle to choose where to go. The route only includes selected stops.",noCar:"No car on Oʻahu: tap Transit for live bus times, Uber for longer hops. The bus is $3 per person.",
   big:"Big Island",oahu:"Oʻahu",both:"Big Island → Oʻahu",part:n=>`part ${n}`,dayN:n=>`Day ${n}`,
@@ -455,7 +457,7 @@ const UI={
   v18:"Eruption expected Dec 18: after picking up the car you could drive straight to the park (about 2.5 hrs). The plan was not changed automatically.",
   vManual:"You chose to keep the original plan.",vKeep:"Keep original plan",vApply:"Adjust to the eruption",vRaw:"USGS notice",vUpd:(n,f)=>`Notice ${n} · checked ${f}`,
   movedTip:o=>`This day’s plan moved here from Dec ${o} (volcano adjustment).`,
-  mapShow:"Show map",mapHide:"Hide map",mapClosed:"Map hidden",mapHint:"Tap anywhere on the map to add that spot to the day.",mapDrive:(km,t)=>`About ${Math.round(km*0.621)} mi of driving · about ${t} (without stops)`,mapLoading:"Working out the route…",mapRouteFail:"Couldn’t get the route right now; the dashed line just shows the order.",mapNoCar:"No car on Oʻahu: the dashed line just shows the order.",mapNoCarShort:"Oʻahu dashed line shows order only",mapEmpty:"Nothing to show on the map for this day.",mapFail:"The map didn’t load; check your connection.",addHere:"+ Add this spot to the day",fSearch:"Place: search, or tap the map below",fSearchBtn:"Search",fPickHint:"No spot picked yet: tap the map or search.",fPos:"Picked",fAfter:"Put it after",fEnd:"End of the day",noResults:"Nothing found; try other words, or tap the map.",hotelStart:"Hotel (start)",hotelBack:"Hotel (back)",mapQ:"🔍 Search a place, or tap the map",mapQAfter:n=>`🔍 Search or tap: add after “${n}”`,gOpen:"Google Maps ↗",pkLoading:"Finding what’s here…",pkHere:"Spot picked on the map",pkNear:"Also nearby:",pkAdd:"Add to the day",pkG:"View in Google Maps",pkAfter:"Put after",pkAfter2:"",gPlace:"Google Maps",alertT:"Eruption push alerts",alertL:t=>`USGS is checked every 12 hours in the background, even with this page closed. New eruption forecasts or an eruption in progress are pushed to your phone: install the free ntfy app and subscribe to ${t}.`,alertOpen:"Subscribe on the web"}
+  mapShow:"Show map",mapHide:"Hide map",mapClosed:"Map hidden",mapHint:"Tap anywhere on the map to add that spot to the day.",mapDrive:(km,t)=>`About ${Math.round(km*0.621)} mi of driving · about ${t} (without stops)`,mapLoading:"Working out the route…",mapRouteFail:"Couldn’t get the route right now; the dashed line just shows the order.",mapNoCar:"No car on Oʻahu: the dashed line just shows the order.",mapNoCarShort:"Oʻahu dashed line shows order only",mapEmpty:"Nothing to show on the map for this day.",mapFail:"The map didn’t load; check your connection.",addHere:"+ Add this spot to the day",fSearch:"Place: search, or tap the map below",fSearchBtn:"Search",fPickHint:"No spot picked yet: tap the map or search.",fPos:"Picked",fAfter:"Put it after",fEnd:"End of the day",noResults:"Nothing found; try other words, or tap the map.",hotelStart:"Hotel (start)",hotelBack:"Hotel (back)",mapQ:"🔍 Search a place, or tap the map",mapQAfter:n=>`🔍 Search or tap: add after “${n}”`,gOpen:"Google Maps ↗",pkLoading:"Finding what’s here…",pkHere:"Spot picked on the map",pkNear:"Also nearby:",pkAdd:"Add to the day",pkG:"View in Google Maps",pkAfter:"Put after",pkAfter2:"",gPlace:"Google Maps",volMapHint:"Only the stops inside the volcano park, in the order below; skipped stops are left off.",alertT:"Eruption push alerts",alertL:t=>`USGS is checked every 12 hours in the background, even with this page closed. New eruption forecasts or an eruption in progress are pushed to your phone: install the free ntfy app and subscribe to ${t}.`,alertOpen:"Subscribe on the web"}
 };
 let lang="zh";
 const T=k=>UI[lang][k];
@@ -914,9 +916,10 @@ function renderDay(){
 }
 function renderVolcano(){
   const vd=volDayNum(),v=liveVS();
-  document.getElementById("view-volcano").innerHTML=`
+  document.getElementById("volHead").innerHTML=`
    <h2 class="title">${T("volT")}</h2><p class="lead">${esc(T("volL")(vd))}</p>
-   <div class="links-row"><a class="tlink" target="_blank" rel="noopener" href="https://www.usgs.gov/volcanoes/kilauea">${T("usgs")}</a><a class="tlink" target="_blank" rel="noopener" href="https://www.nps.gov/havo/index.htm">${T("nps")}</a><a class="tlink gold" href="#d${vd}">12/${vd}</a></div>
+   <div class="links-row"><a class="tlink" target="_blank" rel="noopener" href="https://www.usgs.gov/volcanoes/kilauea">${T("usgs")}</a><a class="tlink" target="_blank" rel="noopener" href="https://www.nps.gov/havo/index.htm">${T("nps")}</a><a class="tlink gold" href="#d${vd}">12/${vd}</a></div>`;
+  document.getElementById("volBody").innerHTML=`
    ${liveHTML("vol")}
    <div class="live"><div class="hd"><span class="dot fc"></span><span class="eyebrow">${T("alertT")}</span></div><p>${esc(T("alertL")(NTFY_TOPIC))}</p><div class="acts"><a class="tlink" target="_blank" rel="noopener" href="https://ntfy.sh/${NTFY_TOPIC}">${T("alertOpen")}</a><a class="tlink" target="_blank" rel="noopener" href="https://ntfy.sh/app">ntfy App</a></div></div>
    <div class="note-line">${esc(v&&v.active?T("volNow"):T("volNote")(vd))}</div>
@@ -973,6 +976,7 @@ function render(){
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="view-"+v));
   renderDay();renderVolcano();renderFood();
   if(v==="day"){drawMap();mountMini()}
+  if(v==="volcano")drawVolMap();
 }
 
 /* ---------- map: Leaflet + OpenStreetMap tiles, OSRM driving routes, Photon search (all free, no key) ---------- */
@@ -1082,6 +1086,42 @@ function drawMap(){
   if(oahu.length>1)LF.polyline(oahu.map(p=>p.ll),{color:"#D9480F",weight:3,opacity:.85,dashArray:"4 8"}).addTo(LAYER);
   if(big.length&&oahu.length)LF.polyline([big[big.length-1].ll,oahu[0].ll],{color:"#6B8598",weight:2,opacity:.7,dashArray:"2 10"}).addTo(LAYER);
   if(sig!==lastFit&&all.length){MAP.fitBounds(LF.latLngBounds(all.map(p=>p.ll)),{padding:[34,34],maxZoom:14});lastFit=sig}
+}
+/* volcano tab: its own map with just the park stops and their driving route */
+let VMAP=null,VLAYER=null,vSig="",vFit="";
+function drawVolMap(){
+  const bar=document.getElementById("volBar");
+  if(!LF){bar.innerHTML=`<span>${T("mapFail")}</span>`;return}
+  if(!VMAP){
+    VMAP=LF.map("volMap",{scrollWheelZoom:false,zoomSnap:.5,zoomControl:false}).setView([19.42,-155.26],12);
+    LF.control.zoom({position:"bottomright"}).addTo(VMAP);
+    tiles().addTo(VMAP);VLAYER=LF.layerGroup().addTo(VMAP);
+  }
+  VMAP.invalidateSize();VLAYER.clearLayers();
+  const pts=[];
+  volList().forEach(v=>{
+    const ll=coordOf(v);if(!isSel(v)||!ll)return;
+    const prev=pts[pts.length-1];
+    if(prev&&prev.ll+""===ll+"")return;
+    pts.push({ll,e:emo(v),name:L(v.n),park:v.park,isle:"big",num:pts.length+1});
+  });
+  pts.forEach(p=>LF.marker(p.ll,{icon:pin("",p.e),zIndexOffset:1000-p.num}).bindPopup(popHTML(p)).addTo(VLAYER));
+  const gl=pts.map(gName),g=document.getElementById("vgfab");
+  g.textContent=T("gOpen");
+  g.href=gl.length>1?`https://www.google.com/maps/dir/?api=1&origin=${enc(gl[0])}&destination=${enc(gl[gl.length-1])}${gl.length>2?`&waypoints=${enc(gl.slice(1,-1).join("|"))}`:""}&travelmode=driving`:gl[0]?`https://www.google.com/maps/search/?api=1&query=${enc(gl[0])}`:"https://www.google.com/maps";
+  const sig="vol|"+pts.map(p=>p.ll.join(",")).join(";");vSig=sig;
+  const setBar=txt=>{bar.innerHTML=`<span>${txt?`<b>${esc(txt)}</b><br>`:""}<span class="stamp">${T("volMapHint")}</span></span>`};
+  if(pts.length>1){
+    const lls=pts.map(p=>p.ll);
+    const dashed=LF.polyline(lls,{color:"#D9480F",weight:3,opacity:.5,dashArray:"6 8"}).addTo(VLAYER);
+    const show=r=>{if(vSig!==sig)return;VLAYER.removeLayer(dashed);
+      LF.polyline(r.g,{color:"#7A1F00",weight:8,opacity:.2}).addTo(VLAYER);
+      LF.polyline(r.g,{color:"#D9480F",weight:4.5,opacity:.95}).addTo(VLAYER);
+      setBar(T("mapDrive")(Math.round(r.km),fmtDur(r.min)))};
+    if(RT[rtKey(lls)])show(RT[rtKey(lls)]);
+    else{setBar(T("mapLoading"));getRoute(lls).then(show).catch(()=>{if(vSig===sig)setBar(T("mapRouteFail"))})}
+  }else setBar(pts.length?"":T("mapEmpty"));
+  if(sig!==vFit&&pts.length){VMAP.fitBounds(LF.latLngBounds(pts.map(p=>p.ll)),{padding:[34,34],maxZoom:14});vFit=sig}
 }
 /* small map inside the "add a stop" form */
 function mountMini(){

@@ -1,6 +1,6 @@
-// Vercel serverless function: fetches random Hawaiʻi photos from Unsplash.
+// Vercel serverless function: fetches random Hawaiʻi beach photos from Unsplash.
 // Set UNSPLASH_ACCESS_KEY in Vercel → Project → Settings → Environment Variables.
-const QUERIES = ["hawaii beach", "big island hawaii", "hawaii volcano", "oahu hawaii", "waikiki"];
+const QUERIES = ["hawaii beach", "oahu beach", "big island hawaii beach"];
 
 export default async function handler(req, res) {
   const key = process.env.UNSPLASH_ACCESS_KEY;

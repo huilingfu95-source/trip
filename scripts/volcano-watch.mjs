@@ -47,17 +47,17 @@ const epNow = active ? +((summary.match(/episode (\d+)/i) || [])[1] || 0) || nul
 let key = null, title = "", message = "", priority = 3;
 if (active) {
   key = `active-${epNow || sent.toISOString().slice(0, 10)}`;
-  title = `🌋 Kīlauea is erupting${epNow ? ` (episode ${epNow})` : ""}`;
-  message = "Fountaining usually lasts under 12 hours. Open the trip site: the Volcano tab puts the eruption viewpoints first.";
+  title = `🌋 Kīlauea 正在喷发${epNow ? `（第 ${epNow} 次）` : ""}`;
+  message = "喷泉通常不到 12 小时。打开行程网页，火山页会把喷发观景台排到最前面。";
   priority = 5;
 } else if (win) {
   const r = likely || win;
   const hits = BIG_ISLAND_DAYS.filter((d) => dn(2026, 11, d) >= r[0] && dn(2026, 11, d) <= r[1]);
   key = `forecast-${ep}-${win.join("-")}-${(likely || []).join("-")}`;
-  title = `🌋 Episode ${ep ?? "next"} forecast: ${fmtRange(win)}${likely ? `, most likely ${fmtRange(likely)}` : ""}`;
+  title = `🌋 预测第 ${ep ?? "下一"} 次喷发：${fmtRange(win)}${likely ? `，最可能 ${fmtRange(likely)}` : ""}`;
   message = hits.length
-    ? `That's during your Big Island days (12/${hits.join(", 12/")})! The trip site moves the volcano day to match.`
-    : "Not during your Big Island days (12/18–12/21); the plan stays the same.";
+    ? `落在你在大岛的 12/${hits.join("、12/")}！行程网页会自动把火山那天调过去。`
+    : "不在你在大岛的日子（12/18–12/21），行程不变。";
   priority = hits.length ? 5 : 3;
 }
 

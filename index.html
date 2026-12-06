@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#FBF4EC">
+<meta name="theme-color" content="#C4EAEE">
 <title>Hawaiʻi 12.18–12.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -285,8 +285,8 @@ nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-rad
 
 /* ===== cartoon icon theme ===== */
 :root{--fun:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif}
-.wrap{background:rgba(255,248,240,.42);backdrop-filter:blur(5px) saturate(1.1);-webkit-backdrop-filter:blur(5px) saturate(1.1);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(40,20,10,.28)}
-.days{background:rgba(255,248,240,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.wrap{background:rgba(150,214,222,.5);backdrop-filter:blur(5px) saturate(1.1);-webkit-backdrop-filter:blur(5px) saturate(1.1);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(40,20,10,.28)}
+.days{background:rgba(196,234,238,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .veil{background:rgba(12,10,8,.16)}
 .day .d,.day-head h2,:lang(zh) .day-head h2,h2.title,:lang(zh) h2.title{font-family:var(--fun);font-weight:500;letter-spacing:.02em;color:#4A2A17}
 :lang(zh) .day-head h2,:lang(zh) h2.title{font-size:1.8rem;line-height:1.35}
@@ -357,7 +357,7 @@ nav.tabs a{font-size:.74rem}
 .btn,nav.tabs a,.picker button,.addbtn,.meta a,.meta button,.st .t,.gfab,.pickcard,.mapsearch input,.sug button,.gone,.gone button{font-family:var(--sans)}
 .day-head h2,h2.title,.day .d{color:#4A2A17}
 .wrap{box-shadow:0 20px 60px rgba(40,20,10,.3)}
-.day-head p,.wx,.hint,.lead{text-shadow:0 1px 8px rgba(255,248,240,.9)}
+.day-head p,.wx,.hint,.lead{text-shadow:0 1px 8px rgba(214,242,245,.95)}
 /* ===== stacked cards: collapsed into a pile, tap to open; a little arrow shows the order ===== */
 .stackbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 22px 6px;font-size:.78rem;color:var(--muted)}
 .stackbar button{padding:5px 12px;border-radius:999px;background:rgba(255,252,247,.9);color:var(--gold);font:500 .76rem var(--sans);white-space:nowrap}
@@ -373,6 +373,8 @@ ol.tl .st:not(.open):hover{transform:translateY(-3px)}
 ol.tl .st+.st::after{content:"";position:absolute;left:30px;top:-13px;width:24px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M8 3c8 4 8 10 2 14s-4 8 4 9' fill='none' stroke='%23C4532F' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0.1 4.4'/%3E%3Cpath d='M9.6 21.6l4.6 4.4-6.2 1.5' fill='none' stroke='%23C4532F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;z-index:3;pointer-events:none;animation:bob 2.4s ease-in-out infinite}
 ol.tl .st.open+.st::after{top:-22px}
 @keyframes bob{50%{transform:translateY(3px)}}
+.go{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(150,214,222,.35);color:#1F5E66;font:500 .76rem var(--sans)}
+.go span{color:#4F8890;font-weight:400}
 /* road closures */
 .road{margin:18px 16px 0;padding:14px 18px;border-radius:20px;background:rgba(255,252,247,.86);font-size:.84rem;color:var(--muted)}
 .road .hd{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink)}
@@ -451,7 +453,7 @@ const UI={
   volT:"火山国家公园",volL:d=>`火山日：12/${d}。$30/车，7 天内可重复进入，园内停车免费。`,volNote:d=>`这里选中的点会加进 12/${d} 的全天路线。前四站合计约 2 小时。`,volNow:"火山正在喷发：喷发观景台已排到最前面。",
   usgs:"USGS 喷发状态",nps:"国家公园官网",foodT:"美食与备选",foodL:"行程里所有吃的，以及可以加进某一天的备选。",ideaT:"备选，可以加进某一天",skipT:"这次先不去",
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
-  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
+  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
   notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
@@ -477,7 +479,7 @@ const UI={
   volT:"Volcanoes National Park",volL:d=>`Volcano day: Dec ${d}. $30 per car, valid 7 days, parking inside is free.`,volNote:d=>`Selected stops here are added to the Dec ${d} route. The first four take about 2 hours.`,volNow:"Kīlauea is erupting: the eruption viewpoints are now first.",
   usgs:"USGS eruption status",nps:"Park website",foodT:"Food & ideas",foodL:"Every food stop on the trip, plus ideas you can add to a day.",ideaT:"Ideas you can add to a day",skipT:"Skipping this trip",
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
-  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
+  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
   notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
@@ -525,7 +527,7 @@ const DAYS=[
   stops:[
    {id:"kfm",t:"08:30",n:["Keauhou Farmers Market","Keauhou Farmers Market"],eat:["当地水果、现做早餐","Local fruit and fresh breakfast"],note:["周六早上的农夫市集。","Saturday morning market."],fee:"free",park:"Keauhou Farmers Market",only:19},
    {id:"heiau",t:"11:00",n:["Puʻukoholā Heiau","Puʻukoholā Heiau"],note:["夏威夷历史遗址。","National historic site."],fee:"free",park:"Puukohola Heiau National Historic Site parking"},
-   {id:"queens",t:"12:30",n:["Queens' Marketplace Food Court","Queens' Marketplace food court"],eat:["平价熟食；Island Gourmet Markets 的便当和寿司","Food court, plus bentos and sushi at Island Gourmet Markets"],fee:"free",park:"Queens' MarketPlace Waikoloa"},
+   {id:"queens",t:"12:30",n:["Queens' Marketplace Food Court","Queens' Marketplace food court"],eat:["美食广场熟食；Island Gourmet Markets 的便当和寿司","Food court, plus bentos and sushi at Island Gourmet Markets"],fee:"free",park:"Queens' MarketPlace Waikoloa"},
    {id:"abay",t:"13:30",n:["A-Bay 沙滩","A-Bay (ʻAnaehoʻomalu Bay)"],note:["停 Marriott 南侧的公共停车场，不要停进收费的酒店停车场。","Use the public lot south of the Marriott, not the paid hotel lot."],fee:"free",park:"Anaehoomalu Bay public parking"},
    {id:"kings",t:"17:30",n:["Kings' Shops 圣诞表演","Christmas show at Kings' Shops"],note:["17:30–19:30，就在 A-Bay 旁边。","5:30–7:30 pm, next to A-Bay."],fee:"free",park:"Kings' Shops Waikoloa"}
   ]},
@@ -551,7 +553,7 @@ const DAYS=[
    {id:"waimea",t:"08:30",n:["Waimea 牧场小镇","Waimea ranch town"],note:["牧场风景公路。","Ranchland scenic drive."],fee:"free",park:"Waimea, HI"},
    {id:"waipio",t:"09:30",n:["Waipio Valley Lookout","Waipiʻo Valley Lookout"],note:["只在观景台看，不开车下谷。","Lookout only; no driving into the valley."],fee:"free",park:"Waipio Valley Lookout parking"},
    {id:"akaka",t:"11:00",n:["Akaka Falls","ʻAkaka Falls"],note:["雨林瀑布，环线约 20 分钟。","Rainforest falls, about a 20-minute loop."],fee:["两人 $20 含停车","$20 for two incl. parking"],paid:1,park:"Akaka Falls State Park parking",web:"https://dlnr.hawaii.gov/dsp/parks/hawaii/akaka-falls-state-park/"},
-   {id:"cafe100",t:"12:30",n:["Café 100（Hilo）","Café 100 (Hilo)"],eat:["Loco Moco（米饭 + 汉堡排 + 煎蛋 + 肉汁）","Loco moco: rice, burger patty, fried egg, gravy"],note:["号称 Loco Moco 发源地之一，平价。","Claims to be a birthplace of loco moco; cheap."],park:"Cafe 100 Hilo"},
+   {id:"cafe100",t:"12:30",n:["Café 100（Hilo）","Café 100 (Hilo)"],eat:["Loco Moco（米饭 + 汉堡排 + 煎蛋 + 肉汁）","Loco moco: rice, burger patty, fried egg, gravy"],note:["号称 Loco Moco 发源地之一。","Claims to be a birthplace of loco moco."],park:"Cafe 100 Hilo"},
    {id:"rich",t:"13:30",n:["Richardson Ocean Park","Richardson Ocean Park"],note:["黑沙滩，最多停 1 小时，别赶不上日落。","Black sand beach; keep it under an hour."],fee:"free",opt:1,park:"Richardson Ocean Park parking"},
    {id:"kaumana",t:"14:00",n:["Kaumana Caves","Kaumana Caves"],note:["火山洞穴，穿防滑鞋、带手电。","Lava cave; wear grippy shoes, bring a light."],fee:"free",park:"Kaumana Caves Park"},
    {id:"saddle",t:"15:00",n:["Saddle Road","Saddle Road"],note:["火山高原风景公路。","Scenic highway across the volcanic plateau."]},
@@ -669,6 +671,15 @@ const EMO={koa:"✈️",car:"🚗",tenka:"🍗",costco:"🛒",hotel1:"🏨",magi
  wbeach:"🏊",rainbow:"🍛",kapi:"🌳",ala:"🏖️",ret2:"🚕",fly0:"🛫",pauhana:"🐟",kta:"🛒",mele22:"🎶",mele24:"🎶",mele25:"🎶",moob:"🥩",iyasume:"🍙",santa:"🎅",stix:"🥢",santou:"🍜",out2:"🧳",fly2:"🛫",o6:"🍜",o7:"🥞",o8:"🍜",
  v1:"📸",v2:"🅿️",v3:"🕳️",v4:"🥾",v5:"♨️",v6:"🌋",v7:"🔭",v8:"🌊",
  i1:"🐠",i2:"🤿",i3:"🏞️",i4:"☕",i5:"🏖️",i6:"🏖️",i7:"🏖️",o5:"🚌",o1:"🤿",o2:"🦖",o3:"⛩️",o4:"🐟"};
+/* Oʻahu: rough time from the previous stop by bus (or on foot when it's close). Estimates; the 公交 link shows live times. */
+const B=(m,e)=>[`🚌 从上一站坐公交，预计 ${m}${e?"（"+e[0]+"）":""}`,`🚌 ~${m.replace(" 分钟"," min").replace(" 小时"," hr")} by bus from the previous stop${e?" ("+e[1]+")":""}`];
+const W=m=>[`🚶 从上一站走路，预计 ${m} 分钟`,`🚶 ~${m} min walk from the previous stop`];
+const GO={
+ hotel2:B("1 小时",["大箱子上不了公交，坐 Uber/Lyft","no big suitcases on TheBus; take Uber/Lyft"]),mele22:W(5),lights:B("25 分钟"),
+ iyasume:W(5),pearl:B("1 小时"),dole:B("1 小时",["要换乘","one transfer"]),matsu:B("25 分钟"),giov:W(5),lani:B("10–15 分钟"),waimeab:B("10 分钟"),sunset:B("10 分钟"),back23:B("2 小时"),
+ dh:B("15–20 分钟"),leon:B("20 分钟"),santa:W(20),halona:B("50 分钟",["班次少","infrequent"]),maka:B("15 分钟",["班次少","infrequent"]),kailua:B("40 分钟",["要换乘","one transfer"]),pali:["🚌 没有公交到这里","🚌 No bus goes here"],mele24:B("1 小时"),stix:W(5),
+ rainbow:W(20),kapi:W(15),out2:W(15),ala:B("15 分钟"),santou:W(20),mele25:B("25 分钟"),ret2:B("1 小时",["大箱子上不了公交，坐 Uber/Lyft","no big suitcases on TheBus; take Uber/Lyft"])
+};
 const emo=s=>s.e||EMO[s.id]||EMO[String(s.id).replace(/^add_/,"")]||(s.mine?"📌":"📍");
 
 /* ---------- state ---------- */
@@ -944,6 +955,7 @@ function stopHTML(s,time,isle,opts={}){
    <div class="t">${esc(time||"")}</div>
    ${selectable?ck(on,`data-sel="${s.id}"`,s.n,emo(s)):`<span class="ck static" aria-hidden="true"><span class="em">${emo(s)}</span></span>`}
    <div class="bd">
+    ${GO[s.id]&&isle==="oahu"?`<div class="go">${esc(L(GO[s.id]))}</div>`:""}
     <h3>${esc(L(s.n))}${badges}</h3>
     ${s.eat?`<div class="eat">${ICON.fork}<span>${esc(L(s.eat))}</span></div>`:""}
     ${s.note?`<p>${esc(L(s.note))}</p>`:""}

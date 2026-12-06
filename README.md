@@ -2,8 +2,7 @@
 
 ## 背景照片
 
-默认使用 Wikimedia Commons 的免费夏威夷海滩照片（不需要 API Key），照片列表在 `index.html` 的 `COMMONS_FILES` 里，可以自己增删文件名。
-如果在 Vercel 设置了 `UNSPLASH_ACCESS_KEY`，会优先使用 Unsplash 的随机照片。
+`photos/` 文件夹里的 4 张 Unsplash 照片（已压缩），在 `index.html` 的 `LOCAL_PHOTOS` 里增删。想加新照片：把图片放进 `photos/`，再在列表里加一行。
 
 ## 实时数据（免费，不需要 Key）
 - 火山：USGS 夏威夷火山观测站最新通报，页面打开时每 15 分钟刷新。预测喷发日落在 12/19–12/21 时自动调整火山那天的行程；可以点「保持原计划」关掉。
@@ -12,13 +11,8 @@
 
 ## 部署到 Vercel
 
-1. 去 https://unsplash.com/developers 注册，点 New Application，复制 Access Key。
-2. 把这个文件夹上传到 GitHub（或者用 `npx vercel` 直接部署）。
-3. 在 Vercel 导入项目，打开 Settings → Environment Variables，新增：
-   - Name: `UNSPLASH_ACCESS_KEY`
-   - Value: 你的 Access Key
-4. （可选，用于 Unsplash 照片）点 Redeploy。打开网站，背景就会每 3 秒换一张夏威夷照片。
+在 Vercel 导入这个 GitHub 仓库即可，不需要任何环境变量；以后每次 `git push` 都会自动重新部署。
 
 ## 文件
 - `index.html`：网站本身
-- `api/photos.js`：从 Unsplash 取照片的后端函数（Key 只保存在 Vercel，不会出现在网页里）
+- `photos/`：背景照片

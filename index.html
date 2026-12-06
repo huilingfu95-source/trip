@@ -841,37 +841,25 @@ rb.addEventListener("click",()=>{
   state.sel={};state.added={};state.volAuto=true;save();armed=false;render();rb.textContent=T("resetDone");
 });
 
-/* ---------- background slideshow: beaches only ----------
-   1) Unsplash via /api/photos (only if UNSPLASH_ACCESS_KEY is set on Vercel)
-   2) otherwise Wikimedia Commons — free, no API key */
+/* ---------- background slideshow: your own Unsplash picks, served from /photos ---------- */
 const scene=document.getElementById("scene"),credit=document.getElementById("credit");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let photos=[],idx=-1,timer=null;
-const COMMONS_FILES=[
-  "Hanauma Bay, Oahu, Hawaii, USA2.jpg",
-  "Hanauma Bay zur Mittagszeit.jpg",
-  "Waikiki Beach (2024)-L1004709.jpg",
-  "Sunset next to Waikiki Beach, Oahu, Hawai, USA1.jpg",
-  "Waikiki Beach 1 (30456086391).jpg",
-  "Lanikai Beach 02.jpg",
-  "Sunset Beach, Oahu, Hawaii, USA3.jpg",
-  "Hapuna Beach (26503412320).jpg",
-  "Manini'owali Beach Hawaii Pano Original.jpg",
-  "Ala Moana Beach Park (6201483861).jpg",
-  "Kailua Beach, Hawaii Island, USA1.jpg"
+const LOCAL_PHOTOS=[
+  {url:"photos/lanikai.jpg",pos:"35% 50%",name:"DD Wido",link:"https://unsplash.com/photos/sZ2Tq5ZjtC0"},
+  {url:"photos/lagoon.jpg",pos:"50% 60%",name:"Macarena Ollarzu",link:"https://unsplash.com/photos/m-65G3ln9RM"},
+  {url:"photos/waves.jpg",pos:"45% 50%",name:"Luke McKeown",link:"https://unsplash.com/photos/nlyWZtWTzCo"},
+  {url:"photos/palm-road.jpg",pos:"50% 40%",name:"Guille Pozzi",link:"https://unsplash.com/photos/g3esK1uXCjM"}
 ];
-function stripHtml(h){const t=new DOMParser().parseFromString(h||"","text/html").body.textContent||"";return t.trim().replace(/\s+/g," ")}
 function setCredit(p){
   credit.textContent="";
   if(!p)return;
-  const a1=document.createElement("a");a1.href=p.profile;a1.target="_blank";a1.rel="noopener";a1.textContent=p.name;
-  const a2=document.createElement("a");a2.href=p.link;a2.target="_blank";a2.rel="noopener";a2.textContent=p.source||"Unsplash";
-  credit.append(lang==="zh"?"照片：":"Photo: ",a1," / ",a2);
-  if(p.license)credit.append(" · "+p.license);
+  const a=document.createElement("a");a.href=p.link;a.target="_blank";a.rel="noopener";a.textContent=p.name+" / Unsplash";
+  credit.append(lang==="zh"?"照片：":"Photo: ",a);
 }
 function show(i){
   const p=photos[i];if(!p)return;
-  const img=new Image();img.alt="";img.decoding="async";
+  const img=new Image();img.alt="";img.decoding="async";if(p.pos)img.style.objectPosition=p.pos;
   img.onload=()=>{
     const d=document.createElement("div");d.className="slide";d.appendChild(img);scene.appendChild(d);
     requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")));
@@ -883,33 +871,9 @@ function show(i){
   img.onerror=()=>{photos.splice(i,1);if(photos.length)show(i%photos.length)};
   img.src=p.url;
 }
-async function fromUnsplash(){
-  const r=await fetch("/api/photos");
-  if(!r.ok)return [];
-  const j=await r.json();
-  return (j.photos||[]).map(p=>({...p,source:"Unsplash"}));
-}
-async function fromCommons(){
-  const w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/100)*100||1600);
-  const q=new URLSearchParams({action:"query",format:"json",origin:"*",prop:"imageinfo",
-    iiprop:"url|extmetadata",iiextmetadatafilter:"Artist|LicenseShortName",iiurlwidth:String(w),
-    titles:COMMONS_FILES.map(f=>"File:"+f).join("|")});
-  const r=await fetch("https://commons.wikimedia.org/w/api.php?"+q);
-  if(!r.ok)return [];
-  const j=await r.json();
-  return Object.values(j.query?.pages||{}).filter(pg=>pg.imageinfo).map(pg=>{
-    const ii=pg.imageinfo[0],m=ii.extmetadata||{};
-    return {url:ii.thumburl||ii.url,link:ii.descriptionurl,profile:ii.descriptionurl,
-      name:stripHtml(m.Artist?.value)||"Wikimedia Commons",license:m.LicenseShortName?.value||"",source:"Wikimedia Commons"};
-  });
-}
-async function loadPhotos(){
-  let list=[];
-  try{list=await fromUnsplash()}catch(e){}
-  if(!list.length){try{list=await fromCommons()}catch(e){}}
-  photos=list.filter(p=>typeof p.url==="string"&&p.url.startsWith("https://"));
+function loadPhotos(){
+  photos=LOCAL_PHOTOS.slice();
   for(let i=photos.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[photos[i],photos[k]]=[photos[k],photos[i]]}
-  if(!photos.length)return;
   show(0);
   clearInterval(timer);
   if(photos.length>1)timer=setInterval(()=>{if(!document.hidden)show((idx+1)%photos.length)},reduce?8000:3000);

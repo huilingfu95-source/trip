@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#F6F2EB">
+<meta name="theme-color" content="#EAF3FA">
 <title>Hawaiʻi 12.18–12.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FFFDF8; --paper-2:#F3EEE5; --ink:#1B1815; --muted:#6C6358; --faint:#A0968A;
-  --line:rgba(27,24,21,.13); --gold:#9A7B4F; --alert:#8C3A2B;
+  --paper:#EAF3FA; --paper-2:#DCEBF7; --bubble:#FFFFFF; --ink:#0F2A3F; --muted:#4C677C; --faint:#8AA2B4;
+  --line:rgba(15,42,63,.10); --gold:#1A6FB5; --gold-soft:#E3F0FB; --alert:#D9480F; --food:#E07A5F;
   --display:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif;
   --cn:"Noto Serif SC","Songti SC",serif;
   --sans:"Jost",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   color-scheme:light; box-sizing:border-box;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#191612; --paper-2:#221E19; --ink:#EEE7DB; --muted:#ABA191; --faint:#776E62;
-    --line:rgba(238,231,219,.13); --gold:#C9A96E; --alert:#D98A74; color-scheme:dark}
+  :root{--paper:#0C1A25; --paper-2:#12293A; --bubble:#132B3D; --ink:#E6F1FA; --muted:#9DB5C7; --faint:#6B8598;
+    --line:rgba(230,241,250,.10); --gold:#5AB0F0; --gold-soft:rgba(90,176,240,.14); --alert:#FF8A5B; --food:#F09A80; color-scheme:dark}
 }
 *,*::before,*::after{box-sizing:inherit}
 html{background:#0E0C0A}
@@ -189,6 +189,72 @@ nav.tabs a svg{width:18px;height:18px}
 nav.tabs a[aria-current="page"]{color:#E9D3A6}
 nav.tabs a[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:32%;right:32%;height:2px;background:#C9A96E}
 .view{display:none}.view.on{display:block}
+
+/* ===== blue bubble theme ===== */
+.wrap{display:flow-root;border-top:0;border-radius:22px;box-shadow:0 30px 80px rgba(5,25,45,.45)}
+.days{background:var(--paper);box-shadow:none;border-bottom:0;padding-bottom:8px;gap:4px}
+.day{border-radius:16px;padding:6px 0 8px}
+.day[aria-current="true"]{background:var(--gold)}
+.day[aria-current="true"] .w,.day[aria-current="true"] .d,.day[aria-current="true"] .r{color:#fff}
+.day[aria-current="true"]::after{display:none}
+.day .today{background:var(--alert)}
+.sep{background:var(--line)}
+.day-head h2{font-weight:500}
+.btn{background:var(--gold);border-color:var(--gold);color:#fff;border-radius:999px;letter-spacing:.14em}
+.btn.ghost{background:var(--bubble);color:var(--gold);border:1.5px solid var(--gold)}
+.note-line{border-left:0;border-radius:16px;background:var(--paper-2);color:var(--ink)}
+.live{border:0;border-radius:18px;background:var(--bubble);box-shadow:0 4px 18px rgba(15,42,63,.08)}
+.tlink{color:var(--gold)}
+
+/* each stop = its own bubble, no timeline line */
+ol.tl{padding:0 16px}
+.st{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ck t" "ck bd";column-gap:14px;row-gap:2px;
+  background:var(--bubble);border-radius:20px;padding:16px 18px 16px 16px;margin-bottom:14px;box-shadow:0 2px 4px rgba(15,42,63,.05),0 8px 24px rgba(15,42,63,.08)}
+.st::before{display:none}
+.st .t{grid-area:t;justify-self:start;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-weight:500;font-size:.74rem;letter-spacing:.04em}
+.st .t:empty{display:none}
+.st>.ck,.st>span.ck{grid-area:ck;align-self:start;margin-top:2px;width:24px;height:24px;border:1.5px solid var(--gold);background:var(--bubble)}
+.st .ck svg{width:12px;height:12px}
+.on>.ck{background:var(--gold)}
+.ck.static{border:1.5px dashed var(--faint)}
+.st .bd{grid-area:bd}
+.st.off{opacity:.55;box-shadow:none;background:color-mix(in srgb,var(--bubble) 70%,transparent)}
+.st.off .bd{opacity:1}
+.st .bd h3,:lang(zh) .st .bd h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;letter-spacing:0;line-height:1.45;margin-top:4px}
+.st.gasst{background:linear-gradient(135deg,var(--bubble) 60%,var(--gold-soft))}
+.st.gasst>.ck{border-color:var(--gold)}
+.on>.ck.gas{background:var(--gold)}
+.st.mine{border:1.5px dashed var(--gold)}
+.eat{font-weight:500}
+.eat svg{color:var(--food)}
+.badge{border-radius:999px;padding:1px 8px;border-color:var(--line)}
+.badge.add,.badge.gas{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.badge.warn{background:color-mix(in srgb,var(--alert) 12%,transparent);border-color:transparent}
+.meta{gap:8px}
+.meta a,.meta button{border:0;padding:5px 11px;border-radius:999px;background:var(--gold-soft);color:var(--gold);letter-spacing:.1em}
+.meta a:hover,.meta button:hover{background:var(--gold);color:#fff}
+.meta .rm{background:color-mix(in srgb,var(--alert) 12%,transparent);color:var(--alert)}
+.meta .plus{background:transparent;color:var(--gold);padding-left:4px}
+.fee{color:var(--muted)}
+.fee.paid{color:var(--alert);font-weight:500}
+.st .sub{border-left:0;background:var(--paper);border-radius:14px;padding:10px 14px}
+.cform{border:0;border-radius:20px;background:var(--bubble);box-shadow:0 8px 24px rgba(15,42,63,.12);margin:0 0 14px}
+.addday{margin:6px 16px 0}
+
+/* lists as bubbles too */
+.list{margin:0 16px}
+.it{background:var(--bubble);border-radius:20px;padding:16px 18px;margin-bottom:12px;border-bottom:0;box-shadow:0 2px 4px rgba(15,42,63,.05),0 8px 24px rgba(15,42,63,.08)}
+.it h3,:lang(zh) .it h3{font-family:var(--sans);font-size:1.02rem;font-weight:600;letter-spacing:0}
+.picker button,.addbtn{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;background:var(--bubble)}
+.picker button:hover,.addbtn:hover{background:var(--gold);color:#fff}
+.added{color:var(--gold)}
+textarea{border:0;border-radius:18px;background:var(--bubble);box-shadow:0 8px 24px rgba(15,42,63,.08)}
+
+/* bottom bar */
+nav.tabs .in{background:rgba(12,38,60,.94);border:0;border-radius:20px}
+nav.tabs a{color:rgba(230,241,250,.6)}
+nav.tabs a[aria-current="page"]{color:#fff}
+nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-radius:3px;background:#5AB0F0}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none!important}.live .dot.on{animation:none}}
 </style>
 </head>
@@ -657,7 +723,7 @@ function stopHTML(s,time,isle,opts={}){
   const extra=(opts.rm?`<button class="rm" data-rm="${opts.rm}">${T("remove")}</button>`:"")+
     (opts.cid?`<button data-cedit="${opts.cid}">${T("edit")}</button><button class="rm" data-cdel="${opts.cid}">${T("del")}</button>`:"")+
     (opts.plus?`<button class="plus" data-cadd="${opts.plus}">${T("plus")}</button>`:"");
-  return `<li class="st ${on?"on":"off"}">
+  return `<li class="st ${on?"on":"off"}${s.gas?" gasst":""}${s.mine||opts.added?" mine":""}">
    <div class="t">${esc(time||"")}</div>
    ${selectable?ck(on,`data-sel="${s.id}"`,s.n,s.gas?"gas":""):`<span class="ck static${s.gas?" gas":""}" aria-hidden="true"></span>`}
    <div class="bd">

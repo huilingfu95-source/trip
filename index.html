@@ -375,6 +375,8 @@ ol.tl .st.open+.st::after{top:-22px}
 @keyframes bob{50%{transform:translateY(3px)}}
 .go{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(150,214,222,.35);color:#1F5E66;font:500 .76rem var(--sans)}
 .go span{color:#4F8890;font-weight:400}
+.go.car{background:rgba(196,83,47,.12);color:#7A2E14}
+.goback{margin:12px 16px 0;text-align:center}
 /* road closures */
 .road{margin:18px 16px 0;padding:14px 18px;border-radius:20px;background:rgba(255,252,247,.86);font-size:.84rem;color:var(--muted)}
 .road .hd{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink)}
@@ -456,7 +458,7 @@ const UI={
   volT:"火山国家公园",volL:d=>`火山日：12/${d}。$30/车，7 天内可重复进入，园内停车免费。`,volNote:d=>`这里选中的点会加进 12/${d} 的全天路线。前四站合计约 2 小时。`,volNow:"火山正在喷发：喷发观景台已排到最前面。",
   usgs:"USGS 喷发状态",nps:"国家公园官网",foodT:"美食与备选",foodL:"行程里所有吃的，以及可以加进某一天的备选。",ideaT:"备选，可以加进某一天",skipT:"这次先不去",
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
-  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
+  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
   notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
@@ -482,7 +484,7 @@ const UI={
   volT:"Volcanoes National Park",volL:d=>`Volcano day: Dec ${d}. $30 per car, valid 7 days, parking inside is free.`,volNote:d=>`Selected stops here are added to the Dec ${d} route. The first four take about 2 hours.`,volNow:"Kīlauea is erupting: the eruption viewpoints are now first.",
   usgs:"USGS eruption status",nps:"Park website",foodT:"Food & ideas",foodL:"Every food stop on the trip, plus ideas you can add to a day.",ideaT:"Ideas you can add to a day",skipT:"Skipping this trip",
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
-  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
+  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
   notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
@@ -943,6 +945,24 @@ function formHTML(){
     <div class="acts"><button class="btn" type="submit">${T("save")}</button><button class="tlink" type="button" data-ccancel>${T("cancel")}</button><span class="err" id="cerr"></span></div>
   </form></li>`;
 }
+/* Big Island: driving time into each stop, from the OSRM route legs */
+const DRV_PEND=new Set();
+function driveInfo(d,mp){
+  const big=[];
+  if(d.isle!=="oahu"&&COORDS[d.start])big.push({ll:COORDS[d.start],home:1});
+  mp.pts.forEach(p=>{if(p.isle!=="oahu")big.push(p)});
+  if(d.isle==="big"&&COORDS[d.end])big.push({ll:COORDS[d.end],home:1,end:1});
+  if(big.length<2)return null;
+  const lls=big.map(p=>p.ll),key=rtKey(lls),r=RT[key];
+  if(!r||!r.legs){if(!DRV_PEND.has(key)){DRV_PEND.add(key);getRoute(lls).then(()=>render()).catch(()=>{})}return null}
+  const out={by:{},back:null};
+  big.forEach((p,i)=>{
+    const l=i&&r.legs[i-1];if(!l||l.km<0.3)return; /* same spot: nothing to drive */
+    const v={min:l.min,km:l.km,from:i===1&&big[0].home?(d.start===HOTEL?"hotel":"airport"):"prev"};
+    if(p.end)out.back=v;else if(p.sid)out.by[p.sid]=v;
+  });
+  return out;
+}
 const OPEN=new Set(); /* stop cards you have tapped open */
 function stopHTML(s,time,isle,opts={}){
   const on=isSel(s);
@@ -958,7 +978,7 @@ function stopHTML(s,time,isle,opts={}){
    <div class="t">${esc(time||"")}</div>
    ${selectable?ck(on,`data-sel="${s.id}"`,s.n,emo(s)):`<span class="ck static" aria-hidden="true"><span class="em">${emo(s)}</span></span>`}
    <div class="bd">
-    ${GO[s.id]&&isle==="oahu"?`<div class="go">${esc(L(GO[s.id]))}</div>`:""}
+    ${opts.drive?`<div class="go car">${esc(T("drive")(opts.drive))}</div>`:GO[s.id]&&isle==="oahu"?`<div class="go">${esc(L(GO[s.id]))}</div>`:""}
     <h3>${esc(L(s.n))}${badges}</h3>
     ${s.eat?`<div class="eat">${ICON.fork}<span>${esc(L(s.eat))}</span></div>`:""}
     ${s.note?`<p>${esc(L(s.note))}</p>`:""}
@@ -1009,6 +1029,7 @@ function renderDay(){
   const d=E.find(x=>x.id===curDay);
   if(MINI){MINI.remove();MINI=null}
   const mp=mapPoints(d);CUR={d,mp};
+  const drv=driveInfo(d,mp),dv=s=>drv&&drv.by[s.id]||null;
   const rs=dayRoutes(d);
   const btns=rs.map((pts,i)=>`<a class="btn${i?" ghost":""}" target="_blank" rel="noopener" href="${route(pts)}">${ICON.route}${esc(rs.length>1?(d.isle==="both"?isleName("big"):T("route"))+` ${T("part")(i+1)}`:(d.isle==="both"?isleName("big")+" · "+T("route"):T("route")))}<span class="n">${T("stops")(pts.length)}</span></a>`).join("");
   const items=dayItems(d);
@@ -1018,9 +1039,9 @@ function renderDay(){
   let list="";
   items.forEach(({s,c,idea,isle})=>{
     const num=mp.nums[s.id];
-    if(c)list+=stopHTML(s,s.t,isle,{cid:c.id,num});
-    else if(idea)list+=stopHTML(s,"",isle,{added:1,rm:d.id+":"+idea.id,num});
-    else list+=stopHTML(s,s.t,isle,{plus:`${d.id}|${s.id}`,gone:s.id,slotD:d.d,num});
+    if(c)list+=stopHTML(s,s.t,isle,{cid:c.id,num,drive:dv(s)});
+    else if(idea)list+=stopHTML(s,"",isle,{added:1,rm:d.id+":"+idea.id,num,drive:dv(s)});
+    else list+=stopHTML(s,s.t,isle,{plus:`${d.id}|${s.id}`,gone:s.id,slotD:d.d,num,drive:dv(s)});
     if(formAt&&!formAt.editId&&formAt.slot===d.id&&formAt.after===(c?null:s.id)&&!c&&!idea)list+=formHTML();
     if(formAt&&formAt.editId&&c&&c.id===formAt.editId)list+=formHTML();
   });
@@ -1038,6 +1059,7 @@ function renderDay(){
    ${roadHTML(d)}
    <div class="stackbar"><span>${T("stackHint")}</span><button data-expall="${items.every(x=>OPEN.has(x.s.id))?0:1}">${items.every(x=>OPEN.has(x.s.id))?T("collapseAll"):T("expandAll")}</button></div>
    <ol class="tl">${list}</ol>
+   ${drv&&drv.back?`<div class="goback"><span class="go car">${esc(T("driveBack")(drv.back))}</span></div>`:""}
    ${(()=>{const g=planAll(d).filter(s=>state.gone[s.id]);return g.length?`<div class="gone"><span>${T("goneT")(g.length)}</span>${g.map(s=>`<button data-ungone="${s.id}">${emo(s)} ${esc(L(s.n))} ↩︎</button>`).join("")}</div>`:""})()}
    ${formAt&&!formAt.editId&&formAt.slot===d.id&&!formAt.after?"":`<div class="addday"><button class="btn ghost" data-cadd="${d.id}|">${T("addMine")}</button></div>`}`;
 }
@@ -1120,12 +1142,12 @@ function mapPoints(d){
     if(s.volcano){
       const subs=volList().filter(v=>isSel(v)&&coordOf(v));if(!subs.length)return;
       n++;nums[s.id]=n;
-      subs.forEach((v,i)=>pts.push({ll:coordOf(v),num:i?null:n,sub:i>0,e:emo(v),name:L(v.n),park:v.park,isle:"big"}));
+      subs.forEach((v,i)=>pts.push({ll:coordOf(v),sid:i?null:s.id,num:i?null:n,sub:i>0,e:emo(v),name:L(v.n),park:v.park,isle:"big"}));
       return;
     }
     const ll=coordOf(s);if(!ll)return;
     n++;nums[s.id]=n;
-    pts.push({ll,num:n,e:emo(s),name:L(s.n),park:s.park,isle,mine:s.mine});
+    pts.push({ll,sid:s.id,num:n,e:emo(s),name:L(s.n),park:s.park,isle,mine:s.mine});
   });
   return {pts,nums};
 }
@@ -1158,12 +1180,12 @@ const fmtDur=min=>{const tot=Math.round(min),h=Math.floor(tot/60),m=tot%60;retur
 const rtKey=lls=>lls.map(p=>p[1].toFixed(4)+","+p[0].toFixed(4)).join(";");
 function getRoute(lls){
   const key=rtKey(lls);
-  if(RT[key])return Promise.resolve(RT[key]);
+  if(RT[key]&&RT[key].legs)return Promise.resolve(RT[key]);
   if(!rtPending[key])rtPending[key]=fetch(`https://router.project-osrm.org/route/v1/driving/${key}?overview=full&geometries=geojson`)
     .then(r=>r.json()).then(j=>{
       if(j.code!=="Ok")throw new Error(j.code);
       const rt=j.routes[0];
-      const v={g:rt.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]),km:rt.distance/1000,min:rt.duration/60};
+      const v={g:rt.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]),km:rt.distance/1000,min:rt.duration/60,legs:(rt.legs||[]).map(l=>({km:l.distance/1000,min:l.duration/60}))};
       RT[key]=v;const ks=Object.keys(RT);while(ks.length>16)delete RT[ks.shift()];
       try{localStorage.setItem("trip-rt",JSON.stringify(RT))}catch(e){}
       return v;

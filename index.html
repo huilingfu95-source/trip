@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -386,6 +386,7 @@ ol.tl .st.open+.st::after{top:-22px}
 /* hero: just the word HAWAIʻI (no dates, subtitle or countdown) */
 .hero .eyebrow,.hero .sub,.hero .rule,.bar .mark{display:none}
 .bar .in{justify-content:flex-end}
+.bar .lang{display:none}
 @media (prefers-reduced-motion:reduce){ol.tl .st+.st::after{animation:none}}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none!important}.live .dot.on{animation:none}}
 </style>
@@ -691,7 +692,7 @@ let state={sel:{},added:{},custom:[],notes:"",lang:"zh",volAuto:true,gone:{}};
 try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
 if(!Array.isArray(state.custom))state.custom=[];
 if(!state.gone||typeof state.gone!=="object")state.gone={};
-lang=state.lang==="en"?"en":"zh";
+lang="en"; /* English only */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}};
 const isSel=s=>state.sel[s.id]??!s.opt;
 

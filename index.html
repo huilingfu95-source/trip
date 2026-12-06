@@ -1000,6 +1000,15 @@ function mapPoints(d){
 }
 const tiles=()=>LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
 const pin=(cls,txt)=>LF.divIcon({className:"",html:`<div class="mk ${cls}">${txt??""}</div>`,iconSize:[40,40],iconAnchor:[20,20],popupAnchor:[0,-20]});
+// Google Maps route list shows these names next to A, B, C. Places whose name Google
+// could resolve to the wrong spot (tours, approximated pins, your own stops) stay as coordinates.
+const G_COORD_ONLY=new Set(["Waimea, HI","Kona coffee farm tour","Manta ray night snorkel Kona","Pearl Harbor North Shore tour Waikiki","Clover and Mug Kona","Ellison Onizuka Kona International Airport rental car return"]);
+const gName=(p)=>{
+  const k=p.park;
+  if(!k||p.mine||G_COORD_ONLY.has(k)||/^-?\d+(\.\d+)?,\s*-?\d/.test(k))return `${p.ll[0]},${p.ll[1]}`;
+  const n=k.replace(/\s*(public\s+)?parking\b/i,"").replace(/\s+/g," ").trim();
+  return /\b(HI|Hawaii)$/.test(n)?n:n+", HI";
+};
 const gPlace=(p)=>p.ll?`https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}`:place(p.park);
 function popHTML(p){
   const links=p.park?(p.isle==="oahu"?`<a target="_blank" rel="noopener" href="${transit(p.park)}">${T("bus")}</a><a target="_blank" rel="noopener" href="${uber(p.park)}">${T("uber")}</a>`:`<a target="_blank" rel="noopener" href="${drive(p.park)}">${T("nav")}</a>`):"";
@@ -1041,9 +1050,9 @@ function drawMap(){
   if(!open){bar.innerHTML=`<span>${T("mapClosed")}</span>${toggle}`;return}
   ensureMap();MAP.invalidateSize();LAYER.clearLayers();
   const big=[],oahu=[];
-  if(d.isle!=="oahu"&&COORDS[d.start])big.push({ll:COORDS[d.start],home:1,name:T("hotelStart")});
+  if(d.isle!=="oahu"&&COORDS[d.start])big.push({ll:COORDS[d.start],home:1,park:d.start,name:T("hotelStart")});
   mp.pts.forEach(p=>(p.isle==="oahu"?oahu:big).push(p));
-  if(d.isle==="big"&&COORDS[d.end])big.push({ll:COORDS[d.end],home:1,name:T("hotelBack")});
+  if(d.isle==="big"&&COORDS[d.end])big.push({ll:COORDS[d.end],home:1,park:d.end,name:T("hotelBack")});
   const all=[...big,...oahu],homes=new Set();
   all.forEach(p=>{
     if(p.home){const k=p.ll.join(",");if(homes.has(k))return;homes.add(k)}
@@ -1052,10 +1061,10 @@ function drawMap(){
   });
   const sig=d.id+"|"+all.map(p=>p.ll.join(",")).join(";");
   drawSig=sig;
-  const gl=all.filter((p,i,a)=>!(p.home&&i>0&&a[0].home&&a[0].ll+""===p.ll+"")).map(p=>`${p.ll[0]},${p.ll[1]}`);
+  const gl=all.filter((p,i,a)=>!(p.home&&i>0&&a[0].home&&a[0].ll+""===p.ll+"")).map(gName).filter((g,i,a)=>!i||g!==a[i-1]);
   const gfab=document.getElementById("gfab");
   gfab.textContent=T("gOpen");
-  gfab.href=gl.length>1?`https://www.google.com/maps/dir/?api=1&origin=${gl[0]}&destination=${gl[gl.length-1]}${gl.length>2?`&waypoints=${enc(gl.slice(1,-1).slice(0,9).join("|"))}`:""}${oahu.length&&!big.length?"":"&travelmode=driving"}`:(gl[0]?`https://www.google.com/maps/search/?api=1&query=${gl[0]}`:"https://www.google.com/maps");
+  gfab.href=gl.length>1?`https://www.google.com/maps/dir/?api=1&origin=${enc(gl[0])}&destination=${enc(gl[gl.length-1])}${gl.length>2?`&waypoints=${enc(gl.slice(1,-1).slice(0,9).join("|"))}`:""}${oahu.length&&!big.length?"":"&travelmode=driving"}`:(gl[0]?`https://www.google.com/maps/search/?api=1&query=${enc(gl[0])}`:"https://www.google.com/maps");
   const afterStop=pendingAfter&&planStops(d).find(x=>x.id===pendingAfter);
   document.getElementById("mapQ").placeholder=afterStop?T("mapQAfter")(L(afterStop.n)):T("mapQ");
   const setBar=txt=>{bar.innerHTML=`<span>${txt?`<b>${esc(txt)}</b><br>`:""}<span class="stamp">${T("mapHint")}</span></span>${toggle}`};

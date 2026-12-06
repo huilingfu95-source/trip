@@ -6,7 +6,7 @@ Four compressed Unsplash photos live in `photos/` and are listed in `LOCAL_PHOTO
 
 ## Live data (free, no API keys)
 - Volcano: the newest USGS Hawaiian Volcano Observatory notice, refreshed every 15 minutes while the page is open.
-- Eruption alerts: GitHub Actions checks every 12 hours in the background (`.github/workflows/volcano.yml` + `scripts/volcano-watch.mjs`) and pushes new eruption forecasts, or an eruption in progress, to the ntfy topic `hawaii-trip-kilauea-a9a32bf4e1`. Install the ntfy app and subscribe to that topic. You can run it by hand from the repo's Actions tab. When a forecast lands on Dec 19–21, the volcano day moves automatically; "Keep original plan" turns that off.
+- Eruption alerts: GitHub Actions checks every 12 hours in the background (`.github/workflows/volcano.yml` + `scripts/volcano-watch.mjs`) and pushes new eruption forecasts, or an eruption in progress, to the ntfy topic `hawaii-trip-kilauea-a9a32bf4e1`. Install the ntfy app and subscribe to that topic. You can run it by hand from the repo's Actions tab. When a forecast lands on Dec 19–21, the volcano day moves automatically; "Keep the original plan" turns that off.
 - Weather: daily rain chance from Open-Meteo, refreshed every 30 minutes, up to 16 days ahead.
 - Road closures: HDOT's public lane-closure layer, matched to each day's route, refreshed every 30 minutes.
 - Preview the volcano adjustment: add `?erupt=2026-12-19` or `?erupt=now` to the URL.

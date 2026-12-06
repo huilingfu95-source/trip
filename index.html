@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#EAF3FA">
+<meta name="theme-color" content="#FBF4EC">
 <title>Hawaiʻi 12.18–12.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Fredoka:wght@400;500;600&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
 :root{
-  --paper:#EAF3FA; --paper-2:#DCEBF7; --bubble:#FFFFFF; --ink:#0F2A3F; --muted:#4C677C; --faint:#8AA2B4;
-  --line:rgba(15,42,63,.10); --gold:#1A6FB5; --gold-soft:#E3F0FB; --alert:#D9480F; --food:#E07A5F;
+  --paper:#FBF4EC; --paper-2:#F5E8DA; --bubble:#FFFFFF; --ink:#3B2618; --muted:#7A5C48; --faint:#AD9483;
+  --line:rgba(59,38,24,.12); --gold:#C4532F; --gold-soft:#FBE3D6; --alert:#B3261E; --food:#E07A5F;
   --display:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif;
   --cn:"Noto Serif SC","Songti SC",serif;
-  --sans:"Fredoka","Jost",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --sans:"Jost",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   color-scheme:light; box-sizing:border-box;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#0C1A25; --paper-2:#12293A; --bubble:#132B3D; --ink:#E6F1FA; --muted:#9DB5C7; --faint:#6B8598;
-    --line:rgba(230,241,250,.10); --gold:#5AB0F0; --gold-soft:rgba(90,176,240,.14); --alert:#FF8A5B; --food:#F09A80; color-scheme:dark}
+  :root{--paper:#1E1612; --paper-2:#2A1F19; --bubble:#2A1F19; --ink:#F6EBDD; --muted:#CDB6A2; --faint:#957C69;
+    --line:rgba(246,235,221,.10); --gold:#F08A5D; --gold-soft:rgba(240,138,93,.16); --alert:#FF8A5B; --food:#F09A80; color-scheme:dark}
 }
 *,*::before,*::after{box-sizing:inherit}
 html{background:#0E0C0A}
@@ -190,7 +190,7 @@ nav.tabs a[aria-current="page"]::before{content:"";position:absolute;top:-1px;le
 .view{display:none}.view.on{display:block}
 
 /* ===== blue bubble theme ===== */
-.wrap{display:flow-root;border-top:0;border-radius:22px;box-shadow:0 30px 80px rgba(5,25,45,.45)}
+.wrap{display:flow-root;border-top:0;border-radius:22px;box-shadow:0 30px 80px rgba(40,20,10,.45)}
 .days{background:var(--paper);box-shadow:none;border-bottom:0;padding-bottom:8px;gap:4px}
 .day{border-radius:16px;padding:6px 0 8px}
 .day[aria-current="true"]{background:var(--gold)}
@@ -202,13 +202,13 @@ nav.tabs a[aria-current="page"]::before{content:"";position:absolute;top:-1px;le
 .btn{background:var(--gold);border-color:var(--gold);color:#fff;border-radius:999px;letter-spacing:.14em}
 .btn.ghost{background:var(--bubble);color:var(--gold);border:1.5px solid var(--gold)}
 .note-line{border-left:0;border-radius:16px;background:var(--paper-2);color:var(--ink)}
-.live{border:0;border-radius:18px;background:var(--bubble);box-shadow:0 4px 18px rgba(15,42,63,.08)}
+.live{border:0;border-radius:18px;background:var(--bubble);box-shadow:0 4px 18px rgba(59,38,24,.08)}
 .tlink{color:var(--gold)}
 
 /* each stop = its own bubble, no timeline line */
 ol.tl{padding:0 16px}
 .st{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ck t" "ck bd";column-gap:14px;row-gap:2px;
-  background:var(--bubble);border-radius:20px;padding:16px 18px 16px 16px;margin-bottom:14px;box-shadow:0 2px 4px rgba(15,42,63,.05),0 8px 24px rgba(15,42,63,.08)}
+  background:var(--bubble);border-radius:20px;padding:16px 18px 16px 16px;margin-bottom:14px;box-shadow:0 2px 4px rgba(59,38,24,.05),0 8px 24px rgba(59,38,24,.08)}
 .st::before{display:none}
 .st .t{grid-area:t;justify-self:start;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-weight:500;font-size:.74rem;letter-spacing:.04em}
 .st .t:empty{display:none}
@@ -234,30 +234,30 @@ ol.tl{padding:0 16px}
 .fee{color:var(--muted)}
 .fee.paid{color:var(--alert);font-weight:500}
 .st .sub{border-left:0;background:var(--paper);border-radius:14px;padding:10px 14px}
-.cform{border:0;border-radius:20px;background:var(--bubble);box-shadow:0 8px 24px rgba(15,42,63,.12);margin:0 0 14px}
+.cform{border:0;border-radius:20px;background:var(--bubble);box-shadow:0 8px 24px rgba(59,38,24,.12);margin:0 0 14px}
 .addday{margin:6px 16px 0}
 
 /* lists as bubbles too */
 .list{margin:0 16px}
-.it{background:var(--bubble);border-radius:20px;padding:16px 18px;margin-bottom:12px;border-bottom:0;box-shadow:0 2px 4px rgba(15,42,63,.05),0 8px 24px rgba(15,42,63,.08)}
+.it{background:var(--bubble);border-radius:20px;padding:16px 18px;margin-bottom:12px;border-bottom:0;box-shadow:0 2px 4px rgba(59,38,24,.05),0 8px 24px rgba(59,38,24,.08)}
 .it h3,:lang(zh) .it h3{font-family:var(--sans);font-size:1.02rem;font-weight:600;letter-spacing:0}
 .picker button,.addbtn{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;background:var(--bubble)}
 .picker button:hover,.addbtn:hover{background:var(--gold);color:#fff}
 .added{color:var(--gold)}
-textarea{border:0;border-radius:18px;background:var(--bubble);box-shadow:0 8px 24px rgba(15,42,63,.08)}
+textarea{border:0;border-radius:18px;background:var(--bubble);box-shadow:0 8px 24px rgba(59,38,24,.08)}
 
 /* bottom bar */
-nav.tabs .in{background:rgba(12,38,60,.94);border:0;border-radius:20px}
-nav.tabs a{color:rgba(230,241,250,.6)}
+nav.tabs .in{background:rgba(48,30,20,.92);border:0;border-radius:20px}
+nav.tabs a{color:rgba(251,240,228,.62)}
 nav.tabs a[aria-current="page"]{color:#fff}
-nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-radius:3px;background:#5AB0F0}
+nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-radius:3px;background:#F4A672}
 
 /* map */
 .day-head.top{padding-bottom:0}
 .day-head.top h2{margin-bottom:0}
 .day-head.rest{padding-top:18px}
-.mapbox{margin:20px 16px 0;border-radius:22px;overflow:hidden;background:var(--bubble);box-shadow:0 2px 4px rgba(15,42,63,.06),0 12px 32px rgba(15,42,63,.14)}
-#dayMap{height:360px;background:#dfe9f1}
+.mapbox{margin:20px 16px 0;border-radius:22px;overflow:hidden;background:var(--bubble);box-shadow:0 2px 4px rgba(59,38,24,.06),0 12px 32px rgba(59,38,24,.14)}
+#dayMap{height:360px;background:#EFE6DA}
 .mapbox.closed #dayMap{display:none}
 .mapbar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 16px;font-size:.84rem;color:var(--muted)}
 .mapbar b{color:var(--ink);font-weight:600}
@@ -265,11 +265,11 @@ nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-rad
 .leaflet-container{font-family:var(--sans)}
 .mk{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:600 13px/1 var(--sans);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .mk.mine{background:#fff;color:var(--gold);border:2px dashed var(--gold)}
-.mk.home{background:#0F2A3F}
-.mk.sub{width:14px;height:14px;margin:7px;background:#5AB0F0;border-width:2px}
+.mk.home{background:#3B2618}
+.mk.sub{width:14px;height:14px;margin:7px;background:#F4A672;border-width:2px}
 .mk.pick{background:var(--alert);font-size:16px}
 .mk.ghost{width:22px;height:22px;margin:3px;font-size:11px;background:#fff;color:var(--gold);opacity:.85}
-.pop b{display:block;font-size:.95rem;margin-bottom:8px;color:#0F2A3F}
+.pop b{display:block;font-size:.95rem;margin-bottom:8px;color:#3B2618}
 .pop a,.pop button{display:inline-block;margin:0 6px 4px 0;padding:6px 12px;border-radius:999px;background:var(--gold);color:#fff!important;font:600 .75rem var(--sans);border:0;cursor:pointer}
 .num{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin:0 6px 0 -6px;border-radius:999px;background:var(--gold);color:#fff;font-size:.72rem;font-weight:600}
 .st .bd h3,:lang(zh) .st .bd h3{font-size:1.12rem}
@@ -284,20 +284,20 @@ nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-rad
 #cpos{margin-bottom:14px}
 
 /* ===== cartoon icon theme ===== */
-:root{--fun:"Fredoka","ZCOOL KuaiLe","PingFang SC",sans-serif}
-.wrap{background:rgba(224,240,253,.6);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(5,25,45,.28)}
-.days{background:rgba(224,240,253,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+:root{--fun:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif}
+.wrap{background:rgba(255,248,240,.42);backdrop-filter:blur(5px) saturate(1.1);-webkit-backdrop-filter:blur(5px) saturate(1.1);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(40,20,10,.28)}
+.days{background:rgba(255,248,240,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .veil{background:rgba(12,10,8,.16)}
-.day .d,.day-head h2,:lang(zh) .day-head h2,h2.title,:lang(zh) h2.title{font-family:var(--fun);font-weight:500;letter-spacing:.02em;color:#0B3A63}
+.day .d,.day-head h2,:lang(zh) .day-head h2,h2.title,:lang(zh) h2.title{font-family:var(--fun);font-weight:500;letter-spacing:.02em;color:#4A2A17}
 :lang(zh) .day-head h2,:lang(zh) h2.title{font-size:1.8rem;line-height:1.35}
 .btn,nav.tabs a,.picker button,.addbtn{font-family:var(--fun);text-transform:none;letter-spacing:.04em}
 .btn{font-size:.92rem;font-weight:500}
 nav.tabs a{font-size:.74rem}
-.st{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);border-radius:32px;box-shadow:none;padding:14px 18px 14px 14px;column-gap:14px;margin-bottom:12px}
-.st.off{background:rgba(255,255,255,.3);opacity:.8}
-.st .bd h3,:lang(zh) .st .bd h3{font-family:var(--fun);font-weight:500;font-size:1.18rem;color:#0B3A63;letter-spacing:.01em}
-.st>.ck,.st>span.ck{position:relative;width:54px;height:54px;border:0;border-radius:50%;margin-top:0;background:radial-gradient(circle at 35% 30%,#fff 0%,#e4f2fd 60%,#cfe6fa 100%);box-shadow:0 4px 12px rgba(26,111,181,.18),inset 0 -3px 0 rgba(26,111,181,.10);display:grid;place-items:center;transition:transform .15s,filter .2s}
-.on>.ck{background:radial-gradient(circle at 35% 30%,#fff 0%,#e4f2fd 60%,#cfe6fa 100%)}
+.st{background:rgba(255,252,247,.86);border:1px solid rgba(255,255,255,.8);border-radius:32px;box-shadow:none;padding:14px 18px 14px 14px;column-gap:14px;margin-bottom:12px}
+.st.off{background:rgba(255,252,247,.55);opacity:.85}
+.st .bd h3,:lang(zh) .st .bd h3{font-family:var(--fun);font-weight:500;font-size:1.18rem;color:#4A2A17;letter-spacing:.01em}
+.st>.ck,.st>span.ck{position:relative;width:54px;height:54px;border:0;border-radius:50%;margin-top:0;background:radial-gradient(circle at 35% 30%,#fff 0%,#FDF0E6 60%,#F6DCC8 100%);box-shadow:0 4px 12px rgba(196,83,47,.18),inset 0 -3px 0 rgba(196,83,47,.10);display:grid;place-items:center;transition:transform .15s,filter .2s}
+.on>.ck{background:radial-gradient(circle at 35% 30%,#fff 0%,#FDF0E6 60%,#F6DCC8 100%)}
 .st>.ck:active{transform:scale(.9)}
 .ck .em{font-size:28px;line-height:1}
 .ck .tick{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid #fff}
@@ -305,47 +305,59 @@ nav.tabs a{font-size:.74rem}
 .st.off .ck .tick{display:none}
 .ck.static{border:0}
 .ck.static .tick{display:none}
-.st.mine{border:2px dashed rgba(26,111,181,.45)}
-.st .t{background:rgba(26,111,181,.1);font-family:var(--fun)}
+.st.mine{border:2px dashed rgba(196,83,47,.45)}
+.st .t{background:rgba(196,83,47,.1);font-family:var(--fun)}
 .meta a,.meta button{background:rgba(255,255,255,.85);font-family:var(--fun);letter-spacing:.04em;text-transform:none;font-size:.74rem}
-.it{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);border-radius:30px;box-shadow:none}
-.it h3,:lang(zh) .it h3{font-family:var(--fun);font-weight:500;font-size:1.1rem;color:#0B3A63}
-.live,.note-line,.cform,textarea{background:rgba(255,255,255,.6);box-shadow:none}
-.mapbox{background:rgba(255,255,255,.7)}
+.it{background:rgba(255,252,247,.86);border:1px solid rgba(255,255,255,.8);border-radius:30px;box-shadow:none}
+.it h3,:lang(zh) .it h3{font-family:var(--fun);font-weight:500;font-size:1.1rem;color:#4A2A17}
+.live,.note-line,.cform,textarea{background:rgba(255,252,247,.86);box-shadow:none}
+.mapbox{background:rgba(255,252,247,.88)}
 .mapwrap{position:relative}
 .mapbox.closed .mapwrap{display:none}
 #dayMap{height:400px}
-#volMap{height:380px;background:#dfe9f1}
+#volMap{height:380px;background:#EFE6DA}
 #vgfab{top:12px}
 .mapsearch{position:absolute;top:10px;left:10px;right:10px;z-index:600}
-.mapsearch input{width:100%;border:0;border-radius:999px;padding:12px 18px;font:500 .95rem var(--fun);background:#fff;color:#0F2A3F;box-shadow:0 4px 16px rgba(0,0,0,.18);-webkit-appearance:none;appearance:none}
+.mapsearch input{width:100%;border:0;border-radius:999px;padding:12px 18px;font:500 .95rem var(--fun);background:#fff;color:#3B2618;box-shadow:0 4px 16px rgba(0,0,0,.18);-webkit-appearance:none;appearance:none}
 .mapsearch input:focus{outline:2px solid var(--gold)}
 .sug{margin-top:6px;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden;max-height:260px;overflow-y:auto}
 .sug:empty{display:none}
-.sug button{display:block;width:100%;text-align:left;padding:10px 16px;border-bottom:1px solid #eef3f8;font-family:var(--fun);color:#0F2A3F}
-.sug button span{display:block;font-size:.74rem;color:#4C677C}
-.gfab{position:absolute;top:62px;right:10px;z-index:600;background:#fff;border-radius:999px;padding:8px 14px;font:600 .8rem var(--fun);color:#1A6FB5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.pickcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:1000;background:#fff;color:#0F2A3F;border-radius:24px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:var(--fun)}
+.sug button{display:block;width:100%;text-align:left;padding:10px 16px;border-bottom:1px solid #F6EDE4;font-family:var(--fun);color:#3B2618}
+.sug button span{display:block;font-size:.74rem;color:#7A5C48}
+.gfab{position:absolute;top:62px;right:10px;z-index:600;background:#fff;border-radius:999px;padding:8px 14px;font:600 .8rem var(--fun);color:#C4532F;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.pickcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:1000;background:#fff;color:#3B2618;border-radius:24px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:var(--fun)}
 .pickcard[hidden]{display:none}
 .pk-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.pk-top b{font-size:1.08rem;font-weight:600;color:#0B3A63}
-.pk-x{width:28px;height:28px;border-radius:50%;background:#eef3f8;flex:none}
-.pickcard .addr{font-size:.78rem;color:#4C677C;margin-top:2px}
-.pickcard .chips{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:10px 0 2px;font-size:.74rem;color:#4C677C;scrollbar-width:none}
+.pk-top b{font-size:1.08rem;font-weight:600;color:#4A2A17}
+.pk-x{width:28px;height:28px;border-radius:50%;background:#F6EDE4;flex:none}
+.pickcard .addr{font-size:.78rem;color:#7A5C48;margin-top:2px}
+.pickcard .chips{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:10px 0 2px;font-size:.74rem;color:#7A5C48;scrollbar-width:none}
 .pickcard .chips span{white-space:nowrap}
-.pickcard .chips button{white-space:nowrap;padding:5px 11px;border-radius:999px;background:#E3F0FB;color:#1A6FB5;font-size:.76rem}
+.pickcard .chips button{white-space:nowrap;padding:5px 11px;border-radius:999px;background:#FBE3D6;color:#C4532F;font-size:.76rem}
 .pk-after{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.82rem}
-.pk-after select{flex:1;min-width:0;border:0;border-radius:12px;background:#eef3f8;padding:7px 10px;font:inherit;color:inherit}
+.pk-after select{flex:1;min-width:0;border:0;border-radius:12px;background:#F6EDE4;padding:7px 10px;font:inherit;color:inherit}
 .pickcard .acts{display:flex;gap:12px;align-items:center;margin-top:12px}
 .mk{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--gold);display:grid;place-items:center;font-size:21px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .mk.mine{border-style:dashed}
-.mk.home{border-color:#0F2A3F}
+.mk.home{border-color:#3B2618}
 .mk.sub{width:30px;height:30px;margin:5px;font-size:15px;border-width:2px}
 .mk.pick{background:var(--alert);border-color:#fff;font-size:20px}
 .mk.ghost{width:30px;height:30px;margin:5px;font-size:15px;border-width:2px;opacity:.75}
 .pop b{font-family:var(--fun);font-weight:500}
-.day-head p,.wx,.hint,.lead{color:#1F3F58}
-.wx b{color:#0B3A63}
+.day-head p,.wx,.hint,.lead{color:#5A3D2B}
+.wx b{color:#4A2A17}
+.gone{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 16px 10px;font-size:.8rem;color:var(--muted)}
+.gone button{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.85);font-size:.8rem}
+/* ===== hero fonts + warm photo theme ===== */
+.day .d,.day-head h2,h2.title,.st .bd h3,.it h3,.live .vs,.pk-top b,.pop b{font-family:var(--fun)}
+.day-head h2,h2.title{font-weight:500;letter-spacing:.04em;font-size:2.4rem}
+:lang(zh) .day-head h2,:lang(zh) h2.title{font-weight:500;font-size:1.65rem;letter-spacing:.1em}
+.st .bd h3,.it h3{font-weight:600;font-size:1.35rem;letter-spacing:.01em}
+:lang(zh) .st .bd h3,:lang(zh) .it h3{font-size:1.08rem;font-weight:600;letter-spacing:.04em}
+.btn,nav.tabs a,.picker button,.addbtn,.meta a,.meta button,.st .t,.gfab,.pickcard,.mapsearch input,.sug button,.gone,.gone button{font-family:var(--sans)}
+.day-head h2,h2.title,.day .d{color:#4A2A17}
+.wrap{box-shadow:0 20px 60px rgba(40,20,10,.3)}
+.day-head p,.wx,.hint,.lead{text-shadow:0 1px 8px rgba(255,248,240,.9)}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none!important}.live .dot.on{animation:none}}
 </style>
 </head>
@@ -384,7 +396,8 @@ nav.tabs a{font-size:.74rem}
 
 <script>
 const HOTEL="Royal Kona Resort, Kailua-Kona, HI";
-const OHOTEL="Waikiki Beach, Honolulu, HI";
+const OHOTEL="Royal Garden at Waikiki, 440 Olohana St, Honolulu, HI";
+const WBEACH="Waikiki Beach, Honolulu, HI";
 const KOA="Ellison Onizuka Kona International Airport";
 const HNL="Daniel K. Inouye International Airport";
 const enc=encodeURIComponent;
@@ -413,7 +426,7 @@ const UI={
   volT:"火山国家公园",volL:d=>`火山日：12/${d}。$30/车，7 天内可重复进入，园内停车免费。`,volNote:d=>`这里选中的点会加进 12/${d} 的全天路线。前四站合计约 2 小时。`,volNow:"火山正在喷发：喷发观景台已排到最前面。",
   usgs:"USGS 喷发状态",nps:"国家公园官网",foodT:"美食与备选",foodL:"行程里所有吃的，以及可以加进某一天的备选。",ideaT:"备选，可以加进某一天",skipT:"这次先不去",
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
-  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"删除",needName:"写一个名称",
+  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
   notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
@@ -439,7 +452,7 @@ const UI={
   volT:"Volcanoes National Park",volL:d=>`Volcano day: Dec ${d}. $30 per car, valid 7 days, parking inside is free.`,volNote:d=>`Selected stops here are added to the Dec ${d} route. The first four take about 2 hours.`,volNow:"Kīlauea is erupting: the eruption viewpoints are now first.",
   usgs:"USGS eruption status",nps:"Park website",foodT:"Food & ideas",foodL:"Every food stop on the trip, plus ideas you can add to a day.",ideaT:"Ideas you can add to a day",skipT:"Skipping this trip",
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
-  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"Delete",needName:"Give it a name",
+  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
   notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
@@ -467,13 +480,16 @@ const L=v=>Array.isArray(v)?(lang==="zh"?v[0]:v[1]):v;
 const DAYS=[
  {id:"d18",d:18,wd:5,isle:"big",start:KOA,end:HOTEL,wx:["kona"],
   title:["抵达 Kona，西海岸慢慢玩","Arrive in Kona, take it slow"],
-  lead:["落地取车，吃炸鸡、补货，回酒店躺平，晚上去圣诞活动。","Pick up the car, fried chicken, a grocery run, pool time, then a Christmas night out."],
+  lead:["一早从旧金山飞过来，落地取车，吃炸鸡，Costco、Poke 和 KTA 一趟补齐，回酒店躺平，晚上去圣诞活动。","Morning flight from SFO, pick up the car, fried chicken, one run for Costco, poke and KTA, pool time, then a Christmas night out."],
   stops:[
+   {id:"fly0",t:"07:00",n:["AS693 SFO → KOA","AS693 SFO → KOA"],note:["Alaska Airlines，10:38 到 Kona。","Alaska Airlines, lands in Kona at 10:38."]},
    {id:"koa",t:"10:38",n:["Kona 机场落地","Land at Kona (KOA)"],park:KOA},
-   {id:"car",t:"11:30",n:["取车","Pick up rental car"],note:["按租车公司指示到取车点。","Follow your rental company’s pickup signs."]},
+   {id:"car",t:"11:30",n:["取车","Pick up rental car"],note:["Costco Travel 套餐里的租车，按租车公司指示到取车点。","The rental from your Costco Travel package; follow the company’s pickup signs."]},
    {id:"tenka",t:"12:00",n:["Tenkatori Kona","Tenkatori Kona"],eat:["日式炸鸡、炸鸡胗","Japanese fried chicken and fried gizzards"],fee:"free",park:"Tenkatori Kona"},
-   {id:"costco",t:"13:00",n:["Costco 补货","Costco grocery run"],note:["水、零食、早餐、水果。","Water, snacks, breakfast, fruit."],fee:"free",park:"Costco Kailua-Kona"},
-   {id:"hotel1",t:"15:00",n:["Royal Kona Resort 入住","Check in at Royal Kona Resort"],note:["泳池和海景躺椅，先休息。","Pool and ocean-view loungers."],fee:["酒店停车 $26/晚","Parking $26/night"],paid:1,park:HOTEL},
+   {id:"costco",t:"13:00",n:["Costco 补货","Costco grocery run"],note:["水、零食、早餐、水果。周五营业 10:00–20:30。","Water, snacks, breakfast, fruit. Open 10 am–8:30 pm on Fridays."],fee:"free",park:"Costco Kailua-Kona"},
+   {id:"pauhana",t:"14:00",n:["Pau Hana Poke","Pau Hana Poke"],eat:["Poke，买了带回酒店当晚饭","Poke to take back for dinner"],note:["和 Costco 同一趟。周一至周六白天营业，周日不开。","Same run as Costco. Open daytime Mon–Sat, not Sunday."],park:"Pau Hana Poke Kona"},
+   {id:"kta",t:"14:30",n:["KTA Super Stores","KTA Super Stores"],note:["本地超市：Spam 饭团、本地零食，还有比 Costco 小包装的东西。","Local supermarket: Spam musubi, island snacks, smaller packs than Costco."],fee:"free",park:"KTA Super Stores Kona"},
+   {id:"hotel1",t:"15:30",n:["Royal Kona Resort 入住","Check in at Royal Kona Resort"],note:["住到 12/22。泳池和海景躺椅，先休息。","Staying through Dec 22. Pool and ocean-view loungers."],fee:["酒店停车 $26/晚","Parking $26/night"],paid:1,park:HOTEL},
    {id:"magic",t:"16:30",n:["Magic Sands Beach","Magic Sands Beach"],note:["白沙滩，离酒店很近。","White-sand beach near the hotel."],fee:"free",opt:1,park:"Magic Sands Beach Park parking"},
    {id:"xmas18",t:"18:00",n:["Christmas at Keauhou","Christmas at Keauhou"],note:["圣诞活动 18:00–20:00，只有今天。","Christmas event 6–8 pm, tonight only."],fee:"free",park:"Keauhou Shopping Center parking",only:18},
    {id:"clover",t:"19:00",n:["Clover and Mug","Clover and Mug"],eat:["Ube Cream Croffle（紫薯奶油可颂华夫）","Ube cream croffle"],park:"Clover and Mug Kona"}
@@ -518,24 +534,25 @@ const DAYS=[
   ]},
  {id:"d22",d:22,wd:2,isle:"both",start:HOTEL,end:OHOTEL,wx:["kona","hnl"],
   title:["告别大岛，飞欧胡岛","Leave the Big Island, fly to Oʻahu"],
-  lead:["上午泳池和海景，退房还车。傍晚到檀香山（不租车），吃乌冬，看市政厅圣诞灯展。","Pool morning, then return the car. Car-free in Honolulu: udon and Christmas lights."],
-  tip:["欧胡岛不租车，酒店还没定，地图暂用 Waikiki 海滩代替。","No car on Oʻahu. The hotel isn’t booked yet; Waikīkī Beach is used as a placeholder."],
+  lead:["上午泳池和海景，11:30 还车，16:15 飞檀香山（欧胡岛不租车）。晚上在酒店附近听圣诞夏威夷音乐、吃韩烤，再去看市政厅灯展。","Pool morning, car back at 11:30, 4:15 pm flight to Honolulu (car-free on Oʻahu). Holiday Hawaiian music near the hotel, Korean BBQ, then the Christmas lights."],
+  tip:["欧胡岛不租车。还车到起飞中间有几个小时，可以在机场附近吃饭，或早点过安检。","No car on Oʻahu. There are a few hours between the car return and the flight: eat near the airport or go through security early."],
   stops:[
    {id:"pool",t:"08:00",n:["早餐、泳池、海边躺椅","Breakfast and pool"]},
-   {id:"out",t:"11:00",n:["退房","Check out"]},
-   {id:"poke",t:"11:15",n:["Da Poke Shack","Da Poke Shack"],eat:["Poke Bowl（推荐 Shoyu 和 Spicy Ahi）","Poke bowl, try shoyu and spicy ahi"],opt:1,park:"Da Poke Shack Kailua-Kona"},
-   {id:"ret",t:"12:30",n:["机场还车","Return the car"],note:["还车点看实际租车公司。","Check your rental company’s return lot."],park:KOA+" rental car return"},
-   {id:"fly",t:"16:15",n:["KOA → HNL","KOA → HNL"]},
+   {id:"out",t:"10:30",n:["退房","Check out"]},
+   {id:"ret",t:"11:30",n:["机场还车","Return the car"],note:["到套餐里那家租车公司的还车点。","Use the return lot of your package’s rental company."],park:KOA+" rental car return"},
+   {id:"fly",t:"16:15",n:["AS1127 KOA → HNL","AS1127 KOA → HNL"],note:["Alaska Airlines，飞行约 45 分钟。","Alaska Airlines, about 45 minutes in the air."]},
    {id:"hnl",t:"17:00",n:["抵达檀香山","Arrive in Honolulu"],isle:"oahu",park:HNL,note:["不租车：坐 Uber/Lyft 去 Waikiki 约 25–40 分钟，或订机场接驳车。公交只能带放腿上的小行李，大箱子上不了车。","No car: Uber/Lyft to Waikīkī takes about 25–40 minutes, or book an airport shuttle. TheBus only allows lap-size bags, so big suitcases won’t fit."]},
-   {id:"hotel2",t:"18:15",n:["Waikiki 酒店入住","Check in, Waikīkī"],note:["酒店待定。住 Waikiki，走路和坐公交都方便，没车也不用付停车费。","Hotel TBD. Waikīkī is walkable with good bus links, and no car means no parking fees."],isle:"oahu",park:OHOTEL},
-   {id:"maru",t:"19:00",n:["Marukame Udon Waikiki","Marukame Udon Waikīkī"],eat:["釜玉乌冬 + 现炸天妇罗","Kama-tama udon with fresh tempura"],note:["从酒店走路过去。经常排队，但翻台快。","Walk from the hotel. Usually a line, but it moves fast."],isle:"oahu",park:"Marukame Udon Waikiki"},
-   {id:"lights",t:"20:15",n:["Honolulu City Lights","Honolulu City Lights"],note:["市政厅圣诞灯展，免费，展到 12/30。从 Waikiki 坐公交约 25 分钟，或 Uber 约 15 分钟。","Christmas displays at Honolulu Hale, free, through Dec 30. About 25 min by bus or 15 min by Uber from Waikīkī."],isle:"oahu",fee:"free",park:"Honolulu Hale",web:"https://www.honolulu.gov/mayor/42nd-annual-honolulu-city-lights-brings-christmas-in-the-country-to-honolulu-hale-on-saturday-december-5/"}
+   {id:"hotel2",t:"18:00",n:["Waikiki Royal Garden 入住","Check in at Waikiki Royal Garden"],note:["住到 12/25。就在 Waikiki 里面，走路去海滩和 Beach Walk 都近。","Staying through Dec 25. Right in Waikīkī, a short walk to the beach and Beach Walk."],isle:"oahu",park:OHOTEL},
+   {id:"mele22",t:"18:30",n:["Seven Days of Holiday Mele","Seven Days of Holiday Mele"],note:["Beach Walk Plaza 的免费圣诞夏威夷音乐，每晚 18:00–19:00。今天到得晚，赶上后半场。","Free holiday Hawaiian music at Beach Walk Plaza, 6–7 pm nightly. You’ll catch the second half tonight."],isle:"oahu",fee:"free",park:"Waikiki Beach Walk Plaza"},
+   {id:"moob",t:"19:15",n:["Moobongri 韩烤","Moobongri Korean BBQ"],eat:["韩式烤肉晚餐","Korean BBQ dinner"],note:["还没订位。晚上人多，最好先订，或早点去排。","Not booked yet. It gets busy, so reserve or go early."],isle:"oahu",park:"Moobongri Honolulu"},
+   {id:"lights",t:"20:45",n:["Honolulu City Lights","Honolulu City Lights"],note:["市政厅圣诞灯展，免费，展到 12/30。从 Waikiki 坐公交约 25 分钟，或 Uber 约 15 分钟。","Christmas displays at Honolulu Hale, free, through Dec 30. About 25 min by bus or 15 min by Uber from Waikīkī."],isle:"oahu",fee:"free",park:"Honolulu Hale",web:"https://www.honolulu.gov/mayor/42nd-annual-honolulu-city-lights-brings-christmas-in-the-country-to-honolulu-hale-on-saturday-december-5/"}
   ]},
  {id:"d23",d:23,wd:3,isle:"oahu",wx:["nshore"],
   title:["珍珠港，再去北岸看大浪","Pearl Harbor, then North Shore surf"],
   lead:["早上珍珠港，中午菠萝冰淇淋和刨冰，北岸吃蒜香虾、看海龟和冬季大浪，日落后回 Waikiki。全程没车，公交加 Uber。","Pearl Harbor early, Dole Whip and shave ice, garlic shrimp, turtles and winter waves, then back to Waikīkī. Car-free: bus plus Uber."],
   tip:["USS Arizona 必须提前在 recreation.gov 订票（每人 $1），现场不再发票。不想自己转车，可以在「美食」页的备选里选「珍珠港 + 北岸一日游」，含酒店接送。","USS Arizona tickets must be booked on recreation.gov ($1 each). If you’d rather not juggle rides, the Food tab has a Pearl Harbor + North Shore tour with hotel pickup."],
   stops:[
+   {id:"iyasume",t:"06:30",n:["Musubi Cafe Iyasume","Musubi Cafe Iyasume"],eat:["饭团当早餐，去珍珠港路上吃","Musubi for breakfast on the way to Pearl Harbor"],note:["Waikiki 有两家（Lewers St、Kūhiō Ave），先确认开门时间。珍珠港不能带包，路上吃完。","Two shops in Waikīkī (Lewers St, Kūhiō Ave); check opening time. No bags at Pearl Harbor, so finish it on the way."],park:"Musubi Cafe Iyasume Waikiki"},
    {id:"pearl",t:"07:00",n:["Pearl Harbor 珍珠港","Pearl Harbor National Memorial"],note:["从 Waikiki 坐 Uber 约 25 分钟，公交约 1 小时。不能带包进场，有付费寄存。游客中心 7:00 开门，第一班 Arizona 船 8:00。","From Waikīkī about 25 min by Uber or an hour by bus. No bags allowed inside (paid storage on site). Visitor center opens 7 am; first USS Arizona boat 8 am."],fee:["船票 $1/人","$1/person boat ticket"],paid:1,park:"Pearl Harbor National Memorial",web:"https://www.recreation.gov/ticket/facility/233338"},
    {id:"dole",t:"10:45",n:["Dole Plantation","Dole Plantation"],eat:["Dole Whip 菠萝软冰淇淋","Dole Whip pineapple soft serve"],note:["从珍珠港打车约 30 分钟，或坐公交。","About 30 min from Pearl Harbor by Uber, or take the bus."],fee:"free",park:"Dole Plantation"},
    {id:"matsu",t:"12:00",n:["Matsumoto Shave Ice","Matsumoto Shave Ice"],eat:["夏威夷刨冰（加炼乳和冰淇淋底）","Shave ice with condensed milk and ice cream"],note:["Haleʻiwa 小镇里，接下来几家走路就到。","In Haleʻiwa town; the next stops are walkable."],park:"Matsumoto Shave Ice Haleiwa"},
@@ -545,30 +562,35 @@ const DAYS=[
    {id:"sunset",t:"16:30",n:["Sunset Beach / Pipeline","Sunset Beach / Pipeline"],note:["看冲浪高手和日落（约 18:00）。","Surfers and sunset around 6 pm."],fee:"free",park:"Sunset Beach Park"},
    {id:"back23",t:"18:15",n:["回 Waikiki","Back to Waikīkī"],note:["Uber 约 1 小时（车费较贵），公交约 2 小时。北岸车少，提前叫车。","About an hour by Uber (pricey) or two by bus. Few drivers up here, so request early."],park:OHOTEL}
   ]},
- {id:"d24",d:24,wd:4,isle:"oahu",wx:["kailua"],
-  title:["平安夜：钻石头山和东海岸","Christmas Eve: Diamond Head and the east coast"],
-  lead:["早上爬钻石头山，吃 Malasada，沿东海岸看喷泉洞和灯塔，Kailua 吃松饼、躺沙滩。东海岸用 Uber 一段一段叫。","Diamond Head in the morning, malasadas, the east coast, pancakes and beach time in Kailua. Hop the east coast by Uber."],
-  tip:["Diamond Head 非居民必须提前预约（步行入园 $5/人，没车不用付停车费），没有预约进不去。Makapuʻu 这类地方叫车可能要等。","Diamond Head requires a reservation for non-residents ($5/person on foot; no parking fee without a car). Rides can take a while at spots like Makapuʻu."],
+ {id:"d24",d:24,wd:4,isle:"oahu",wx:["hnl","kailua"],
+  title:["平安夜：钻石头山、冲浪圣诞老人、东海岸","Christmas Eve: Diamond Head, surfing Santa, the east coast"],
+  lead:["早上爬钻石头山、吃 Malasada，上午在 Queen's Beach 看冲浪圣诞老人，下午用 Uber 去东海岸看喷泉洞、灯塔和 Kailua 海滩，晚上回 Waikiki 听圣诞音乐。","Diamond Head and malasadas, the surfing Santa at Queen’s Beach, the east coast by Uber in the afternoon, then holiday music back in Waikīkī."],
+  tip:["Diamond Head 非居民必须提前预约（步行入园 $5/人），没有预约进不去。平安夜很多餐厅要订位；STIX Asia 是美食广场，不用订。","Diamond Head requires a reservation for non-residents ($5/person on foot). Many restaurants need bookings on Christmas Eve; STIX Asia is a food court, no booking needed."],
   stops:[
    {id:"dh",t:"07:00",n:["Diamond Head 钻石头山","Diamond Head"],note:["从 Waikiki 坐公交或 Uber 约 10 分钟。来回约 1.5 小时，早去凉快。","About 10 min from Waikīkī by bus or Uber. About 1.5 hrs round trip; go early."],fee:["$5/人","$5/person"],paid:1,park:"Diamond Head State Monument",web:"https://gostateparks.hawaii.gov/diamondhead"},
-   {id:"leon",t:"09:00",n:["Leonard's Bakery","Leonard's Bakery"],eat:["Malasada 葡式甜甜圈（原味糖粉 + Haupia 椰奶馅）","Malasadas: original sugar and haupia-filled"],note:["从钻石头山打车约 10 分钟。","About 10 min from Diamond Head by Uber."],park:"Leonard's Bakery Honolulu"},
-   {id:"halona",t:"10:00",n:["Halona Blowhole","Hālona Blowhole"],note:["海浪从岩洞喷出。从 Leonard's 打车约 20 分钟。","Ocean spray through a lava tube. About 20 min from Leonard’s by Uber."],fee:"free",park:"Halona Blowhole Lookout"},
-   {id:"maka",t:"10:45",n:["Makapuʻu 灯塔步道","Makapuʻu Lighthouse Trail"],note:["离 Halona 约 5 分钟车程。铺装步道来回约 1.5 小时，冬天有机会看到座头鲸。下山前先叫车去 Kailua。","About 5 min from Hālona. Paved trail, about 1.5 hrs round trip; humpbacks possible in winter. Request your ride to Kailua before you come down."],fee:"free",park:"Makapuu Point Lighthouse Trail"},
-   {id:"cinn",t:"12:30",n:["Cinnamon's Restaurant","Cinnamon's Restaurant"],eat:["红丝绒松饼、番石榴戚风松饼","Red velvet pancakes and guava chiffon pancakes"],note:["Kailua 早午餐，下午较早打烊。","Kailua brunch spot; closes early afternoon."],park:"Cinnamon's Restaurant Kailua"},
-   {id:"kailua",t:"13:45",n:["Kailua Beach / Lanikai","Kailua Beach / Lanikai"],note:["从 Cinnamon's 走路约 20 分钟，或短程打车。","About a 20-minute walk from Cinnamon’s, or a short Uber."],fee:"free",park:"Kailua Beach Park"},
-   {id:"pali",t:"16:00",n:["Nuʻuanu Pali Lookout","Nuʻuanu Pali Lookout"],note:["没车不好单独去：从 Kailua 回市区时，让 Uber 加一个中途停靠点，停 10 分钟拍照。风很大。","Hard without a car: add it as a stop on your Uber back to town and pause 10 minutes. Very windy."],fee:"free",opt:1,park:"Nuuanu Pali Lookout"},
-   {id:"wsun",t:"17:30",n:["Waikiki 海滩日落","Sunset on Waikīkī Beach"],note:["Kailua 回 Waikiki：Uber 约 30 分钟，公交约 1 小时。平安夜晚餐建议提前订位。","Kailua to Waikīkī: about 30 min by Uber or an hour by bus. Book Christmas Eve dinner ahead."],fee:"free",park:OHOTEL}
+   {id:"leon",t:"09:00",n:["Leonard's Bakery","Leonard's Bakery"],eat:["Malasada 葡式甜甜圈（原味糖粉 + Haupia 椰奶馅）","Malasadas: original sugar and haupia-filled"],note:["从钻石头山打车约 10 分钟。吃完走路去 Queen's Beach 约 20 分钟。","About 10 min from Diamond Head by Uber; then about a 20-minute walk to Queen’s Beach."],park:"Leonard's Bakery Honolulu"},
+   {id:"santa",t:"10:00",n:["Barefoot Santa 冲浪圣诞老人","Barefoot Santa, the surfing Santa"],note:["Queen's Beach，10:00–13:00。看圣诞老人冲浪、合影。","Queen’s Beach, 10 am–1 pm. Watch Santa surf and get a photo."],park:"Queen's Beach Waikiki"},
+   {id:"halona",t:"13:15",n:["Halona Blowhole","Hālona Blowhole"],note:["海浪从岩洞喷出。从 Waikiki 打车约 25 分钟。","Ocean spray through a lava tube. About 25 min from Waikīkī by Uber."],fee:"free",park:"Halona Blowhole Lookout"},
+   {id:"maka",t:"14:00",n:["Makapuʻu 灯塔步道","Makapuʻu Lighthouse Trail"],note:["离 Halona 约 5 分钟车程。铺装步道来回约 1.5 小时，冬天有机会看到座头鲸。下山前先叫车去 Kailua。","About 5 min from Hālona. Paved trail, about 1.5 hrs round trip; humpbacks possible in winter. Request your ride to Kailua before you come down."],fee:"free",park:"Makapuu Point Lighthouse Trail"},
+   {id:"kailua",t:"15:45",n:["Kailua Beach / Lanikai","Kailua Beach / Lanikai"],note:["从 Makapuʻu 打车约 20 分钟。白沙、浅蓝色的海。","About 20 min from Makapuʻu by Uber. White sand, pale blue water."],fee:"free",park:"Kailua Beach Park"},
+   {id:"pali",t:"17:00",n:["Nuʻuanu Pali Lookout","Nuʻuanu Pali Lookout"],note:["没车不好单独去：从 Kailua 回市区时，让 Uber 加一个中途停靠点，停 10 分钟拍照。风很大。","Hard without a car: add it as a stop on your Uber back to town and pause 10 minutes. Very windy."],fee:"free",opt:1,park:"Nuuanu Pali Lookout"},
+   {id:"mele24",t:"18:00",n:["Seven Days of Holiday Mele","Seven Days of Holiday Mele"],note:["Beach Walk Plaza，18:00–19:00，免费。Kailua 回 Waikiki 坐 Uber 约 30 分钟。","Beach Walk Plaza, 6–7 pm, free. About 30 min by Uber from Kailua."],fee:"free",park:"Waikiki Beach Walk Plaza"},
+   {id:"stix",t:"19:00",n:["STIX Asia","STIX Asia"],eat:["亚洲美食广场，平安夜晚饭不用订位","Asian food court; no booking needed on Christmas Eve"],note:["在 Waikiki Shopping Plaza 里，从酒店走路就到。","Inside Waikiki Shopping Plaza, walkable from the hotel."],park:"STIX Asia Waikiki"}
   ]},
  {id:"d25",d:25,wd:5,isle:"oahu",wx:["hnl"],
-  title:["圣诞节，慢慢过","Christmas Day, slow and easy"],
-  lead:["很多景点和店圣诞当天关门（珍珠港也闭馆），今天在 Waikiki 附近走路，以海滩和散步为主。","Many places close on Christmas, Pearl Harbor included, so it’s a walkable beach-and-stroll day around Waikīkī."],
-  tip:["离开的航班时间还没定，定了写在备忘录里。","Departure flight isn’t set yet; add it in Notes."],
+  title:["圣诞节，慢慢过，坐红眼回家","Christmas Day, then the red-eye home"],
+  lead:["很多景点圣诞当天关门（珍珠港也闭馆）。今天在 Waikiki 附近散步、吃拉面，晚上听完圣诞音乐去机场，坐 23:37 的航班回旧金山。","Many places close on Christmas, Pearl Harbor included. A walkable day around Waikīkī with ramen, holiday music, then the 11:37 pm flight to San Francisco."],
+  tip:["退房后把行李寄存在酒店前台，晚上回来取。圣诞当天很多店会改营业时间，出门前确认。","After check-out, leave your bags at the front desk and collect them in the evening. Many places change their hours on Christmas; check before you go."],
   stops:[
-   {id:"wbeach",t:"08:00",n:["Waikiki 海滩晨泳","Morning swim, Waikīkī"],fee:"free",park:OHOTEL},
-   {id:"rainbow",t:"09:30",n:["Rainbow Drive-In","Rainbow Drive-In"],eat:["Loco Moco 或 Mix Plate（烤肉 + 米饭 + 通心粉沙拉）","Loco moco or a mixed plate lunch"],note:["从 Waikiki 走路约 20 分钟。确认圣诞当天是否营业。","About a 20-minute walk from Waikīkī. Check whether it’s open on Christmas."],opt:1,park:"Rainbow Drive-In Honolulu"},
-   {id:"kapi",t:"10:30",n:["Kapiʻolani Park 散步","Walk in Kapiʻolani Park"],note:["看钻石头山正面。","Classic Diamond Head view."],fee:"free",park:"Kapiolani Regional Park"},
+   {id:"wbeach",t:"08:00",n:["Waikiki 海滩晨泳","Morning swim, Waikīkī"],fee:"free",park:WBEACH},
+   {id:"rainbow",t:"09:00",n:["Rainbow Drive-In","Rainbow Drive-In"],eat:["Loco Moco 或 Mix Plate（烤肉 + 米饭 + 通心粉沙拉）","Loco moco or a mixed plate lunch"],note:["从 Waikiki 走路约 20 分钟。确认圣诞当天是否营业。","About a 20-minute walk from Waikīkī. Check whether it’s open on Christmas."],opt:1,park:"Rainbow Drive-In Honolulu"},
+   {id:"kapi",t:"10:00",n:["Kapiʻolani Park 散步","Walk in Kapiʻolani Park"],note:["看钻石头山正面。","Classic Diamond Head view."],fee:"free",park:"Kapiolani Regional Park"},
+   {id:"out2",t:"11:00",n:["退房，寄存行李","Check out, leave your bags"],park:OHOTEL},
    {id:"ala",t:"12:00",n:["Ala Moana Beach Park","Ala Moana Beach Park"],note:["本地人的海滩，水很平。从 Waikiki 走路约 30 分钟，或坐公交。","Locals’ beach with calm water. About a 30-minute walk from Waikīkī, or take the bus."],fee:"free",park:"Ala Moana Beach Park"},
-   {id:"ret2",t:"—",n:["去机场","Head to the airport"],note:["Uber/Lyft 约 25–40 分钟，时间待定。","Uber/Lyft about 25–40 minutes. Time TBD."],park:HNL}
+   {id:"santou",t:"13:30",n:["Santouka 山头火拉面","Santouka Ramen"],eat:["盐味拉面","Shio ramen"],note:["在 Don Quijote 旁边，11:00–22:00，从 Ala Moana 海滩走路约 20 分钟。顺便逛 Don Quijote 买伴手礼。","Next to Don Quijote, 11 am–10 pm, about 20 minutes on foot from Ala Moana Beach. Browse Don Quijote for gifts."],park:"Santouka Ramen Honolulu"},
+   {id:"mele25",t:"18:00",n:["Seven Days of Holiday Mele","Seven Days of Holiday Mele"],note:["Beach Walk Plaza 最后一晚，18:00–19:00。","Last night at Beach Walk Plaza, 6–7 pm."],fee:"free",park:"Waikiki Beach Walk Plaza"},
+   {id:"ret2",t:"20:30",n:["回酒店取行李，去机场","Collect bags, head to the airport"],note:["Uber/Lyft 约 25–40 分钟，提前 2 小时到机场。","Uber/Lyft about 25–40 minutes; aim to arrive 2 hours early."],park:HNL},
+   {id:"fly2",t:"23:37",n:["AS841 HNL → SFO","AS841 HNL → SFO"],note:["红眼航班，12/26 早上 06:45 到旧金山。","Red-eye; lands in San Francisco at 6:45 am on Dec 26."]}
   ]}
 ];
 const VOLCANO=[
@@ -593,7 +615,10 @@ const IDEAS=[
  {id:"o1",isle:"oahu",n:["Hanauma Bay 浮潜","Hanauma Bay snorkel"],p:["$25/人，周一周二休息，需预约；从 Waikiki 打车约 20 分钟","$25/person, closed Mon–Tue, book ahead; ~20 min by Uber"],m:"Hanauma Bay Nature Preserve"},
  {id:"o2",isle:"oahu",n:"Kualoa Ranch",p:["侏罗纪公园取景地，付费团；打车约 45 分钟，或选含接送的团","Jurassic Park filming site, paid tours; ~45 min by Uber or pick a tour with pickup"],m:"Kualoa Ranch"},
  {id:"o3",isle:"oahu",n:["Byodo-In 平等院","Byōdō-In Temple"],p:["山谷里的日式寺庙；打车约 30 分钟","Japanese temple below the cliffs; ~30 min by Uber"],m:"Byodo-In Temple"},
- {id:"o4",isle:"oahu",n:["Ono Seafood","Ono Seafood"],p:["Poke，本地人常去；从 Waikiki 走路约 25 分钟","Poke loved by locals; ~25-minute walk from Waikīkī"],m:"Ono Seafood Honolulu"}
+ {id:"o4",isle:"oahu",n:["Ono Seafood","Ono Seafood"],p:["Poke，本地人常去；从 Waikiki 走路约 25 分钟","Poke loved by locals; ~25-minute walk from Waikīkī"],m:"Ono Seafood Honolulu"},
+ {id:"o8",isle:"oahu",n:"Taiga Ramen",p:["⚠️ 12/20 可能关店，去之前先确认还开着","⚠️ May close on Dec 20; check it’s still open before going"],m:"Taiga Ramen Honolulu"},
+ {id:"o6",isle:"oahu",n:["Marukame Udon","Marukame Udon"],p:["釜玉乌冬 + 现炸天妇罗，Waikiki 走路就到，常排队但很快","Kama-tama udon and fresh tempura in Waikīkī; the line moves fast"],m:"Marukame Udon Waikiki"},
+ {id:"o7",isle:"oahu",n:["Cinnamon's（Kailua）","Cinnamon's (Kailua)"],p:["红丝绒松饼，下午较早打烊，适合早上去","Red velvet pancakes; closes early afternoon, so go in the morning"],m:"Cinnamon's Restaurant Kailua"}
 ];
 const SKIP=[["Rainbow Falls","$20"],["Boiling Pots",""],["Liliʻuokalani Gardens",""],["Hilo Farmers Market",""]];
 const WXLOC={
@@ -604,7 +629,7 @@ const WXLOC={
 };
 
 /* coordinates for every place name used above (looked up once via OpenStreetMap) */
-const COORDS={"Royal Kona Resort, Kailua-Kona, HI":[19.63212,-155.99039],"Waikiki Beach, Honolulu, HI":[21.2741,-157.82431],"Daniel K. Inouye International Airport":[21.32114,-157.91844],"Costco Kailua-Kona":[19.68684,-156.01696],"Keauhou Shopping Center parking":[19.57127,-155.96202],"Keauhou Farmers Market":[19.57127,-155.96202],"Puukohola Heiau National Historic Site parking":[20.02802,-155.82112],"Anaehoomalu Bay public parking":[19.91549,-155.88978],"Ka Lae South Point parking":[18.91218,-155.68185],"Waimea, HI":[20.0217,-155.66859],"Waipio Valley Lookout parking":[20.11798,-155.58438],"Akaka Falls State Park parking":[19.85472,-155.15356],"Cafe 100 Hilo":[19.71441,-155.07713],"Kaumana Caves Park":[19.68691,-155.13067],"Honolulu Hale":[21.30527,-157.85701],"Pearl Harbor National Memorial":[21.36748,-157.93845],"Dole Plantation":[21.52591,-158.0378],"Matsumoto Shave Ice Haleiwa":[21.5911,-158.10294],"Giovanni's Shrimp Truck Haleiwa":[21.5807,-158.10459],"Laniakea Beach":[21.61589,-158.08929],"Sunset Beach Park":[21.679,-158.041],"Diamond Head State Monument":[21.26249,-157.80679],"Leonard's Bakery Honolulu":[21.28491,-157.81328],"Halona Blowhole Lookout":[21.28229,-157.67676],"Cinnamon's Restaurant Kailua":[21.39663,-157.74158],"Kailua Beach Park":[21.39659,-157.72592],"Rainbow Drive-In Honolulu":[21.27594,-157.81456],"Kapiolani Regional Park":[21.26535,-157.81916],"Ala Moana Beach Park":[21.28738,-157.84518],"Kilauea Iki Overlook parking":[19.41661,-155.2429],"Nahuku Thurston Lava Tube parking":[19.41371,-155.23904],"Steam Vents parking Hawaii Volcanoes National Park":[19.43156,-155.2682],"Kilauea Overlook Hawaii Volcanoes National Park":[19.42389,-155.28462],"Holei Sea Arch parking":[19.29452,-155.09793],"Kahaluu Beach Park":[19.57929,-155.96667],"Pololu Valley Lookout":[20.2037,-155.73376],"Hapuna Beach State Recreation Area":[19.99057,-155.82181],"Kualoa Ranch":[21.52083,-157.83726],"Byodo-In Temple":[21.43088,-157.83183],"Ono Seafood Honolulu":[21.28103,-157.81385],"Ellison Onizuka Kona International Airport":[19.74391,-156.0423],"Costco Gasoline Kailua-Kona":[19.68684,-156.01696],"Tenkatori Kona":[19.64924,-156.00146],"Magic Sands Beach Park parking":[19.59427,-155.97188],"Queens' MarketPlace Waikoloa":[19.91382,-155.88015],"Kings' Shops Waikoloa":[19.91635,-155.88262],"The South Kona Fruit Stand":[19.48695,-155.90702],"Punaluu Bake Shop Naalehu":[19.06121,-155.58594],"Punaluu Black Sand Beach parking":[19.1356,-155.505],"Richardson Ocean Park parking":[19.73542,-155.01346],"Maunakea Visitor Information Station":[19.75913,-155.45597],"Da Poke Shack Kailua-Kona":[19.60792,-155.97719],"Marukame Udon Waikiki":[21.2795,-157.826],"Waimea Bay Beach Park":[21.6406,-158.0653],"Makapuu Point Lighthouse Trail":[21.3099,-157.64976],"Nuuanu Pali Lookout":[21.3667,-157.7933],"Uekahuna Overlook parking":[19.41939,-155.28902],"Kikaua Point Beach Park":[19.81883,-156.00119],"Kua Bay Manini'owali Beach":[19.8099,-156.0066],"Hanauma Bay Nature Preserve":[21.26962,-157.69381],"Kona coffee farm tour":[19.51066,-155.92164],"Manta ray night snorkel Kona":[19.6763,-156.02661],"Pearl Harbor North Shore tour Waikiki":[21.27952,-157.83098],"Clover and Mug Kona":[19.6397,-155.9969],"Ellison Onizuka Kona International Airport rental car return":[19.74391,-156.0423]};
+const COORDS={"Royal Garden at Waikiki, 440 Olohana St, Honolulu, HI":[21.2845,-157.83012],"KTA Super Stores Kona":[19.64476,-155.99559],"Queen's Beach Waikiki":[21.26926,-157.82286],"Waikiki Beach Walk Plaza":[21.27952,-157.83098],"Musubi Cafe Iyasume Waikiki":[21.27898,-157.83096],"STIX Asia Waikiki":[21.2791,-157.8286],"Santouka Ramen Honolulu":[21.29329,-157.83895],"Royal Kona Resort, Kailua-Kona, HI":[19.63212,-155.99039],"Waikiki Beach, Honolulu, HI":[21.2741,-157.82431],"Daniel K. Inouye International Airport":[21.32114,-157.91844],"Costco Kailua-Kona":[19.68684,-156.01696],"Keauhou Shopping Center parking":[19.57127,-155.96202],"Keauhou Farmers Market":[19.57127,-155.96202],"Puukohola Heiau National Historic Site parking":[20.02802,-155.82112],"Anaehoomalu Bay public parking":[19.91549,-155.88978],"Ka Lae South Point parking":[18.91218,-155.68185],"Waimea, HI":[20.0217,-155.66859],"Waipio Valley Lookout parking":[20.11798,-155.58438],"Akaka Falls State Park parking":[19.85472,-155.15356],"Cafe 100 Hilo":[19.71441,-155.07713],"Kaumana Caves Park":[19.68691,-155.13067],"Honolulu Hale":[21.30527,-157.85701],"Pearl Harbor National Memorial":[21.36748,-157.93845],"Dole Plantation":[21.52591,-158.0378],"Matsumoto Shave Ice Haleiwa":[21.5911,-158.10294],"Giovanni's Shrimp Truck Haleiwa":[21.5807,-158.10459],"Laniakea Beach":[21.61589,-158.08929],"Sunset Beach Park":[21.679,-158.041],"Diamond Head State Monument":[21.26249,-157.80679],"Leonard's Bakery Honolulu":[21.28491,-157.81328],"Halona Blowhole Lookout":[21.28229,-157.67676],"Cinnamon's Restaurant Kailua":[21.39663,-157.74158],"Kailua Beach Park":[21.39659,-157.72592],"Rainbow Drive-In Honolulu":[21.27594,-157.81456],"Kapiolani Regional Park":[21.26535,-157.81916],"Ala Moana Beach Park":[21.28738,-157.84518],"Kilauea Iki Overlook parking":[19.41661,-155.2429],"Nahuku Thurston Lava Tube parking":[19.41371,-155.23904],"Steam Vents parking Hawaii Volcanoes National Park":[19.43156,-155.2682],"Kilauea Overlook Hawaii Volcanoes National Park":[19.42389,-155.28462],"Holei Sea Arch parking":[19.29452,-155.09793],"Kahaluu Beach Park":[19.57929,-155.96667],"Pololu Valley Lookout":[20.2037,-155.73376],"Hapuna Beach State Recreation Area":[19.99057,-155.82181],"Kualoa Ranch":[21.52083,-157.83726],"Byodo-In Temple":[21.43088,-157.83183],"Ono Seafood Honolulu":[21.28103,-157.81385],"Ellison Onizuka Kona International Airport":[19.74391,-156.0423],"Costco Gasoline Kailua-Kona":[19.68684,-156.01696],"Tenkatori Kona":[19.64924,-156.00146],"Magic Sands Beach Park parking":[19.59427,-155.97188],"Queens' MarketPlace Waikoloa":[19.91382,-155.88015],"Kings' Shops Waikoloa":[19.91635,-155.88262],"The South Kona Fruit Stand":[19.48695,-155.90702],"Punaluu Bake Shop Naalehu":[19.06121,-155.58594],"Punaluu Black Sand Beach parking":[19.1356,-155.505],"Richardson Ocean Park parking":[19.73542,-155.01346],"Maunakea Visitor Information Station":[19.75913,-155.45597],"Da Poke Shack Kailua-Kona":[19.60792,-155.97719],"Marukame Udon Waikiki":[21.2795,-157.826],"Waimea Bay Beach Park":[21.6406,-158.0653],"Makapuu Point Lighthouse Trail":[21.3099,-157.64976],"Nuuanu Pali Lookout":[21.3667,-157.7933],"Uekahuna Overlook parking":[19.41939,-155.28902],"Kikaua Point Beach Park":[19.81883,-156.00119],"Kua Bay Manini'owali Beach":[19.8099,-156.0066],"Hanauma Bay Nature Preserve":[21.26962,-157.69381],"Kona coffee farm tour":[19.51066,-155.92164],"Manta ray night snorkel Kona":[19.6763,-156.02661],"Pearl Harbor North Shore tour Waikiki":[21.27952,-157.83098],"Clover and Mug Kona":[19.6397,-155.9969],"Ellison Onizuka Kona International Airport rental car return":[19.74391,-156.0423]};
 
 const NTFY_TOPIC="hawaii-trip-kilauea-a9a32bf4e1"; /* must match .github/workflows/volcano.yml */
 
@@ -616,16 +641,17 @@ const EMO={koa:"✈️",car:"🚗",tenka:"🍗",costco:"🛒",hotel1:"🏨",magi
  pool:"🏊",out:"🧳",poke:"🐟",ret:"🚗",fly:"🛫",hnl:"🛬",hotel2:"🏨",maru:"🍜",lights:"🎄",
  pearl:"⚓",dole:"🍍",matsu:"🍧",giov:"🦐",lani:"🐢",waimeab:"🌊",sunset:"🏄",back23:"🚕",
  dh:"⛰️",leon:"🍩",halona:"🌬️",maka:"🥾",cinn:"🥞",kailua:"🏖️",pali:"🌄",wsun:"🌅",
- wbeach:"🏊",rainbow:"🍛",kapi:"🌳",ala:"🏖️",ret2:"✈️",
+ wbeach:"🏊",rainbow:"🍛",kapi:"🌳",ala:"🏖️",ret2:"🚕",fly0:"🛫",pauhana:"🐟",kta:"🛒",mele22:"🎶",mele24:"🎶",mele25:"🎶",moob:"🥩",iyasume:"🍙",santa:"🎅",stix:"🥢",santou:"🍜",out2:"🧳",fly2:"🛫",o6:"🍜",o7:"🥞",o8:"🍜",
  v1:"📸",v2:"🅿️",v3:"🕳️",v4:"🥾",v5:"♨️",v6:"🌋",v7:"🔭",v8:"🌊",
  i1:"🐠",i2:"🤿",i3:"🏞️",i4:"☕",i5:"🏖️",i6:"🏖️",i7:"🏖️",o5:"🚌",o1:"🤿",o2:"🦖",o3:"⛩️",o4:"🐟"};
 const emo=s=>s.e||EMO[s.id]||EMO[String(s.id).replace(/^add_/,"")]||(s.mine?"📌":"📍");
 
 /* ---------- state ---------- */
 const KEY="bigisland-trip-v2";
-let state={sel:{},added:{},custom:[],notes:"",lang:"zh",volAuto:true};
+let state={sel:{},added:{},custom:[],notes:"",lang:"zh",volAuto:true,gone:{}};
 try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
 if(!Array.isArray(state.custom))state.custom=[];
+if(!state.gone||typeof state.gone!=="object")state.gone={};
 lang=state.lang==="en"?"en":"zh";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}};
 const isSel=s=>state.sel[s.id]??!s.opt;
@@ -711,7 +737,8 @@ function effDays(){
 }
 const curEff=()=>effDays().find(x=>x.id===curDay);
 const volDayNum=()=>effDays().find(x=>x.volcanoDay).d;
-function planStops(d){
+const planStops=d=>planAll(d).filter(s=>!state.gone[s.id]); /* minus stops you deleted */
+function planAll(d){
   if(!d.volFirst||!d.volOrder)return d.stops;
   const ord=d.volOrder.map(x=>x[0]);
   return d.stops.filter(s=>ord.includes(s.id)).map(s=>({...s,t:d.volOrder.find(x=>x[0]===s.id)[1]})).sort((a,b)=>ord.indexOf(a.id)-ord.indexOf(b.id));
@@ -720,7 +747,7 @@ const stopIsle=(s,d)=>s.isle||(d.isle==="both"?"big":d.isle);
 const customsAfter=id=>state.custom.filter(c=>c.after===id);
 function dayItems(d){
   const out=[];
-  planStops(d).forEach(s=>{out.push({s,isle:stopIsle(s,d)});customsAfter(s.id).forEach(c=>out.push({s:customStop(c),c,isle:c.isle}))});
+  planAll(d).forEach(s=>{if(!state.gone[s.id])out.push({s,isle:stopIsle(s,d)});customsAfter(s.id).forEach(c=>out.push({s:customStop(c),c,isle:c.isle}))});
   state.custom.filter(c=>!c.after&&c.slot===d.id).forEach(c=>out.push({s:customStop(c),c,isle:c.isle}));
   (state.added[d.id]||[]).map(ideaById).filter(Boolean).forEach(it=>out.push({s:{id:"add_"+it.id,n:it.n,note:it.p,park:it.m},idea:it,isle:it.isle}));
   return out;
@@ -830,6 +857,7 @@ function stopHTML(s,time,isle,opts={}){
   const badges=(s.opt?`<span class="badge">${T("opt")}</span>`:"")+(s.mine||opts.added?`<span class="badge add">${T("addedBadge")}</span>`:"")+(onlyWarn?`<span class="badge warn">${T("only")(s.only)}</span>`:"");
   const extra=(opts.rm?`<button class="rm" data-rm="${opts.rm}">${T("remove")}</button>`:"")+
     (opts.cid?`<button data-cedit="${opts.cid}">${T("edit")}</button><button class="rm" data-cdel="${opts.cid}">${T("del")}</button>`:"")+
+    (opts.gone?`<button class="rm" data-gone="${opts.gone}">${T("del")}</button>`:"")+
     (opts.plus?`<button class="plus" data-cadd="${opts.plus}">${T("plus")}</button>`:"");
   return `<li class="st ${on?"on":"off"}${s.mine||opts.added?" mine":""}">
    <div class="t">${esc(time||"")}</div>
@@ -896,7 +924,7 @@ function renderDay(){
     const num=mp.nums[s.id];
     if(c)list+=stopHTML(s,s.t,isle,{cid:c.id,num});
     else if(idea)list+=stopHTML(s,"",isle,{added:1,rm:d.id+":"+idea.id,num});
-    else list+=stopHTML(s,s.t,isle,{plus:`${d.id}|${s.id}`,slotD:d.d,num});
+    else list+=stopHTML(s,s.t,isle,{plus:`${d.id}|${s.id}`,gone:s.id,slotD:d.d,num});
     if(formAt&&!formAt.editId&&formAt.slot===d.id&&formAt.after===(c?null:s.id)&&!c&&!idea)list+=formHTML();
     if(formAt&&formAt.editId&&c&&c.id===formAt.editId)list+=formHTML();
   });
@@ -912,6 +940,7 @@ function renderDay(){
    ${showLive?liveHTML("day"):""}
    ${tip?`<div class="note-line">${esc(L(tip))}</div>`:""}
    <ol class="tl">${list}</ol>
+   ${(()=>{const g=planAll(d).filter(s=>state.gone[s.id]);return g.length?`<div class="gone"><span>${T("goneT")(g.length)}</span>${g.map(s=>`<button data-ungone="${s.id}">${emo(s)} ${esc(L(s.n))} ↩︎</button>`).join("")}</div>`:""})()}
    ${formAt&&!formAt.editId&&formAt.slot===d.id&&!formAt.after?"":`<div class="addday"><button class="btn ghost" data-cadd="${d.id}|">${T("addMine")}</button></div>`}`;
 }
 function renderVolcano(){
@@ -1074,11 +1103,11 @@ function drawMap(){
   const setBar=txt=>{bar.innerHTML=`<span>${txt?`<b>${esc(txt)}</b><br>`:""}<span class="stamp">${T("mapHint")}</span></span>${toggle}`};
   if(big.length>1){
     const lls=big.map(p=>p.ll);
-    const dashed=LF.polyline(lls,{color:"#1A6FB5",weight:3,opacity:.5,dashArray:"6 8"}).addTo(LAYER);
+    const dashed=LF.polyline(lls,{color:"#C4532F",weight:3,opacity:.5,dashArray:"6 8"}).addTo(LAYER);
     const extra=oahu.length?" · "+T("mapNoCarShort"):"";
     const show=v=>{if(drawSig!==sig)return;LAYER.removeLayer(dashed);
-      LF.polyline(v.g,{color:"#0F4C81",weight:8,opacity:.22}).addTo(LAYER);
-      LF.polyline(v.g,{color:"#1A6FB5",weight:4.5,opacity:.95}).addTo(LAYER);
+      LF.polyline(v.g,{color:"#7A2E14",weight:8,opacity:.22}).addTo(LAYER);
+      LF.polyline(v.g,{color:"#C4532F",weight:4.5,opacity:.95}).addTo(LAYER);
       setBar(T("mapDrive")(Math.round(v.km),fmtDur(v.min))+extra)};
     if(RT[rtKey(lls)])show(RT[rtKey(lls)]);
     else{setBar(T("mapLoading"));getRoute(lls).then(show).catch(()=>{if(drawSig===sig)setBar(T("mapRouteFail"))})}
@@ -1235,7 +1264,7 @@ function focusMapSearch(after){
 /* ---------- events ---------- */
 const allStops=()=>[...DAYS.flatMap(d=>d.stops),...VOLCANO,...state.custom.map(customStop)];
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-sel],[data-lang],[data-pick],[data-add],[data-rm],[data-cadd],[data-cedit],[data-cdel],[data-ccancel],[data-volauto],[data-maptoggle],[data-csearch],[data-cpick],[data-pkadd],[data-pkclose],[data-pkalt],[data-sug]");
+  const t=e.target.closest("[data-sel],[data-lang],[data-pick],[data-add],[data-rm],[data-cadd],[data-cedit],[data-cdel],[data-gone],[data-ungone],[data-ccancel],[data-volauto],[data-maptoggle],[data-csearch],[data-cpick],[data-pkadd],[data-pkclose],[data-pkalt],[data-sug]");
   if(!t)return;
   if(t.dataset.sel){const s=allStops().find(x=>x.id===t.dataset.sel);if(s){state.sel[s.id]=!isSel(s);save();render()}return}
   if(t.dataset.lang){lang=t.dataset.lang;state.lang=lang;save();render();setCredit(photos[idx]);return}
@@ -1252,6 +1281,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.csearch!=null){doSearch();return}
   if(t.dataset.cpick!=null){const x=SR[+t.dataset.cpick];if(x){setPick(x.lat,x.lon,x.name,false);if(MINI)MINI.setView([x.lat,x.lon],14);document.getElementById("cres").innerHTML=""}return}
   if(t.dataset.cdel){state.custom=state.custom.filter(c=>c.id!==t.dataset.cdel);delete state.sel["c_"+t.dataset.cdel];save();render();return}
+  if(t.dataset.gone){state.gone[t.dataset.gone]=1;if(pendingAfter===t.dataset.gone)pendingAfter=null;save();render();return}
+  if(t.dataset.ungone){delete state.gone[t.dataset.ungone];save();render();return}
   if(t.dataset.ccancel!=null){formAt=null;document.activeElement.blur();render();return}
   if(t.dataset.volauto){state.volAuto=t.dataset.volauto==="1";save();render();return}
 });
@@ -1293,7 +1324,7 @@ ta.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{state.not
 const rb=document.getElementById("resetBtn");let armed=false;
 rb.addEventListener("click",()=>{
   if(!armed){armed=true;rb.textContent=T("resetConfirm");setTimeout(()=>{armed=false;rb.textContent=T("reset")},3000);return}
-  state.sel={};state.added={};state.volAuto=true;save();armed=false;render();rb.textContent=T("resetDone");
+  state.sel={};state.added={};state.gone={};state.volAuto=true;save();armed=false;render();rb.textContent=T("resetDone");
 });
 
 /* ---------- background slideshow: your own Unsplash picks, served from /photos ---------- */

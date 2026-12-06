@@ -556,16 +556,35 @@ rb.addEventListener("click",()=>{
 });
 
 
-/* ---------- background slideshow (Unsplash via /api/photos) ---------- */
+/* ---------- background slideshow ----------
+   1) Unsplash via /api/photos (only if UNSPLASH_ACCESS_KEY is set on Vercel)
+   2) otherwise Wikimedia Commons — free, no API key, CORS-enabled */
 const scene=document.getElementById("scene"),credit=document.getElementById("credit");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let photos=[],idx=-1,timer=null;
+const COMMONS_FILES=[
+  "Hanauma Bay, Oahu, Hawaii, USA2.jpg",
+  "View of Hanauma Bay at dawn (8701280076).jpg",
+  "Hanauma Bay zur Mittagszeit.jpg",
+  "Waikiki Beach (2024)-L1004709.jpg",
+  "Sunset next to Waikiki Beach, Oahu, Hawai, USA1.jpg",
+  "Waikiki Beach 1 (30456086391).jpg",
+  "Diamond Head from Above - panoramio.jpg",
+  "Diamond Head Volcanic Cone, Honolulu (503733) (20287244604).jpg",
+  "Lanikai Beach 02.jpg",
+  "Lanikai panorama (53313375485).jpg",
+  "Kalapana Lava Field, Big Island (facing East).jpg",
+  "Thurston Lava Tube, Big Island.jpg",
+  "Green sea turtle at Punaluu beach, Hawaii.jpg"
+];
+function stripHtml(h){const t=new DOMParser().parseFromString(h||"","text/html").body.textContent||"";return t.trim().replace(/\s+/g," ")}
 function setCredit(p){
   credit.textContent="";
   if(!p)return;
   const a1=document.createElement("a");a1.href=p.profile;a1.target="_blank";a1.rel="noopener";a1.textContent=p.name;
-  const a2=document.createElement("a");a2.href=p.link;a2.target="_blank";a2.rel="noopener";a2.textContent="Unsplash";
+  const a2=document.createElement("a");a2.href=p.link;a2.target="_blank";a2.rel="noopener";a2.textContent=p.source||"Unsplash";
   credit.append(lang==="zh"?"照片：":"Photo: ",a1," / ",a2);
+  if(p.license)credit.append(" · "+p.license);
 }
 function show(i){
   const p=photos[i];if(!p)return;
@@ -581,17 +600,36 @@ function show(i){
   img.onerror=()=>{photos.splice(i,1);if(photos.length)show(i%photos.length)};
   img.src=p.url;
 }
+async function fromUnsplash(){
+  const r=await fetch("/api/photos");
+  if(!r.ok)return [];
+  const j=await r.json();
+  return (j.photos||[]).map(p=>({...p,source:"Unsplash"}));
+}
+async function fromCommons(){
+  const w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/100)*100||1600);
+  const q=new URLSearchParams({action:"query",format:"json",origin:"*",prop:"imageinfo",
+    iiprop:"url|extmetadata",iiextmetadatafilter:"Artist|LicenseShortName",iiurlwidth:String(w),
+    titles:COMMONS_FILES.map(f=>"File:"+f).join("|")});
+  const r=await fetch("https://commons.wikimedia.org/w/api.php?"+q);
+  if(!r.ok)return [];
+  const j=await r.json();
+  return Object.values(j.query?.pages||{}).filter(pg=>pg.imageinfo).map(pg=>{
+    const ii=pg.imageinfo[0],m=ii.extmetadata||{};
+    return {url:ii.thumburl||ii.url,link:ii.descriptionurl,profile:ii.descriptionurl,
+      name:stripHtml(m.Artist?.value)||"Wikimedia Commons",license:m.LicenseShortName?.value||"",source:"Wikimedia Commons"};
+  });
+}
 async function loadPhotos(){
-  try{
-    const r=await fetch("/api/photos");
-    if(!r.ok)throw new Error(r.status);
-    const j=await r.json();
-    photos=(j.photos||[]).filter(p=>typeof p.url==="string"&&p.url.startsWith("https://"));
-    if(!photos.length)return;
-    show(0);
-    clearInterval(timer);
-    if(photos.length>1)timer=setInterval(()=>{if(!document.hidden)show((idx+1)%photos.length)},reduce?8000:3000);
-  }catch(e){/* keep gradient background */}
+  let list=[];
+  try{list=await fromUnsplash()}catch(e){}
+  if(!list.length){try{list=await fromCommons()}catch(e){}}
+  photos=list.filter(p=>typeof p.url==="string"&&p.url.startsWith("https://"));
+  for(let i=photos.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[photos[i],photos[k]]=[photos[k],photos[i]]}
+  if(!photos.length)return; /* keep gradient background */
+  show(0);
+  clearInterval(timer);
+  if(photos.length>1)timer=setInterval(()=>{if(!document.hidden)show((idx+1)%photos.length)},reduce?8000:3000);
 }
 loadPhotos();
 const _origRender=()=>{};

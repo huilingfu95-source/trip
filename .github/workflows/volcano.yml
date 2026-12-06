@@ -1,0 +1,31 @@
+name: Volcano watch
+
+on:
+  schedule:
+    - cron: "0 6,18 * * *" # every 12 hours: 8 am and 8 pm Hawaiʻi time
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check USGS and alert
+        run: node scripts/volcano-watch.mjs
+        env:
+          NTFY_TOPIC: hawaii-trip-kilauea-a9a32bf4e1
+      - name: Remember which alert was sent
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "volcano-watch"
+            git config user.email "volcano-watch@users.noreply.github.com"
+            git add data
+            git commit -m "Volcano alert sent [skip ci]"
+            git push
+          fi

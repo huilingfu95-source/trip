@@ -9,7 +9,7 @@
 <title>Hawaiʻi 12.18–12.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Fredoka:wght@400;500;600&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
@@ -18,7 +18,7 @@
   --line:rgba(15,42,63,.10); --gold:#1A6FB5; --gold-soft:#E3F0FB; --alert:#D9480F; --food:#E07A5F;
   --display:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif;
   --cn:"Noto Serif SC","Songti SC",serif;
-  --sans:"Jost",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --sans:"Fredoka","Jost",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   color-scheme:light; box-sizing:border-box;
 }
 @media (prefers-color-scheme:dark){
@@ -127,14 +127,11 @@ ol.tl{list-style:none;margin:30px 0 0;padding:0 26px}
 .on>.ck{background:var(--ink)}
 .on>.ck svg{opacity:1}
 .ck.static{border-color:var(--faint);border-style:dotted;cursor:default;background:var(--paper)}
-.ck.gas{border-color:var(--gold);color:var(--gold)}
-.on>.ck.gas{background:var(--gold)}
 .st.off .bd{opacity:.45}
 .st .bd h3{margin:0;font-family:var(--display);font-size:1.28rem;font-weight:500;line-height:1.3}
 :lang(zh) .st .bd h3{font-family:var(--cn);font-size:1rem;font-weight:500;letter-spacing:.03em;line-height:1.55}
 .badge{display:inline-block;font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);padding:1px 6px;margin-left:8px;vertical-align:3px;white-space:nowrap;line-height:1.5}
 .badge.add{color:var(--gold);border-color:var(--gold)}
-.badge.gas{color:var(--gold);border-color:var(--gold)}
 .badge.warn{color:var(--alert);border-color:var(--alert)}
 .eat{display:flex;gap:7px;align-items:flex-start;margin-top:5px;font-size:.86rem;color:var(--ink)}
 .eat svg{width:14px;height:14px;flex:none;margin-top:4px;color:var(--gold)}
@@ -223,14 +220,11 @@ ol.tl{padding:0 16px}
 .st.off{opacity:.55;box-shadow:none;background:color-mix(in srgb,var(--bubble) 70%,transparent)}
 .st.off .bd{opacity:1}
 .st .bd h3,:lang(zh) .st .bd h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;letter-spacing:0;line-height:1.45;margin-top:4px}
-.st.gasst{background:linear-gradient(135deg,var(--bubble) 60%,var(--gold-soft))}
-.st.gasst>.ck{border-color:var(--gold)}
-.on>.ck.gas{background:var(--gold)}
 .st.mine{border:1.5px dashed var(--gold)}
 .eat{font-weight:500}
 .eat svg{color:var(--food)}
 .badge{border-radius:999px;padding:1px 8px;border-color:var(--line)}
-.badge.add,.badge.gas{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.badge.add{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
 .badge.warn{background:color-mix(in srgb,var(--alert) 12%,transparent);border-color:transparent}
 .meta{gap:8px}
 .meta a,.meta button{border:0;padding:5px 11px;border-radius:999px;background:var(--gold-soft);color:var(--gold);letter-spacing:.1em}
@@ -270,7 +264,6 @@ nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-rad
 .mapbar .tlink{white-space:nowrap}
 .leaflet-container{font-family:var(--sans)}
 .mk{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:600 13px/1 var(--sans);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.mk.gas{background:#0E9F8E}
 .mk.mine{background:#fff;color:var(--gold);border:2px dashed var(--gold)}
 .mk.home{background:#0F2A3F}
 .mk.sub{width:14px;height:14px;margin:7px;background:#5AB0F0;border-width:2px}
@@ -289,6 +282,68 @@ nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-rad
 .results button:hover{background:var(--gold-soft)}
 .cform select{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 0;font:inherit;color:inherit}
 #cpos{margin-bottom:14px}
+
+/* ===== cartoon icon theme ===== */
+:root{--fun:"Fredoka","ZCOOL KuaiLe","PingFang SC",sans-serif}
+.wrap{background:rgba(224,240,253,.6);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(5,25,45,.28)}
+.days{background:rgba(224,240,253,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.veil{background:rgba(12,10,8,.16)}
+.day .d,.day-head h2,:lang(zh) .day-head h2,h2.title,:lang(zh) h2.title{font-family:var(--fun);font-weight:500;letter-spacing:.02em;color:#0B3A63}
+:lang(zh) .day-head h2,:lang(zh) h2.title{font-size:1.8rem;line-height:1.35}
+.btn,nav.tabs a,.picker button,.addbtn{font-family:var(--fun);text-transform:none;letter-spacing:.04em}
+.btn{font-size:.92rem;font-weight:500}
+nav.tabs a{font-size:.74rem}
+.st{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);border-radius:32px;box-shadow:none;padding:14px 18px 14px 14px;column-gap:14px;margin-bottom:12px}
+.st.off{background:rgba(255,255,255,.3);opacity:.8}
+.st .bd h3,:lang(zh) .st .bd h3{font-family:var(--fun);font-weight:500;font-size:1.18rem;color:#0B3A63;letter-spacing:.01em}
+.st>.ck,.st>span.ck{position:relative;width:54px;height:54px;border:0;border-radius:50%;margin-top:0;background:radial-gradient(circle at 35% 30%,#fff 0%,#e4f2fd 60%,#cfe6fa 100%);box-shadow:0 4px 12px rgba(26,111,181,.18),inset 0 -3px 0 rgba(26,111,181,.10);display:grid;place-items:center;transition:transform .15s,filter .2s}
+.on>.ck{background:radial-gradient(circle at 35% 30%,#fff 0%,#e4f2fd 60%,#cfe6fa 100%)}
+.st>.ck:active{transform:scale(.9)}
+.ck .em{font-size:28px;line-height:1}
+.ck .tick{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid #fff}
+.st.off>.ck{filter:grayscale(1);opacity:.6}
+.st.off .ck .tick{display:none}
+.ck.static{border:0}
+.ck.static .tick{display:none}
+.st.mine{border:2px dashed rgba(26,111,181,.45)}
+.st .t{background:rgba(26,111,181,.1);font-family:var(--fun)}
+.meta a,.meta button{background:rgba(255,255,255,.85);font-family:var(--fun);letter-spacing:.04em;text-transform:none;font-size:.74rem}
+.it{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);border-radius:30px;box-shadow:none}
+.it h3,:lang(zh) .it h3{font-family:var(--fun);font-weight:500;font-size:1.1rem;color:#0B3A63}
+.live,.note-line,.cform,textarea{background:rgba(255,255,255,.6);box-shadow:none}
+.mapbox{background:rgba(255,255,255,.7)}
+.mapwrap{position:relative}
+.mapbox.closed .mapwrap{display:none}
+#dayMap{height:400px}
+.mapsearch{position:absolute;top:10px;left:10px;right:10px;z-index:600}
+.mapsearch input{width:100%;border:0;border-radius:999px;padding:12px 18px;font:500 .95rem var(--fun);background:#fff;color:#0F2A3F;box-shadow:0 4px 16px rgba(0,0,0,.18);-webkit-appearance:none;appearance:none}
+.mapsearch input:focus{outline:2px solid var(--gold)}
+.sug{margin-top:6px;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden;max-height:260px;overflow-y:auto}
+.sug:empty{display:none}
+.sug button{display:block;width:100%;text-align:left;padding:10px 16px;border-bottom:1px solid #eef3f8;font-family:var(--fun);color:#0F2A3F}
+.sug button span{display:block;font-size:.74rem;color:#4C677C}
+.gfab{position:absolute;top:62px;right:10px;z-index:600;background:#fff;border-radius:999px;padding:8px 14px;font:600 .8rem var(--fun);color:#1A6FB5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.pickcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:1000;background:#fff;color:#0F2A3F;border-radius:24px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:var(--fun)}
+.pickcard[hidden]{display:none}
+.pk-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pk-top b{font-size:1.08rem;font-weight:600;color:#0B3A63}
+.pk-x{width:28px;height:28px;border-radius:50%;background:#eef3f8;flex:none}
+.pickcard .addr{font-size:.78rem;color:#4C677C;margin-top:2px}
+.pickcard .chips{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:10px 0 2px;font-size:.74rem;color:#4C677C;scrollbar-width:none}
+.pickcard .chips span{white-space:nowrap}
+.pickcard .chips button{white-space:nowrap;padding:5px 11px;border-radius:999px;background:#E3F0FB;color:#1A6FB5;font-size:.76rem}
+.pk-after{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.82rem}
+.pk-after select{flex:1;min-width:0;border:0;border-radius:12px;background:#eef3f8;padding:7px 10px;font:inherit;color:inherit}
+.pickcard .acts{display:flex;gap:12px;align-items:center;margin-top:12px}
+.mk{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--gold);display:grid;place-items:center;font-size:21px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.mk.mine{border-style:dashed}
+.mk.home{border-color:#0F2A3F}
+.mk.sub{width:30px;height:30px;margin:5px;font-size:15px;border-width:2px}
+.mk.pick{background:var(--alert);border-color:#fff;font-size:20px}
+.mk.ghost{width:30px;height:30px;margin:5px;font-size:15px;border-width:2px;opacity:.75}
+.pop b{font-family:var(--fun);font-weight:500}
+.day-head p,.wx,.hint,.lead{color:#1F3F58}
+.wx b{color:#0B3A63}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none!important}.live .dot.on{animation:none}}
 </style>
 </head>
@@ -309,7 +364,7 @@ nav.tabs a[aria-current="page"]::before{left:30%;right:30%;height:3px;border-rad
 </header>
 
 <main class="sheet" id="sheet"><div class="wrap">
-  <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div id="dayMap"></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
+  <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div class="mapwrap"><div id="dayMap"></div><div class="mapsearch"><input id="mapQ" type="search" autocomplete="off" enterkeyhint="search"><div class="sug" id="mapSug"></div></div><a class="gfab" id="gfab" target="_blank" rel="noopener"></a><div class="pickcard" id="pickCard" hidden></div></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
   <section class="view" id="view-volcano"></section>
   <section class="view" id="view-food"></section>
   <section class="view" id="view-notes">
@@ -330,13 +385,11 @@ const HOTEL="Royal Kona Resort, Kailua-Kona, HI";
 const OHOTEL="Waikiki Beach, Honolulu, HI";
 const KOA="Ellison Onizuka Kona International Airport";
 const HNL="Daniel K. Inouye International Airport";
-const COSTCO="Costco Gasoline Kailua-Kona";
 const enc=encodeURIComponent;
 const place=s=>`https://www.google.com/maps/search/?api=1&query=${enc(s)}`;
 const drive=s=>`https://www.google.com/maps/dir/?api=1&destination=${enc(s)}&travelmode=driving`;
 const transit=s=>`https://www.google.com/maps/dir/?api=1&destination=${enc(s)}&travelmode=transit`;
 const uber=s=>`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${enc(s)}`;
-const gasNear=s=>place("gas station near "+s);
 const route=p=>`https://www.google.com/maps/dir/?api=1&origin=${enc(p[0])}&destination=${enc(p[p.length-1])}${p.length>2?`&waypoints=${enc(p.slice(1,-1).join("|"))}`:""}&travelmode=driving`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON={
@@ -351,13 +404,13 @@ const ICON={
 };
 
 const UI={
- zh:{when:"2026 年 12 月 18 日 — 25 日",heroSub:"大岛自驾五日 · 欧胡岛无车过圣诞",route:"全天路线",stops:n=>`${n} 站`,nav:"导航",map:"地图",bus:"公交",uber:"Uber",gasp:"附近油价",opt:"可选",free:"免费",
+ zh:{when:"2026 年 12 月 18 日 — 25 日",heroSub:"大岛自驾五日 · 欧胡岛无车过圣诞",route:"全天路线",stops:n=>`${n} 站`,nav:"导航",map:"地图",bus:"公交",uber:"Uber",opt:"可选",free:"免费",
   hint:"点圆圈选择要去的地方，全天路线只包含选中的点。",noCar:"欧胡岛没有车：每站点「公交」看实时班次，远的点「Uber」。公交 $3/人。",
   big:"大岛",oahu:"欧胡岛",both:"大岛 → 欧胡岛",part:n=>`第 ${n} 段`,dayN:n=>`第 ${n} 天`,
   tabs:["行程","火山","美食","备忘"],toGo:n=>`还有 ${n} 天出发`,inTrip:n=>`旅行第 ${n} 天`,after:"A hui hou",
   volT:"火山国家公园",volL:d=>`火山日：12/${d}。$30/车，7 天内可重复进入，园内停车免费。`,volNote:d=>`这里选中的点会加进 12/${d} 的全天路线。前四站合计约 2 小时。`,volNow:"火山正在喷发：喷发观景台已排到最前面。",
   usgs:"USGS 喷发状态",nps:"国家公园官网",foodT:"美食与备选",foodL:"行程里所有吃的，以及可以加进某一天的备选。",ideaT:"备选，可以加进某一天",skipT:"这次先不去",
-  addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",gasB:"加油",only:d=>`只在 12/${d}`,
+  addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
   plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"删除",needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
   notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
@@ -376,14 +429,14 @@ const UI={
   v18:"预计 12/18 喷发：落地取车后可以直接开去火山公园（约 2.5 小时），看完再回 Kona。行程没有自动改。",
   vManual:"你选择了保持原计划。",vKeep:"保持原计划",vApply:"按喷发预测调整",vRaw:"USGS 原文（英文）",vUpd:(n,f)=>`通报 ${n} · 读取于 ${f}`,
   movedTip:o=>`这天的行程从 12/${o} 换过来（火山调整）。`,
-  mapShow:"展开地图",mapHide:"收起地图",mapClosed:"地图已收起",mapHint:"点地图任意位置，可以把那里加进行程。",mapDrive:(km,t)=>`开车约 ${km} 公里 · 约 ${t}（不含停留）`,mapLoading:"正在计算路线…",mapRouteFail:"路线暂时算不出来，虚线只表示顺序。",mapNoCar:"欧胡岛没车：虚线只表示游览顺序。",mapNoCarShort:"欧胡岛虚线只表示顺序",mapEmpty:"这天没有可以显示在地图上的点。",mapFail:"地图加载失败，请检查网络。",addHere:"＋ 把这里加进行程",fSearch:"地点：搜索，或在下面地图上点一下",fSearchBtn:"搜索",fPickHint:"还没选位置：在地图上点一下，或者搜索。",fPos:"已选位置",fAfter:"放在哪一站后面",fEnd:"当天最后",noResults:"没找到，换个关键词，或直接在地图上点。",hotelStart:"酒店（出发）",hotelBack:"酒店（回程）"},
- en:{when:"December 18 — 25, 2026",heroSub:"Five days driving the Big Island · a car-free Christmas on Oʻahu",route:"Full-day route",stops:n=>`${n} stops`,nav:"Directions",map:"Map",bus:"Transit",uber:"Uber",gasp:"Gas prices nearby",opt:"Optional",free:"Free",
+  mapShow:"展开地图",mapHide:"收起地图",mapClosed:"地图已收起",mapHint:"点地图任意位置，可以把那里加进行程。",mapDrive:(km,t)=>`开车约 ${km} 公里 · 约 ${t}（不含停留）`,mapLoading:"正在计算路线…",mapRouteFail:"路线暂时算不出来，虚线只表示顺序。",mapNoCar:"欧胡岛没车：虚线只表示游览顺序。",mapNoCarShort:"欧胡岛虚线只表示顺序",mapEmpty:"这天没有可以显示在地图上的点。",mapFail:"地图加载失败，请检查网络。",addHere:"＋ 把这里加进行程",fSearch:"地点：搜索，或在下面地图上点一下",fSearchBtn:"搜索",fPickHint:"还没选位置：在地图上点一下，或者搜索。",fPos:"已选位置",fAfter:"放在哪一站后面",fEnd:"当天最后",noResults:"没找到，换个关键词，或直接在地图上点。",hotelStart:"酒店（出发）",hotelBack:"酒店（回程）",mapQ:"🔍 搜索地点，或直接点地图",mapQAfter:n=>`🔍 搜索或点地图：加在「${n}」之后`,gOpen:"Google 地图 ↗",pkLoading:"正在找这里是哪儿…",pkHere:"地图上选的位置",pkNear:"附近还有：",pkAdd:"加入行程",pkG:"在 Google 地图看",pkAfter:"放在",pkAfter2:"之后",gPlace:"Google 地图",alertT:"喷发提醒推送",alertL:t=>`每 12 小时在后台查一次 USGS，不用打开网页。有新的喷发预测或正在喷发，会推送到手机：装免费的 ntfy App，订阅主题 ${t}。`,alertOpen:"在网页上订阅"},
+ en:{when:"December 18 — 25, 2026",heroSub:"Five days driving the Big Island · a car-free Christmas on Oʻahu",route:"Full-day route",stops:n=>`${n} stops`,nav:"Directions",map:"Map",bus:"Transit",uber:"Uber",opt:"Optional",free:"Free",
   hint:"Tap a circle to choose where to go. The route only includes selected stops.",noCar:"No car on Oʻahu: tap Transit for live bus times, Uber for longer hops. The bus is $3 per person.",
   big:"Big Island",oahu:"Oʻahu",both:"Big Island → Oʻahu",part:n=>`part ${n}`,dayN:n=>`Day ${n}`,
   tabs:["Days","Volcano","Food","Notes"],toGo:n=>`${n} days to go`,inTrip:n=>`Day ${n} of the trip`,after:"A hui hou",
   volT:"Volcanoes National Park",volL:d=>`Volcano day: Dec ${d}. $30 per car, valid 7 days, parking inside is free.`,volNote:d=>`Selected stops here are added to the Dec ${d} route. The first four take about 2 hours.`,volNow:"Kīlauea is erupting: the eruption viewpoints are now first.",
   usgs:"USGS eruption status",nps:"Park website",foodT:"Food & ideas",foodL:"Every food stop on the trip, plus ideas you can add to a day.",ideaT:"Ideas you can add to a day",skipT:"Skipping this trip",
-  addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",gasB:"Gas",only:d=>`Dec ${d} only`,
+  addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
   plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"Delete",needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
   notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
@@ -402,14 +455,11 @@ const UI={
   v18:"Eruption expected Dec 18: after picking up the car you could drive straight to the park (about 2.5 hrs). The plan was not changed automatically.",
   vManual:"You chose to keep the original plan.",vKeep:"Keep original plan",vApply:"Adjust to the eruption",vRaw:"USGS notice",vUpd:(n,f)=>`Notice ${n} · checked ${f}`,
   movedTip:o=>`This day’s plan moved here from Dec ${o} (volcano adjustment).`,
-  mapShow:"Show map",mapHide:"Hide map",mapClosed:"Map hidden",mapHint:"Tap anywhere on the map to add that spot to the day.",mapDrive:(km,t)=>`About ${Math.round(km*0.621)} mi of driving · about ${t} (without stops)`,mapLoading:"Working out the route…",mapRouteFail:"Couldn’t get the route right now; the dashed line just shows the order.",mapNoCar:"No car on Oʻahu: the dashed line just shows the order.",mapNoCarShort:"Oʻahu dashed line shows order only",mapEmpty:"Nothing to show on the map for this day.",mapFail:"The map didn’t load; check your connection.",addHere:"+ Add this spot to the day",fSearch:"Place: search, or tap the map below",fSearchBtn:"Search",fPickHint:"No spot picked yet: tap the map or search.",fPos:"Picked",fAfter:"Put it after",fEnd:"End of the day",noResults:"Nothing found; try other words, or tap the map.",hotelStart:"Hotel (start)",hotelBack:"Hotel (back)"}
+  mapShow:"Show map",mapHide:"Hide map",mapClosed:"Map hidden",mapHint:"Tap anywhere on the map to add that spot to the day.",mapDrive:(km,t)=>`About ${Math.round(km*0.621)} mi of driving · about ${t} (without stops)`,mapLoading:"Working out the route…",mapRouteFail:"Couldn’t get the route right now; the dashed line just shows the order.",mapNoCar:"No car on Oʻahu: the dashed line just shows the order.",mapNoCarShort:"Oʻahu dashed line shows order only",mapEmpty:"Nothing to show on the map for this day.",mapFail:"The map didn’t load; check your connection.",addHere:"+ Add this spot to the day",fSearch:"Place: search, or tap the map below",fSearchBtn:"Search",fPickHint:"No spot picked yet: tap the map or search.",fPos:"Picked",fAfter:"Put it after",fEnd:"End of the day",noResults:"Nothing found; try other words, or tap the map.",hotelStart:"Hotel (start)",hotelBack:"Hotel (back)",mapQ:"🔍 Search a place, or tap the map",mapQAfter:n=>`🔍 Search or tap: add after “${n}”`,gOpen:"Google Maps ↗",pkLoading:"Finding what’s here…",pkHere:"Spot picked on the map",pkNear:"Also nearby:",pkAdd:"Add to the day",pkG:"View in Google Maps",pkAfter:"Put after",pkAfter2:"",gPlace:"Google Maps",alertT:"Eruption push alerts",alertL:t=>`USGS is checked every 12 hours in the background, even with this page closed. New eruption forecasts or an eruption in progress are pushed to your phone: install the free ntfy app and subscribe to ${t}.`,alertOpen:"Subscribe on the web"}
 };
 let lang="zh";
 const T=k=>UI[lang][k];
 const L=v=>Array.isArray(v)?(lang==="zh"?v[0]:v[1]):v;
-
-/* ---------- gas ---------- */
-const COSTCO_NOTE=["Costco 加油需要会员卡；信用卡只收 Visa（借记卡也可以）。排长队或关门就点「附近油价」，选地图上最便宜的站。","Costco gas needs a membership card; credit cards must be Visa (debit works). If it’s closed or the line is long, tap Gas prices nearby and pick the cheapest."];
 
 /* ---------- itinerary ---------- */
 const DAYS=[
@@ -418,9 +468,9 @@ const DAYS=[
   lead:["落地取车，吃炸鸡、补货，回酒店躺平，晚上去圣诞活动。","Pick up the car, fried chicken, a grocery run, pool time, then a Christmas night out."],
   stops:[
    {id:"koa",t:"10:38",n:["Kona 机场落地","Land at Kona (KOA)"],park:KOA},
-   {id:"car",t:"11:30",n:["取车","Pick up rental car"],note:["按租车公司指示到取车点。租车一般是满油出车，今天不用加油。","Follow your rental company’s pickup signs. Cars usually leave full, so no gas today."]},
+   {id:"car",t:"11:30",n:["取车","Pick up rental car"],note:["按租车公司指示到取车点。","Follow your rental company’s pickup signs."]},
    {id:"tenka",t:"12:00",n:["Tenkatori Kona","Tenkatori Kona"],eat:["日式炸鸡、炸鸡胗","Japanese fried chicken and fried gizzards"],fee:"free",park:"Tenkatori Kona"},
-   {id:"costco",t:"13:00",n:["Costco 补货","Costco grocery run"],note:["水、零食、早餐、水果。顺便看一眼加油站营业时间，后面几天都在这里加油。","Water, snacks, breakfast, fruit. Check the gas station hours; you’ll fill up here on the next days."],fee:"free",park:"Costco Kailua-Kona"},
+   {id:"costco",t:"13:00",n:["Costco 补货","Costco grocery run"],note:["水、零食、早餐、水果。","Water, snacks, breakfast, fruit."],fee:"free",park:"Costco Kailua-Kona"},
    {id:"hotel1",t:"15:00",n:["Royal Kona Resort 入住","Check in at Royal Kona Resort"],note:["泳池和海景躺椅，先休息。","Pool and ocean-view loungers."],fee:["酒店停车 $26/晚","Parking $26/night"],paid:1,park:HOTEL},
    {id:"magic",t:"16:30",n:["Magic Sands Beach","Magic Sands Beach"],note:["白沙滩，离酒店很近。","White-sand beach near the hotel."],fee:"free",opt:1,park:"Magic Sands Beach Park parking"},
    {id:"xmas18",t:"18:00",n:["Christmas at Keauhou","Christmas at Keauhou"],note:["圣诞活动 18:00–20:00，只有今天。","Christmas event 6–8 pm, tonight only."],fee:"free",park:"Keauhou Shopping Center parking",only:18},
@@ -438,13 +488,12 @@ const DAYS=[
   ]},
  {id:"d20",d:20,wd:0,isle:"big",start:HOTEL,end:HOTEL,wx:["south","volc"],swap:1,volcanoDay:1,
   title:["美国最南端，再进火山公园","South Point, then the volcano"],
-  lead:["先去 Costco 加满油，水果摊、South Point、黑沙滩看海龟，下午进火山国家公园。今天开车最久（约 350 公里）。","Fill up at Costco, then the fruit stand, the southernmost point, turtles on black sand and Volcanoes National Park. The longest driving day (about 220 miles)."],
-  tip:["火山公园开回 Kona 约 2.5 小时，天黑后山路慢开。带外套。南边一路油价贵，早上一定加满。","About 2.5 hours back to Kona; drive carefully after dark. Bring a jacket. Gas is pricey down south, so fill up in the morning."],
+  lead:["水果摊、South Point、黑沙滩看海龟，下午进火山国家公园。今天开车最久（约 350 公里）。","Fruit stand, the southernmost point, turtles on black sand, then Volcanoes National Park. The longest driving day (about 220 miles)."],
+  tip:["火山公园开回 Kona 约 2.5 小时，天黑后山路慢开。带外套。","About 2.5 hours back to Kona; drive carefully after dark. Bring a jacket."],
   tipFirst:["今天先去火山公园（Kona 开过去约 2.5 小时），下午回程再看黑沙滩和南角，尽量天黑前回到 Kona。","Volcano first today (about 2.5 hours from Kona); beach and South Point on the way back, aiming to reach Kona before dark."],
-  leadFirst:["火山喷发日：一早加满油直奔火山公园，回程顺路看黑沙滩海龟和美国最南端。","Eruption day: fill up early and head straight for the park, then turtles and South Point on the drive back."],
-  volOrder:[["gas20","06:30"],["havo","09:15"],["punaluu","13:30"],["bake","14:15"],["south","15:00"],["fruit","16:45"]],
+  leadFirst:["火山喷发日：一早直奔火山公园，回程顺路看黑沙滩海龟和美国最南端。","Eruption day: head straight for the park, then turtles and South Point on the drive back."],
+  volOrder:[["havo","09:30"],["punaluu","13:30"],["bake","14:15"],["south","15:00"],["fruit","16:45"]],
   stops:[
-   {id:"gas20",t:"07:00",n:["Costco 加满油","Fill up at Costco"],gas:1,note:COSTCO_NOTE,fee:["Costco 会员价","Member price"],park:COSTCO},
    {id:"fruit",t:"08:00",n:["South Kona Fruit Stand","South Kona Fruit Stand"],eat:["木瓜、芒果、新鲜果汁","Papaya, mango, fresh smoothies"],note:["看营业时间。","If it’s open."],opt:1,park:"The South Kona Fruit Stand"},
    {id:"south",t:"09:30",n:["South Point（Ka Lae）","South Point (Ka Lae)"],note:["美国最南端。","Southernmost point in the US."],fee:"free",park:"Ka Lae South Point parking"},
    {id:"bake",t:"10:30",n:["Punaluʻu Bake Shop","Punaluʻu Bake Shop"],eat:["夏威夷甜面包、芋头 Malasada","Hawaiian sweet bread and taro malasadas"],note:["顺路，在 Nāʻālehu。","On the way, in Nāʻālehu."],fee:"free",opt:1,park:"Punaluu Bake Shop Naalehu"},
@@ -454,28 +503,25 @@ const DAYS=[
  {id:"d21",d:21,wd:1,isle:"big",start:HOTEL,end:HOTEL,wx:["hilo","mk"],swap:1,
   title:["山谷、瀑布、Mauna Kea 星空","Valleys, waterfalls, Mauna Kea stars"],
   lead:["从北部草原到东部雨林，穿过火山高原，在半山游客中心看日落和星空。","Ranchland to rainforest, across the saddle, then sunset and stars at the visitor station."],
-  tip:["Mauna Kea 傍晚只有几度，带厚外套。Saddle Road 和 Mauna Kea 一路没有加油站，Hilo 一定加油。","Mauna Kea gets cold at dusk; bring warm layers. No gas on Saddle Road or Mauna Kea, so fill up in Hilo."],
+  tip:["Mauna Kea 傍晚只有几度，带厚外套。Saddle Road 一路没有加油站，出发前留意油量。","Mauna Kea gets cold at dusk; bring warm layers. There are no gas stations on Saddle Road, so keep an eye on the tank."],
   stops:[
-   {id:"gas21",t:"07:30",n:["Costco 加满油","Fill up at Costco"],gas:1,note:[COSTCO_NOTE[0]+" Costco 在往北的路上，不绕路。",COSTCO_NOTE[1]+" It’s on the way north."],fee:["Costco 会员价","Member price"],park:COSTCO},
    {id:"waimea",t:"08:30",n:["Waimea 牧场小镇","Waimea ranch town"],note:["牧场风景公路。","Ranchland scenic drive."],fee:"free",park:"Waimea, HI"},
    {id:"waipio",t:"09:30",n:["Waipio Valley Lookout","Waipiʻo Valley Lookout"],note:["只在观景台看，不开车下谷。","Lookout only; no driving into the valley."],fee:"free",park:"Waipio Valley Lookout parking"},
    {id:"akaka",t:"11:00",n:["Akaka Falls","ʻAkaka Falls"],note:["雨林瀑布，环线约 20 分钟。","Rainforest falls, about a 20-minute loop."],fee:["两人 $20 含停车","$20 for two incl. parking"],paid:1,park:"Akaka Falls State Park parking",web:"https://dlnr.hawaii.gov/dsp/parks/hawaii/akaka-falls-state-park/"},
    {id:"cafe100",t:"12:30",n:["Café 100（Hilo）","Café 100 (Hilo)"],eat:["Loco Moco（米饭 + 汉堡排 + 煎蛋 + 肉汁）","Loco moco: rice, burger patty, fried egg, gravy"],note:["号称 Loco Moco 发源地之一，平价。","Claims to be a birthplace of loco moco; cheap."],park:"Cafe 100 Hilo"},
    {id:"rich",t:"13:30",n:["Richardson Ocean Park","Richardson Ocean Park"],note:["黑沙滩，最多停 1 小时，别赶不上日落。","Black sand beach; keep it under an hour."],fee:"free",opt:1,park:"Richardson Ocean Park parking"},
    {id:"kaumana",t:"14:00",n:["Kaumana Caves","Kaumana Caves"],note:["火山洞穴，穿防滑鞋、带手电。","Lava cave; wear grippy shoes, bring a light."],fee:"free",park:"Kaumana Caves Park"},
-   {id:"gas21b",t:"14:45",n:["Hilo 加油（选最便宜的）","Gas in Hilo (cheapest)"],gas:1,gasArea:"Hilo, HI",note:["Hilo 没有 Costco。点「附近油价」，地图上会显示各站价格，选最便宜的；上 Saddle Road 前一定要加。","No Costco in Hilo. Tap Gas prices nearby; the map shows each station’s price. Fill up before Saddle Road."]},
    {id:"saddle",t:"15:00",n:["Saddle Road","Saddle Road"],note:["火山高原风景公路。","Scenic highway across the volcanic plateau."]},
    {id:"mk",t:"16:00",n:["Mauna Kea 半山游客中心","Maunakea Visitor Station"],note:["海拔约 2,800 米，不登顶。云海、日落、星空。","About 9,200 ft; not going to the summit. Clouds, sunset, stars."],fee:"free",park:"Maunakea Visitor Information Station"}
   ]},
  {id:"d22",d:22,wd:2,isle:"both",start:HOTEL,end:OHOTEL,wx:["kona","hnl"],
   title:["告别大岛，飞欧胡岛","Leave the Big Island, fly to Oʻahu"],
-  lead:["上午泳池和海景，退房，Costco 加满油还车。傍晚到檀香山（不租车），吃乌冬，看市政厅圣诞灯展。","Pool morning, fill up at Costco and return the car. Car-free in Honolulu: udon and Christmas lights."],
+  lead:["上午泳池和海景，退房还车。傍晚到檀香山（不租车），吃乌冬，看市政厅圣诞灯展。","Pool morning, then return the car. Car-free in Honolulu: udon and Christmas lights."],
   tip:["欧胡岛不租车，酒店还没定，地图暂用 Waikiki 海滩代替。","No car on Oʻahu. The hotel isn’t booked yet; Waikīkī Beach is used as a placeholder."],
   stops:[
    {id:"pool",t:"08:00",n:["早餐、泳池、海边躺椅","Breakfast and pool"]},
    {id:"out",t:"11:00",n:["退房","Check out"]},
    {id:"poke",t:"11:15",n:["Da Poke Shack","Da Poke Shack"],eat:["Poke Bowl（推荐 Shoyu 和 Spicy Ahi）","Poke bowl, try shoyu and spicy ahi"],opt:1,park:"Da Poke Shack Kailua-Kona"},
-   {id:"gas22",t:"12:00",n:["Costco 加满油再还车","Fill up at Costco before returning"],gas:1,note:["按租车合同的油量还车（通常要加满），Costco 离机场约 10 分钟。"+COSTCO_NOTE[0],"Return with the fuel level in your contract (usually full); Costco is about 10 minutes from the airport. "+COSTCO_NOTE[1]],fee:["Costco 会员价","Member price"],park:COSTCO},
    {id:"ret",t:"12:30",n:["机场还车","Return the car"],note:["还车点看实际租车公司。","Check your rental company’s return lot."],park:KOA+" rental car return"},
    {id:"fly",t:"16:15",n:["KOA → HNL","KOA → HNL"]},
    {id:"hnl",t:"17:00",n:["抵达檀香山","Arrive in Honolulu"],isle:"oahu",park:HNL,note:["不租车：坐 Uber/Lyft 去 Waikiki 约 25–40 分钟，或订机场接驳车。公交只能带放腿上的小行李，大箱子上不了车。","No car: Uber/Lyft to Waikīkī takes about 25–40 minutes, or book an airport shuttle. TheBus only allows lap-size bags, so big suitcases won’t fit."]},
@@ -557,6 +603,21 @@ const WXLOC={
 
 /* coordinates for every place name used above (looked up once via OpenStreetMap) */
 const COORDS={"Royal Kona Resort, Kailua-Kona, HI":[19.63212,-155.99039],"Waikiki Beach, Honolulu, HI":[21.2741,-157.82431],"Daniel K. Inouye International Airport":[21.32114,-157.91844],"Costco Kailua-Kona":[19.68684,-156.01696],"Keauhou Shopping Center parking":[19.57127,-155.96202],"Keauhou Farmers Market":[19.57127,-155.96202],"Puukohola Heiau National Historic Site parking":[20.02802,-155.82112],"Anaehoomalu Bay public parking":[19.91549,-155.88978],"Ka Lae South Point parking":[18.91218,-155.68185],"Waimea, HI":[20.0217,-155.66859],"Waipio Valley Lookout parking":[20.11798,-155.58438],"Akaka Falls State Park parking":[19.85472,-155.15356],"Cafe 100 Hilo":[19.71441,-155.07713],"Kaumana Caves Park":[19.68691,-155.13067],"Honolulu Hale":[21.30527,-157.85701],"Pearl Harbor National Memorial":[21.36748,-157.93845],"Dole Plantation":[21.52591,-158.0378],"Matsumoto Shave Ice Haleiwa":[21.5911,-158.10294],"Giovanni's Shrimp Truck Haleiwa":[21.5807,-158.10459],"Laniakea Beach":[21.61589,-158.08929],"Sunset Beach Park":[21.679,-158.041],"Diamond Head State Monument":[21.26249,-157.80679],"Leonard's Bakery Honolulu":[21.28491,-157.81328],"Halona Blowhole Lookout":[21.28229,-157.67676],"Cinnamon's Restaurant Kailua":[21.39663,-157.74158],"Kailua Beach Park":[21.39659,-157.72592],"Rainbow Drive-In Honolulu":[21.27594,-157.81456],"Kapiolani Regional Park":[21.26535,-157.81916],"Ala Moana Beach Park":[21.28738,-157.84518],"Kilauea Iki Overlook parking":[19.41661,-155.2429],"Nahuku Thurston Lava Tube parking":[19.41371,-155.23904],"Steam Vents parking Hawaii Volcanoes National Park":[19.43156,-155.2682],"Kilauea Overlook Hawaii Volcanoes National Park":[19.42389,-155.28462],"Holei Sea Arch parking":[19.29452,-155.09793],"Kahaluu Beach Park":[19.57929,-155.96667],"Pololu Valley Lookout":[20.2037,-155.73376],"Hapuna Beach State Recreation Area":[19.99057,-155.82181],"Kualoa Ranch":[21.52083,-157.83726],"Byodo-In Temple":[21.43088,-157.83183],"Ono Seafood Honolulu":[21.28103,-157.81385],"Ellison Onizuka Kona International Airport":[19.74391,-156.0423],"Costco Gasoline Kailua-Kona":[19.68684,-156.01696],"Tenkatori Kona":[19.64924,-156.00146],"Magic Sands Beach Park parking":[19.59427,-155.97188],"Queens' MarketPlace Waikoloa":[19.91382,-155.88015],"Kings' Shops Waikoloa":[19.91635,-155.88262],"The South Kona Fruit Stand":[19.48695,-155.90702],"Punaluu Bake Shop Naalehu":[19.06121,-155.58594],"Punaluu Black Sand Beach parking":[19.1356,-155.505],"Richardson Ocean Park parking":[19.73542,-155.01346],"Maunakea Visitor Information Station":[19.75913,-155.45597],"Da Poke Shack Kailua-Kona":[19.60792,-155.97719],"Marukame Udon Waikiki":[21.2795,-157.826],"Waimea Bay Beach Park":[21.6406,-158.0653],"Makapuu Point Lighthouse Trail":[21.3099,-157.64976],"Nuuanu Pali Lookout":[21.3667,-157.7933],"Uekahuna Overlook parking":[19.41939,-155.28902],"Kikaua Point Beach Park":[19.81883,-156.00119],"Kua Bay Manini'owali Beach":[19.8099,-156.0066],"Hanauma Bay Nature Preserve":[21.26962,-157.69381],"Kona coffee farm tour":[19.51066,-155.92164],"Manta ray night snorkel Kona":[19.6763,-156.02661],"Pearl Harbor North Shore tour Waikiki":[21.27952,-157.83098],"Clover and Mug Kona":[19.6397,-155.9969],"Ellison Onizuka Kona International Airport rental car return":[19.74391,-156.0423]};
+
+const NTFY_TOPIC="hawaii-trip-kilauea-a9a32bf4e1"; /* must match .github/workflows/volcano.yml */
+
+/* emoji that says what each stop is for */
+const EMO={koa:"✈️",car:"🚗",tenka:"🍗",costco:"🛒",hotel1:"🏨",magic:"🏖️",xmas18:"🎄",clover:"🧇",
+ kfm:"🥭",heiau:"🏛️",queens:"🍱",abay:"🏖️",kings:"🎄",
+ fruit:"🍍",south:"🧭",bake:"🍩",punaluu:"🐢",havo:"🌋",
+ waimea:"🐎",waipio:"🏞️",akaka:"💦",cafe100:"🍳",rich:"🏝️",kaumana:"🔦",saddle:"🛣️",mk:"🌌",
+ pool:"🏊",out:"🧳",poke:"🐟",ret:"🚗",fly:"🛫",hnl:"🛬",hotel2:"🏨",maru:"🍜",lights:"🎄",
+ pearl:"⚓",dole:"🍍",matsu:"🍧",giov:"🦐",lani:"🐢",waimeab:"🌊",sunset:"🏄",back23:"🚕",
+ dh:"⛰️",leon:"🍩",halona:"🌬️",maka:"🥾",cinn:"🥞",kailua:"🏖️",pali:"🌄",wsun:"🌅",
+ wbeach:"🏊",rainbow:"🍛",kapi:"🌳",ala:"🏖️",ret2:"✈️",
+ v1:"📸",v2:"🅿️",v3:"🕳️",v4:"🥾",v5:"♨️",v6:"🌋",v7:"🔭",v8:"🌊",
+ i1:"🐠",i2:"🤿",i3:"🏞️",i4:"☕",i5:"🏖️",i6:"🏖️",i7:"🏖️",o5:"🚌",o1:"🤿",o2:"🦖",o3:"⛩️",o4:"🐟"};
+const emo=s=>s.e||EMO[s.id]||EMO[String(s.id).replace(/^add_/,"")]||(s.mine?"📌":"📍");
 
 /* ---------- state ---------- */
 const KEY="bigisland-trip-v2";
@@ -731,7 +792,7 @@ function wxHTML(d){
 }
 
 /* ---------- render ---------- */
-const ck=(on,attr,label,cls="")=>`<button class="ck ${cls}" ${attr} aria-pressed="${on}" aria-label="${esc(L(label))}">${ICON.check}</button>`;
+const ck=(on,attr,label,e)=>`<button class="ck" ${attr} aria-pressed="${on}" aria-label="${esc(L(label))}"><span class="em">${e}</span><span class="tick">✓</span></button>`;
 const feeHTML=s=>s.fee==null?"":`<span class="fee${s.paid?" paid":""}">${s.fee==="free"?T("free"):esc(L(s.fee))}</span>`;
 function linksHTML(s,isle){
   let h="";
@@ -739,7 +800,6 @@ function linksHTML(s,isle){
     if(isle==="oahu")h+=`<a target="_blank" rel="noopener" href="${transit(s.park)}">${T("bus")}</a><a target="_blank" rel="noopener" href="${uber(s.park)}">${T("uber")}</a><a target="_blank" rel="noopener" href="${place(s.park)}">${T("map")}</a>`;
     else h+=`<a target="_blank" rel="noopener" href="${drive(s.park)}">${T("nav")}</a><a target="_blank" rel="noopener" href="${place(s.park)}">${T("map")}</a>`;
   }
-  if(s.gas)h+=`<a target="_blank" rel="noopener" href="${gasNear(s.gasArea||"Kailua-Kona, HI")}">${T("gasp")}</a>`;
   if(s.web)h+=`<a target="_blank" rel="noopener" href="${s.web}">Web</a>`;
   return h;
 }
@@ -765,13 +825,13 @@ function stopHTML(s,time,isle,opts={}){
   const on=isSel(s);
   const selectable=!!(s.park||s.volcano);
   const onlyWarn=s.only&&opts.slotD&&s.only!==opts.slotD;
-  const badges=(s.opt?`<span class="badge">${T("opt")}</span>`:"")+(s.gas?`<span class="badge gas">${T("gasB")}</span>`:"")+(s.mine||opts.added?`<span class="badge add">${T("addedBadge")}</span>`:"")+(onlyWarn?`<span class="badge warn">${T("only")(s.only)}</span>`:"");
+  const badges=(s.opt?`<span class="badge">${T("opt")}</span>`:"")+(s.mine||opts.added?`<span class="badge add">${T("addedBadge")}</span>`:"")+(onlyWarn?`<span class="badge warn">${T("only")(s.only)}</span>`:"");
   const extra=(opts.rm?`<button class="rm" data-rm="${opts.rm}">${T("remove")}</button>`:"")+
     (opts.cid?`<button data-cedit="${opts.cid}">${T("edit")}</button><button class="rm" data-cdel="${opts.cid}">${T("del")}</button>`:"")+
     (opts.plus?`<button class="plus" data-cadd="${opts.plus}">${T("plus")}</button>`:"");
-  return `<li class="st ${on?"on":"off"}${s.gas?" gasst":""}${s.mine||opts.added?" mine":""}">
-   <div class="t">${opts.num?`<span class="num">${opts.num}</span>`:""}${esc(time||"")}</div>
-   ${selectable?ck(on,`data-sel="${s.id}"`,s.n,s.gas?"gas":""):`<span class="ck static${s.gas?" gas":""}" aria-hidden="true"></span>`}
+  return `<li class="st ${on?"on":"off"}${s.mine||opts.added?" mine":""}">
+   <div class="t">${esc(time||"")}</div>
+   ${selectable?ck(on,`data-sel="${s.id}"`,s.n,emo(s)):`<span class="ck static" aria-hidden="true"><span class="em">${emo(s)}</span></span>`}
    <div class="bd">
     <h3>${esc(L(s.n))}${badges}</h3>
     ${s.eat?`<div class="eat">${ICON.fork}<span>${esc(L(s.eat))}</span></div>`:""}
@@ -858,6 +918,7 @@ function renderVolcano(){
    <h2 class="title">${T("volT")}</h2><p class="lead">${esc(T("volL")(vd))}</p>
    <div class="links-row"><a class="tlink" target="_blank" rel="noopener" href="https://www.usgs.gov/volcanoes/kilauea">${T("usgs")}</a><a class="tlink" target="_blank" rel="noopener" href="https://www.nps.gov/havo/index.htm">${T("nps")}</a><a class="tlink gold" href="#d${vd}">12/${vd}</a></div>
    ${liveHTML("vol")}
+   <div class="live"><div class="hd"><span class="dot fc"></span><span class="eyebrow">${T("alertT")}</span></div><p>${esc(T("alertL")(NTFY_TOPIC))}</p><div class="acts"><a class="tlink" target="_blank" rel="noopener" href="https://ntfy.sh/${NTFY_TOPIC}">${T("alertOpen")}</a><a class="tlink" target="_blank" rel="noopener" href="https://ntfy.sh/app">ntfy App</a></div></div>
    <div class="note-line">${esc(v&&v.active?T("volNow"):T("volNote")(vd))}</div>
    <ol class="tl">${volList().map(x=>stopHTML(x,x.t?L(x.t):"","big")).join("")}</ol>`;
 }
@@ -916,6 +977,7 @@ function render(){
 
 /* ---------- map: Leaflet + OpenStreetMap tiles, OSRM driving routes, Photon search (all free, no key) ---------- */
 const LF=window.L; /* Leaflet (the page already uses L for translations) */
+let PICKL=null,PK=null,pendingAfter=null,SUG=[],sugT=null;
 let MAP=null,LAYER=null,MINI=null,lastFit="",CUR=null,drawSig="",mapClickLL=null,SR=[];
 const RT=(()=>{try{return JSON.parse(localStorage.getItem("trip-rt")||"{}")}catch(e){return {}}})();
 const rtPending={};
@@ -927,30 +989,30 @@ function mapPoints(d){
     if(s.volcano){
       const subs=volList().filter(v=>isSel(v)&&coordOf(v));if(!subs.length)return;
       n++;nums[s.id]=n;
-      subs.forEach((v,i)=>pts.push({ll:coordOf(v),num:i?null:n,sub:i>0,name:L(v.n),park:v.park,isle:"big"}));
+      subs.forEach((v,i)=>pts.push({ll:coordOf(v),num:i?null:n,sub:i>0,e:emo(v),name:L(v.n),park:v.park,isle:"big"}));
       return;
     }
     const ll=coordOf(s);if(!ll)return;
     n++;nums[s.id]=n;
-    pts.push({ll,num:n,name:L(s.n),park:s.park,isle,gas:s.gas,mine:s.mine});
+    pts.push({ll,num:n,e:emo(s),name:L(s.n),park:s.park,isle,mine:s.mine});
   });
   return {pts,nums};
 }
 const tiles=()=>LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
-const pin=(cls,txt)=>LF.divIcon({className:"",html:`<div class="mk ${cls}">${txt??""}</div>`,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]});
+const pin=(cls,txt)=>LF.divIcon({className:"",html:`<div class="mk ${cls}">${txt??""}</div>`,iconSize:[40,40],iconAnchor:[20,20],popupAnchor:[0,-20]});
+const gPlace=(p)=>p.ll?`https://www.google.com/maps/search/?api=1&query=${p.ll[0]},${p.ll[1]}`:place(p.park);
 function popHTML(p){
   const links=p.park?(p.isle==="oahu"?`<a target="_blank" rel="noopener" href="${transit(p.park)}">${T("bus")}</a><a target="_blank" rel="noopener" href="${uber(p.park)}">${T("uber")}</a>`:`<a target="_blank" rel="noopener" href="${drive(p.park)}">${T("nav")}</a>`):"";
-  return `<div class="pop"><b>${p.num?p.num+". ":""}${esc(p.name)}</b>${links}</div>`;
+  return `<div class="pop"><b>${p.e||""} ${esc(p.name)}</b><a target="_blank" rel="noopener" href="${gPlace(p)}">${T("gPlace")}</a>${links}</div>`;
 }
 function ensureMap(){
   if(MAP||!LF)return;
-  MAP=LF.map("dayMap",{scrollWheelZoom:false,zoomSnap:.5}).setView([20.3,-156.8],7);
+  MAP=LF.map("dayMap",{scrollWheelZoom:false,zoomSnap:.5,zoomControl:false}).setView([20.3,-156.8],7);
+  LF.control.zoom({position:"bottomright"}).addTo(MAP);
   tiles().addTo(MAP);
   LAYER=LF.layerGroup().addTo(MAP);
-  MAP.on("click",e=>{
-    mapClickLL=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];
-    LF.popup().setLatLng(e.latlng).setContent(`<div class="pop"><button type="button" data-mapadd>${T("addHere")}</button></div>`).openOn(MAP);
-  });
+  PICKL=LF.layerGroup().addTo(MAP);
+  MAP.on("click",e=>pickAt(e.latlng.lat,e.latlng.lng));
 }
 const fmtDur=min=>{const tot=Math.round(min),h=Math.floor(tot/60),m=tot%60;return lang==="zh"?((h?`${h} 小时`:"")+(m?` ${m} 分钟`:"")).trim():((h?`${h} h`:"")+(m?` ${m} min`:"")).trim()};
 const rtKey=lls=>lls.map(p=>p[1].toFixed(4)+","+p[0].toFixed(4)).join(";");
@@ -985,11 +1047,17 @@ function drawMap(){
   const all=[...big,...oahu],homes=new Set();
   all.forEach(p=>{
     if(p.home){const k=p.ll.join(",");if(homes.has(k))return;homes.add(k)}
-    const cls=p.home?"home":p.sub?"sub":p.mine?"mine":p.gas?"gas":"";
-    LF.marker(p.ll,{icon:pin(cls,p.home?"H":p.sub?"":p.num),zIndexOffset:p.num?1000-p.num:0}).bindPopup(popHTML(p)).addTo(LAYER);
+    const cls=p.home?"home":p.sub?"sub":p.mine?"mine":"";
+    LF.marker(p.ll,{icon:pin(cls,p.home?"🏨":p.e),zIndexOffset:p.num?1000-p.num:0}).bindPopup(popHTML(p)).addTo(LAYER);
   });
   const sig=d.id+"|"+all.map(p=>p.ll.join(",")).join(";");
   drawSig=sig;
+  const gl=all.filter((p,i,a)=>!(p.home&&i>0&&a[0].home&&a[0].ll+""===p.ll+"")).map(p=>`${p.ll[0]},${p.ll[1]}`);
+  const gfab=document.getElementById("gfab");
+  gfab.textContent=T("gOpen");
+  gfab.href=gl.length>1?`https://www.google.com/maps/dir/?api=1&origin=${gl[0]}&destination=${gl[gl.length-1]}${gl.length>2?`&waypoints=${enc(gl.slice(1,-1).slice(0,9).join("|"))}`:""}${oahu.length&&!big.length?"":"&travelmode=driving"}`:(gl[0]?`https://www.google.com/maps/search/?api=1&query=${gl[0]}`:"https://www.google.com/maps");
+  const afterStop=pendingAfter&&planStops(d).find(x=>x.id===pendingAfter);
+  document.getElementById("mapQ").placeholder=afterStop?T("mapQAfter")(L(afterStop.n)):T("mapQ");
   const setBar=txt=>{bar.innerHTML=`<span>${txt?`<b>${esc(txt)}</b><br>`:""}<span class="stamp">${T("mapHint")}</span></span>${toggle}`};
   if(big.length>1){
     const lls=big.map(p=>p.ll);
@@ -1015,7 +1083,7 @@ function mountMini(){
   const last=CUR&&CUR.mp.pts.length?CUR.mp.pts[CUR.mp.pts.length-1].ll:COORDS[HOTEL];
   MINI=LF.map(el,{scrollWheelZoom:false,attributionControl:false}).setView(has?[dr.lat,dr.lon]:last,has?14:11);
   tiles().addTo(MINI);
-  if(CUR)CUR.mp.pts.forEach(p=>{if(p.num)LF.marker(p.ll,{icon:pin("ghost",p.num),interactive:false}).addTo(MINI)});
+  if(CUR)CUR.mp.pts.forEach(p=>{if(p.num)LF.marker(p.ll,{icon:pin("ghost",p.e),interactive:false}).addTo(MINI)});
   let mk=has?LF.marker([dr.lat,dr.lon],{icon:pin("pick","+")}).addTo(MINI):null;
   MINI._pick=ll=>{if(mk)mk.setLatLng(ll);else mk=LF.marker(ll,{icon:pin("pick","+")}).addTo(MINI)};
   MINI.on("click",e=>setPick(e.latlng.lat,e.latlng.lng,null,true));
@@ -1051,25 +1119,86 @@ async function doSearch(){
 }
 function openForm(f){formAt=f;if(!formAt.draft)formAt.draft={};document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render();focusForm()}
 
+/* pick a place like in Google Maps: tap the map, or search; then add it to the day */
+const pkClose=()=>{PK=null;if(PICKL)PICKL.clearLayers();const c=document.getElementById("pickCard");c.hidden=true;c.innerHTML=""};
+function defaultAfter(isle){
+  const d=curEff();if(pendingAfter&&planStops(d).some(s=>s.id===pendingAfter))return pendingAfter;
+  const ps=planStops(d),same=ps.filter(s=>stopIsle(s,d)===isle),list=same.length?same:ps;
+  return list.length?list[list.length-1].id:"";
+}
+function pkRender(){
+  const c=document.getElementById("pickCard");if(!PK){pkClose();return}
+  const d=curEff(),isle=PK.lat>20.5?"oahu":"big",after=defaultAfter(isle);
+  const opts=planStops(d).map(s=>`<option value="${s.id}"${s.id===after?" selected":""}>${emo(s)} ${esc((s.t&&s.t!=="—"?s.t+" ":"")+L(s.n))}</option>`).join("");
+  c.innerHTML=`<div class="pk-top"><b>📌 ${esc(PK.name)}</b><button type="button" class="pk-x" data-pkclose aria-label="close">✕</button></div>
+    ${PK.addr?`<div class="addr">${esc(PK.addr)}</div>`:""}
+    ${PK.alts&&PK.alts.length?`<div class="chips"><span>${T("pkNear")}</span>${PK.alts.map((a,i)=>`<button type="button" data-pkalt="${i}">${esc(a.name)}</button>`).join("")}</div>`:""}
+    <label class="pk-after">${T("pkAfter")} <select id="pkAfter"><option value="">${T("fEnd")}</option>${opts}</select> ${T("pkAfter2")}</label>
+    <div class="acts"><button type="button" class="btn sm" data-pkadd ${PK.loading?"disabled":""}>＋ ${T("pkAdd")}</button><a class="tlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${PK.lat},${PK.lon}">${T("pkG")}</a></div>`;
+  c.hidden=false;
+  PICKL.clearLayers();LF.marker([PK.lat,PK.lon],{icon:pin("pick","📌")}).addTo(PICKL);
+}
+function pkShow(pk){PK=pk;pkRender()}
+const featPlace=f=>{const p=f.properties||{};return {name:p.name||[p.housenumber,p.street].filter(Boolean).join(" ")||"",addr:[p.street,p.city||p.district||p.county].filter(Boolean).join(", "),lat:+f.geometry.coordinates[1].toFixed(5),lon:+f.geometry.coordinates[0].toFixed(5)}};
+async function pickAt(lat,lon){
+  lat=+lat.toFixed(5);lon=+lon.toFixed(5);
+  pkShow({name:T("pkLoading"),addr:"",lat,lon,alts:[],loading:1});
+  try{
+    const j=await (await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}&limit=8&radius=0.3`)).json();
+    if(!PK||PK.lat!==lat||PK.lon!==lon)return;
+    const named=(j.features||[]).map(featPlace).filter(x=>x.name);
+    const seen=new Set(),uniq=named.filter(x=>!seen.has(x.name)&&seen.add(x.name));
+    if(uniq.length){const [first,...rest]=uniq;pkShow({...first,alts:rest.slice(0,5)})}
+    else pkShow({name:T("pkHere"),addr:`${lat}, ${lon}`,lat,lon,alts:[]});
+  }catch(e){if(PK&&PK.lat===lat)pkShow({name:T("pkHere"),addr:`${lat}, ${lon}`,lat,lon,alts:[]})}
+}
+async function suggest(q,pickFirst){
+  const box=document.getElementById("mapSug");
+  const c=MAP?MAP.getCenter():{lat:19.6,lng:-155.9};
+  try{
+    const j=await (await fetch("https://photon.komoot.io/api/?"+new URLSearchParams({q,limit:"6",lat:c.lat.toFixed(3),lon:c.lng.toFixed(3),bbox:"-160.5,18.8,-154.5,22.5"}))).json();
+    SUG=(j.features||[]).map(featPlace).filter(x=>x.name);
+    if(pickFirst&&SUG[0]){useSug(0);return}
+    box.innerHTML=SUG.length?SUG.map((x,i)=>`<button type="button" data-sug="${i}"><b>${esc(x.name)}</b><span>${esc(x.addr)}</span></button>`).join(""):`<div class="stamp" style="padding:10px 16px">${T("noResults")}</div>`;
+  }catch(e){box.innerHTML=""}
+}
+function useSug(i){
+  const x=SUG[i];if(!x)return;
+  document.getElementById("mapSug").innerHTML="";
+  const q=document.getElementById("mapQ");q.value=x.name;q.blur();
+  if(MAP)MAP.setView([x.lat,x.lon],15);
+  pkShow({...x,alts:[]});
+}
+function pkAdd(){
+  if(!PK||PK.loading)return;
+  const d=curEff(),sel=document.getElementById("pkAfter"),after=sel&&sel.value||null;
+  state.custom.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),slot:d.id,after,isle:PK.lat>20.5?"oahu":"big",t:"",n:PK.name===T("pkHere")?T("pkHere"):PK.name,place:PK.addr||"",note:"",lat:PK.lat,lon:PK.lon});
+  save();pendingAfter=null;pkClose();document.getElementById("mapQ").value="";render();
+}
+function focusMapSearch(after){
+  pendingAfter=after||null;
+  if(state.mapOpen===false){state.mapOpen=true;save()}
+  render();
+  const box=document.getElementById("mapBox");box.scrollIntoView({block:"start",behavior:"smooth"});
+  setTimeout(()=>document.getElementById("mapQ").focus({preventScroll:true}),350);
+}
+
 /* ---------- events ---------- */
 const allStops=()=>[...DAYS.flatMap(d=>d.stops),...VOLCANO,...state.custom.map(customStop)];
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-sel],[data-lang],[data-pick],[data-add],[data-rm],[data-cadd],[data-cedit],[data-cdel],[data-ccancel],[data-volauto],[data-mapadd],[data-maptoggle],[data-csearch],[data-cpick]");
+  const t=e.target.closest("[data-sel],[data-lang],[data-pick],[data-add],[data-rm],[data-cadd],[data-cedit],[data-cdel],[data-ccancel],[data-volauto],[data-maptoggle],[data-csearch],[data-cpick],[data-pkadd],[data-pkclose],[data-pkalt],[data-sug]");
   if(!t)return;
   if(t.dataset.sel){const s=allStops().find(x=>x.id===t.dataset.sel);if(s){state.sel[s.id]=!isSel(s);save();render()}return}
   if(t.dataset.lang){lang=t.dataset.lang;state.lang=lang;save();render();setCredit(photos[idx]);return}
   if(t.dataset.pick){pickerFor=pickerFor===t.dataset.pick?null:t.dataset.pick;render();return}
   if(t.dataset.add){const[d,id]=t.dataset.add.split(":");(state.added[d]=state.added[d]||[]).push(id);pickerFor=null;save();render();return}
   if(t.dataset.rm){const[d,id]=t.dataset.rm.split(":");state.added[d]=(state.added[d]||[]).filter(x=>x!==id);save();render();return}
-  if(t.dataset.cadd!=null){const[slot,after]=t.dataset.cadd.split("|");openForm({slot,after:after||null,editId:null});return}
+  if(t.dataset.cadd!=null){const[,after]=t.dataset.cadd.split("|");focusMapSearch(after);return}
+  if(t.dataset.pkadd!=null){pkAdd();return}
+  if(t.dataset.pkclose!=null){pkClose();return}
+  if(t.dataset.pkalt!=null&&PK){const a=PK.alts[+t.dataset.pkalt];if(a){const rest=[{name:PK.name,addr:PK.addr,lat:PK.lat,lon:PK.lon},...PK.alts.filter((_,i)=>i!==+t.dataset.pkalt)];pkShow({...a,alts:rest})}return}
+  if(t.dataset.sug!=null){useSug(+t.dataset.sug);return}
   if(t.dataset.cedit){const c=state.custom.find(x=>x.id===t.dataset.cedit);if(c)openForm({editId:c.id,slot:c.slot,after:c.after,draft:{...c}});return}
-  if(t.dataset.mapadd!=null&&mapClickLL){
-    const d=curEff(),ll=mapClickLL,isle=ll[0]>20.5?"oahu":"big";
-    const ps=planStops(d),same=ps.filter(s=>stopIsle(s,d)===isle);
-    const last=(same.length?same:ps)[(same.length?same:ps).length-1];
-    if(MAP)MAP.closePopup();
-    openForm({slot:d.id,after:last?last.id:null,editId:null,draft:{lat:ll[0],lon:ll[1]}});
-    setPick(ll[0],ll[1],null,true);return}
   if(t.dataset.maptoggle!=null){state.mapOpen=!(state.mapOpen!==false);save();render();return}
   if(t.dataset.csearch!=null){doSearch();return}
   if(t.dataset.cpick!=null){const x=SR[+t.dataset.cpick];if(x){setPick(x.lat,x.lon,x.name,false);if(MINI)MINI.setView([x.lat,x.lon],14);document.getElementById("cres").innerHTML=""}return}
@@ -1080,7 +1209,16 @@ document.addEventListener("click",e=>{
 function focusForm(){const f=document.querySelector("[data-cform]");if(f)f.scrollIntoView({block:"center",behavior:"smooth"})}
 document.addEventListener("input",e=>{const f=e.target.closest&&e.target.closest("[data-cform]");if(f&&formAt&&e.target.name)formAt.draft[e.target.name]=e.target.value});
 document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("[data-cform]");if(f&&formAt&&e.target.name)formAt.draft[e.target.name]=e.target.value});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.name==="place"&&e.target.closest("[data-cform]")){e.preventDefault();doSearch()}});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.name==="place"&&e.target.closest("[data-cform]")){e.preventDefault();doSearch()}
+  if(e.key==="Enter"&&e.target.id==="mapQ"){e.preventDefault();const q=e.target.value.trim();if(q)suggest(q,true)}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id!=="mapQ")return;
+  clearTimeout(sugT);const q=e.target.value.trim();
+  if(q.length<2){document.getElementById("mapSug").innerHTML="";return}
+  sugT=setTimeout(()=>suggest(q,false),300);
+});
 document.addEventListener("submit",e=>{
   const f=e.target.closest("[data-cform]");if(!f)return;
   e.preventDefault();
@@ -1099,7 +1237,7 @@ document.addEventListener("submit",e=>{
   else state.custom.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),slot:formAt.slot||d.id,isle,...rec});
   formAt=null;save();document.activeElement.blur();render();
 });
-window.addEventListener("hashchange",()=>{formAt=null;render();const s=document.getElementById("sheet");if(window.scrollY>s.offsetTop)window.scrollTo(0,s.offsetTop)});
+window.addEventListener("hashchange",()=>{formAt=null;pendingAfter=null;if(LF&&PICKL)pkClose();render();const s=document.getElementById("sheet");if(window.scrollY>s.offsetTop)window.scrollTo(0,s.offsetTop)});
 const ta=document.getElementById("notes"),msg=document.getElementById("savedMsg");
 ta.value=state.notes||"";let tmr;
 ta.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{state.notes=ta.value;msg.textContent=save()?T("saved"):T("saveFail")},400)});

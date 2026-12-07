@@ -1604,12 +1604,76 @@ body.rainy:has(#view-day.on) .rainfx{display:block}
 @keyframes dropIn{0%{background:rgba(94,159,207,.22)}100%{background:transparent}}
 #dayBody .stackbar .reord{all:unset;margin-left:8px;cursor:pointer;font:400 .74rem var(--hw);color:#3f6f95;border-bottom:1px dashed rgba(63,111,149,.6)}
 
-/* the plane */
-.planefx{position:fixed;left:0;top:0;z-index:75;pointer-events:none;width:58px;height:36px;will-change:transform,opacity}
-.planefx .pl{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' fill='none' stroke='%23382f26' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 21.5c8.6-.6 17.4-1.5 26-2.6l10.7-12c1.4-1.3 3.7-1.2 4.1.3l-5 11.6 8.7-1.2 3.9-4.6 2.8.4-2 7.4 2.6 6.4-2.8.5-4.2-3.7-8.8.9 6.6 10.3c-.3 1.6-2.6 2.1-4 1.1l-12.8-9.7c-8.2.7-16.4 1.1-24.6 1.3-2.1-.3-2.5-3.7-.2-5.4z' fill='%23f6f1e6'/%3E%3Cpath d='M30.2 21.6l6.8-.4M42 20.6l3.2-.2' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.planefx .trail{position:absolute;right:52px;top:19px;width:150px;height:2px;
-  background:repeating-linear-gradient(90deg,rgba(246,241,230,.85) 0 7px,transparent 7px 13px);
-  -webkit-mask:linear-gradient(90deg,transparent,#000 85%);mask:linear-gradient(90deg,transparent,#000 85%)}
+
+/* ===== iteration 23 ===== */
+/* old one-piece flip is gone; the loose sheet does the turning */
+.spread{perspective:none!important}
+.tsheet{position:absolute;z-index:40;pointer-events:none}
+.tsheet .tclone{pointer-events:none}
+.tunder{overflow:hidden}
+.tunder .tdark{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(30,20,8,.55) 0,rgba(30,20,8,.22) 22%,rgba(30,20,8,.06) 60%,rgba(30,20,8,0) 100%)}
+.tturn{transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;z-index:41}
+.tturn .tfront,.tturn .tback{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.tturn .tfront{box-shadow:-2px 0 18px rgba(30,20,8,.25)}
+.tturn .tback{transform:rotateY(180deg);background:#efe6d3 var(--grain,none);box-shadow:inset -30px 0 40px -20px rgba(60,40,15,.35)}
+.tturn .tback i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,252,242,.55),rgba(255,252,242,0) 45%,rgba(60,40,15,.18))}
+.tturn .tshade{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(25,15,5,.05),rgba(25,15,5,.45) 70%,rgba(25,15,5,.7))}
+.tturn .tgloss{position:absolute;top:0;bottom:0;right:0;width:45%;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,250,235,.45) 55%,rgba(255,255,255,0))}
+.page.left.flip-out,.page.left.flip-in{animation:none!important}
+
+/* notes pages */
+.npages>.npage{display:none}
+.npages[data-pg="0"]>.np0,.npages[data-pg="1"]>.np1,.npages[data-pg="2"]>.np2{display:block}
+#view-notes{touch-action:pan-y;position:relative}
+#view-notes.on{display:flex;flex-direction:column;min-height:calc(80vh - 46cqw)}
+#view-notes .npages{flex:1 0 auto}
+.npnav{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 0;font:400 .9rem var(--hw);color:#6b5a44}
+.npb{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;line-height:1;color:#5a4632;
+  background:rgba(250,245,233,.85);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 3px rgba(60,40,15,.3)}
+.npb:focus-visible{outline:2px solid #3f6f95;outline-offset:2px}
+.npb:disabled{opacity:.3;cursor:default}
+.dogear{all:unset;position:absolute;right:-10px;bottom:-10px;width:44px;height:44px;cursor:pointer}
+.dogear i{position:absolute;right:0;bottom:0;width:30px;height:30px;
+  background:linear-gradient(315deg,transparent 50%,#e9dfc8 50%,#f7f1e2 78%,#d8cbb0);clip-path:polygon(0 100%,100% 0,0 0);
+  box-shadow:-2px -2px 5px rgba(60,40,15,.25);transform:rotate(180deg);transform-origin:50% 50%;transition:width .2s,height .2s}
+.dogear:hover i,.dogear:focus-visible i{width:38px;height:38px}
+#view-notes[data-pg="2"] .dogear{display:none}
+.snaps{display:grid;gap:16px 14px;margin:16px 2px 8px}
+.snaps.s3{grid-template-columns:1fr 1fr}
+.snaps.s3 .a{grid-column:1/-1;width:86%;justify-self:center}
+.snaps.s4{grid-template-columns:1fr 1fr;align-items:start}
+.snap{position:relative;margin:0;padding:7px 7px 0;background:#fbf8f1;transform:rotate(var(--r));
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 6px 12px -4px rgba(50,30,10,.35)}
+.snap img{display:block;width:100%;height:auto;filter:saturate(.92) contrast(.98)}
+.snap figcaption{font:400 1rem/1.2 var(--hw);color:#4a3b2b;text-align:center;padding:7px 2px 9px}
+.snap .tp{position:absolute;left:50%;top:-9px;width:64px;height:18px;transform:translateX(-50%) rotate(calc(var(--r) * -1.6));
+  background:rgba(222,206,170,.72);box-shadow:0 1px 1px rgba(0,0,0,.12);-webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
+.snaps.s4 .b .tp,.snaps.s3 .c .tp{background:rgba(170,198,226,.7)}
+.pcred{font-size:.72rem;color:#7a6a55;margin:10px 0 0}
+.pcred a{color:inherit}
+
+/* cord bookmark */
+.bmrope{display:none;position:absolute;top:-4px;right:calc(16% - 80px);width:160px;z-index:6;pointer-events:none}
+.page.left.nb-notes>.bmrope{display:block}
+.bmrope svg{display:block;overflow:visible}
+.bmrope path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bmrope .r-sh{stroke:rgba(40,20,8,.2);stroke-width:4;transform:translate(3px,4px)}
+.bmrope .r-a{stroke:#8c2f26;stroke-width:3.4}
+.bmrope .r-b{stroke:#c96a57;stroke-width:1.5;stroke-dasharray:2.5 4}
+.bmrope .tas .fr{stroke:#8c2f26;stroke-width:1.6}
+.bmrope .tas .cap{fill:#7a271f;stroke:#5c1c16;stroke-width:.8}
+.bmrope .tas .bead{fill:#c79a4b;stroke:#7a5a22;stroke-width:.9}
+.bmrope .grab{fill:transparent;pointer-events:auto;cursor:grab;touch-action:none}
+.bmrope.held .grab{cursor:grabbing}
+
+/* re-estimated times after a drag */
+#dayBody li.st .t.re{color:#3f6f95}
+#dayBody li.st .t.re::before{content:"≈";margin-right:1px;opacity:.7}
+#dayBody .stackbar .rehint{display:block;font-style:normal;font-size:.74rem;color:#3f6f95;margin-top:3px}
+
+/* plane on the day map */
+.mplane{background:none;border:0}
+.mplane i{display:block;width:48px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' fill='none' stroke='%23382f26' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 21.5c8.6-.6 17.4-1.5 26-2.6l10.7-12c1.4-1.3 3.7-1.2 4.1.3l-5 11.6 8.7-1.2 3.9-4.6 2.8.4-2 7.4 2.6 6.4-2.8.5-4.2-3.7-8.8.9 6.6 10.3c-.3 1.6-2.6 2.1-4 1.1l-12.8-9.7c-8.2.7-16.4 1.1-24.6 1.3-2.1-.3-2.5-3.7-.2-5.4z' fill='%23f6f1e6'/%3E%3Cpath d='M30.2 21.6l6.8-.4M42 20.6l3.2-.2' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));opacity:0;will-change:transform}
 </style>
 </head>
 <body>
@@ -1753,10 +1817,18 @@ body.rainy:has(#view-day.on) .rainfx{display:block}
   </section>
   <section class="view" id="view-food"></section>
   <section class="view" id="view-notes">
+   <div class="npages" id="npages" data-pg="0">
+    <div class="npage np0">
     <h2 class="title" data-i="notesT"></h2>
     <p class="lead" data-i="notesL"></p>
     <textarea id="notes"></textarea>
     <div class="saved" id="savedMsg"></div>
+    </div>
+    <div class="npage np1"><h2 class="title" data-i="np2T"></h2><p class="lead" data-i="np2L"></p><div class="snaps s3"><figure class="snap a" style="--r:-2.2deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/kilauea.jpg" width="800" height="533" loading="lazy" alt="" data-ia="cKil"><figcaption data-i="cKil"></figcaption></figure><figure class="snap b" style="--r:2.6deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lava-tube.jpg" width="800" height="533" loading="lazy" alt="" data-ia="cTube"><figcaption data-i="cTube"></figcaption></figure><figure class="snap c" style="--r:-1.4deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lava-coast.jpg" width="800" height="600" loading="lazy" alt="" data-ia="cCoast"><figcaption data-i="cCoast"></figcaption></figure></div><p class="pcred"><span data-i="photoBy"></span><a href="https://unsplash.com/photos/iujjIfsPBqE" target="_blank" rel="noopener">James Lee</a>, <a href="https://unsplash.com/photos/rwZpnxDwlYc" target="_blank" rel="noopener">Curtis Hystad</a>, <a href="https://unsplash.com/photos/NysO5Rdn7Mc" target="_blank" rel="noopener">Marc Szeglat</a></p></div>
+    <div class="npage np2"><h2 class="title" data-i="np3T"></h2><p class="lead" data-i="np3L"></p><div class="snaps s4"><figure class="snap a" style="--r:1.8deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lanikai.jpg" width="900" height="675" loading="lazy" alt="" data-ia="cLani"><figcaption data-i="cLani"></figcaption></figure><figure class="snap b" style="--r:-2.4deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lagoon.jpg" width="675" height="900" loading="lazy" alt="" data-ia="cLag"><figcaption data-i="cLag"></figcaption></figure><figure class="snap c" style="--r:2.2deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/palm-road.jpg" width="600" height="900" loading="lazy" alt="" data-ia="cPalm"><figcaption data-i="cPalm"></figcaption></figure><figure class="snap d" style="--r:-1.6deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/waves.jpg" width="900" height="600" loading="lazy" alt="" data-ia="cWave"><figcaption data-i="cWave"></figcaption></figure></div><p class="pcred"><span data-i="photoBy"></span><a href="https://unsplash.com/photos/sZ2Tq5ZjtC0" target="_blank" rel="noopener">DD Wido</a>, <a href="https://unsplash.com/photos/m-65G3ln9RM" target="_blank" rel="noopener">Macarena Ollarzu</a>, <a href="https://unsplash.com/photos/g3esK1uXCjM" target="_blank" rel="noopener">Guille Pozzi</a>, <a href="https://unsplash.com/photos/nlyWZtWTzCo" target="_blank" rel="noopener">Luke McKeown</a></p></div>
+   </div>
+   <nav class="npnav"><button type="button" class="npb" data-npg="-1">‹</button><span class="npn" id="npn">1 / 3</span><button type="button" class="npb" data-npg="1">›</button></nav>
+   <button type="button" class="dogear" data-npg="1"><i aria-hidden="true"></i></button>
   </section>
  </div>
  <aside class="page right" id="albumPage"><div class="ldeco" aria-hidden="true"><div class="psh"></div><i class="deckle"><i class="paper"></i></i></div>
@@ -1838,7 +1910,7 @@ const UI={
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
   plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"点卡片看详情，按住右边 ⠿ 拖动换顺序",reorder:"恢复按时间排序",dragT:"拖动换顺序（也可以用上下方向键）",secRemind:"今日提醒",secRemindS:"出门前看一眼",secPlan:"今日行程",secPlanS:"一站一站走",planShow:n=>`${n} 站 · 点开看看`,planHide:"点一下收起",remShow:n=>`${n} 条 · 点开看看`,daysShow:"全部日期",daysHide:"收起日期",tagLead:"今日安排",tagWx:"天气",tagTip:"注意",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
-  notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
+  notesT:"备忘录",np2T:"大岛 · 火与熔岩",np2L:"Hawaiʻi Island 的三张明信片。",np3T:"欧胡岛 · 海与椰林",np3L:"最后几天，慢慢晒太阳。",cKil:"Kīlauea 火山口",cTube:"熔岩管",cCoast:"熔岩海岸",cLani:"Lanikai · 双子岛",cLag:"泻湖游泳",cWave:"浪花与青山",cPalm:"椰林大道",photoBy:"照片来自 Unsplash：",npPrev:"上一页",npNext:"下一页",npPage:(a,b)=>`第 ${a} / ${b} 页`,reT:"按新顺序和车程重新估算的时间",reHint:"时间已按新顺序和车程重新估算",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
   weather:"夏威夷天气",akaka:"Akaka Falls 官网",dh:"Diamond Head 预约",ph2:"珍珠港预约",bus2:"TheBus 公交",wk:["周日","周一","周二","周三","周四","周五","周六"],
   rain:"降雨",wxLater:d=>`降雨预报 12/${d} 起可看`,wxUpd:t=>`天气更新于 ${t}`,wxErr:"天气暂时取不到",
@@ -1864,7 +1936,7 @@ const UI={
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
   plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Tap a card for details; hold ⠿ on the right to drag it",reorder:"Back to time order",dragT:"Drag to reorder (or use the arrow keys)",secRemind:"Heads-up",secRemindS:"read before you go",secPlan:"Itinerary",secPlanS:"stop by stop",planShow:n=>`${n} stops · tap to open`,planHide:"tap to fold away",remShow:n=>`${n} notes · tap to open`,daysShow:"All dates",daysHide:"Fold dates",tagLead:"Plan",tagWx:"Weather",tagTip:"Note",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
-  notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
+  notesT:"Notes",np2T:"Big Island · fire & lava",np2L:"Three postcards from Hawaiʻi Island.",np3T:"Oʻahu · sea & palms",np3L:"The slow beach days at the end.",cKil:"Kīlauea caldera",cTube:"lava tube",cCoast:"lava coast",cLani:"Lanikai & the Mokuluas",cLag:"lagoon swim",cWave:"waves & green ridges",cPalm:"palm road",photoBy:"Photos on Unsplash: ",npPrev:"Previous page",npNext:"Next page",npPage:(a,b)=>`Page ${a} of ${b}`,reT:"Re-estimated for the new order and drive",reHint:"Times re-estimated for the new order",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
   weather:"Hawaii weather",akaka:"ʻAkaka Falls website",dh:"Diamond Head booking",ph2:"Pearl Harbor booking",bus2:"TheBus",wk:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
   rain:"Rain",wxLater:d=>`Rain forecast available from Dec ${d}`,wxUpd:t=>`Weather updated ${t}`,wxErr:"Weather unavailable right now",
@@ -2352,6 +2424,30 @@ function driveInfo(d,mp){
   });
   return out;
 }
+/* after a drag: each stop keeps its usual stay, and the time moves with the new drive from the stop before it */
+const hm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||"");return m?+m[1]*60+ +m[2]:null};
+const fmtHM=m=>{m=((Math.round(m/5)*5)%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const FIXEDT=s=>/^fly/.test(String(s.id))||s.id==="koa";
+function reTimes(d,items,drv){
+  if(!state.order||!state.order[d.id])return null;
+  const so=state.order;let nat,ndrv;state.order={};
+  try{nat=dayItems(d);ndrv=driveInfo(d,mapPoints(d))}finally{state.order=so}
+  if(nat.map(x=>x.s.id).join()===items.map(x=>x.s.id).join())return null;
+  const nd=x=>ndrv&&ndrv.by[x.s.id]?ndrv.by[x.s.id].min:(x.isle==="oahu"?20:0);
+  const T0=nat.map(x=>hm(x.s.t)),stay={};let first=null,last=-1;
+  T0.forEach((t,i)=>{if(t==null)return;if(first==null)first=i;
+    if(last>=0){let gap=t-T0[last];for(let k=last+1;k<=i;k++)gap-=nd(nat[k]);
+      const per=Math.max(15,gap/(i-last));for(let k=last;k<i;k++)stay[nat[k].s.id]=per}
+    last=i});
+  if(first==null)return null;
+  nat.forEach((x,i)=>{if(stay[x.s.id]==null)stay[x.s.id]=i>=last?60:45});
+  const out={};let cur=null;
+  items.forEach(x=>{const s=x.s,ft=FIXEDT(s)?hm(s.t):null;let t;
+    if(ft!=null)t=ft;else if(cur==null)t=T0[first];
+    else t=cur+(drv&&drv.by[s.id]?drv.by[s.id].min:(x.isle==="oahu"?20:0));
+    out[s.id]=fmtHM(t);cur=t+stay[s.id]});
+  return out;
+}
 const OPEN=new Set(); /* stop cards you have tapped open */
 function stopHTML(s,time,isle,opts={}){
   const on=isSel(s);
@@ -2364,7 +2460,7 @@ function stopHTML(s,time,isle,opts={}){
     (opts.plus?`<button class="plus" data-cadd="${opts.plus}">${T("plus")}</button>`:"");
   return `<li class="st ${on?"on":"off"}${s.mine||opts.added?" mine":""}${OPEN.has(s.id)?" open":""}" data-sid="${s.id}">
    <span class="chev" aria-hidden="true">⌄</span><button type="button" class="grip" data-grip aria-label="${esc(T("dragT"))}: ${esc(L(s.n))}"><i aria-hidden="true"></i></button>
-   <div class="t">${esc(time||"")}</div>
+   <div class="t${opts.re?" re":""}"${opts.re?` title="${esc(T("reT"))}"`:""}>${esc(time||"")}</div>
    ${selectable?ck(on,`data-sel="${s.id}"`,s.n,emo(s)):`<span class="ck static" aria-hidden="true"><span class="em">${emo(s)}</span></span>`}
    <div class="bd">
     ${opts.drive?`<div class="go car">${esc(T("drive")(opts.drive))}</div>`:GO[s.id]&&isle==="oahu"?`<div class="go">${esc(L(GO[s.id]))}</div>`:""}
@@ -2417,24 +2513,23 @@ function renderDay(){
   {const dt=document.getElementById("dayTabs"),o=foldOpen("trip-days");
    dt.innerHTML=tabs+`<button type="button" class="daystog" data-daystog aria-expanded="${o}" aria-label="${o?T("daysHide"):T("daysShow")}"><i aria-hidden="true"></i></button>`;
    dt.classList.toggle("folded",!o);
-   document.body.classList.toggle("rainy",(dayRain(E.find(x=>x.id===curDay)||{})??0)>=50);
-   setTimeout(()=>{try{maybeFly(E.find(x=>x.id===curDay))}catch(e){}},0);}
+   document.body.classList.toggle("rainy",(dayRain(E.find(x=>x.id===curDay)||{})??0)>=50);}
   const d=E.find(x=>x.id===curDay);
   if(MINI){MINI.remove();MINI=null}
   const mp=mapPoints(d);CUR={d,mp};
   const drv=driveInfo(d,mp),dv=s=>drv&&drv.by[s.id]||null;
   const rs=dayRoutes(d);
   const btns=rs.map((pts,i)=>`<a class="btn${i?" ghost":""}" target="_blank" rel="noopener" href="${route(pts)}">${ICON.route}${esc(rs.length>1?(d.isle==="both"?isleName("big"):T("route"))+` ${T("part")(i+1)}`:(d.isle==="both"?isleName("big")+" · "+T("route"):T("route")))}<span class="n">${T("stops")(pts.length)}</span></a>`).join("");
-  const items=dayItems(d);
+  const items=dayItems(d),RE=reTimes(d,items,drv),tm=s=>RE?RE[s.id]:s.t,isRe=s=>!!RE&&RE[s.id]!==(s.t||"");
   const showLive=d.volcanoDay||(BI.includes(d.d)&&(vp.mode==="hint18"&&d.d===18));
   const tip=d.volFirst&&d.tipFirst?d.tipFirst:d.tip;
   const lead=d.volFirst&&d.leadFirst?d.leadFirst:d.lead;
   let list="";
   items.forEach(({s,c,idea,isle})=>{
     const num=mp.nums[s.id];
-    if(c)list+=stopHTML(s,s.t,isle,{cid:c.id,num,drive:dv(s)});
-    else if(idea)list+=stopHTML(s,"",isle,{added:1,rm:d.id+":"+idea.id,num,drive:dv(s)});
-    else list+=stopHTML(s,s.t,isle,{plus:`${d.id}|${s.id}`,gone:s.id,slotD:d.d,num,drive:dv(s)});
+    if(c)list+=stopHTML(s,tm(s),isle,{cid:c.id,num,drive:dv(s),re:isRe(s)});
+    else if(idea)list+=stopHTML(s,RE?RE[s.id]:"",isle,{added:1,rm:d.id+":"+idea.id,num,drive:dv(s),re:!!RE});
+    else list+=stopHTML(s,tm(s),isle,{plus:`${d.id}|${s.id}`,gone:s.id,slotD:d.d,num,drive:dv(s),re:isRe(s)});
     if(formAt&&!formAt.editId&&formAt.slot===d.id&&formAt.after===(c?null:s.id)&&!c&&!idea)list+=formHTML();
     if(formAt&&formAt.editId&&c&&c.id===formAt.editId)list+=formHTML();
   });
@@ -2453,7 +2548,7 @@ function renderDay(){
    ${roadHTML(d)}
    </div></div></section>
    ${(()=>{const po=planIsOpen();return `<section class="dsec dsec-plan${po?" open":""}"><h3 class="sech"><button type="button" class="plantog" data-plantog data-n="${items.length}" aria-expanded="${po}" aria-controls="planBody"><span class="pt">${T("secPlan")}</span><small>${po?T("planHide"):T("planShow")(items.length)}</small><i class="chev" aria-hidden="true"></i></button></h3><div class="planwrap" id="planBody"><div class="planclip"><div class="planbox">`})()}
-   <div class="stackbar"><span>${T("stackHint")}${state.order[d.id]?`<button type="button" class="reord" data-reord>${T("reorder")}</button>`:""}</span><button data-expall="${items.every(x=>OPEN.has(x.s.id))?0:1}">${items.every(x=>OPEN.has(x.s.id))?T("collapseAll"):T("expandAll")}</button></div>
+   <div class="stackbar"><span>${T("stackHint")}${state.order[d.id]?`<button type="button" class="reord" data-reord>${T("reorder")}</button>`:""}${RE?`<em class="rehint">${T("reHint")}</em>`:""}</span><button data-expall="${items.every(x=>OPEN.has(x.s.id))?0:1}">${items.every(x=>OPEN.has(x.s.id))?T("collapseAll"):T("expandAll")}</button></div>
    <ol class="tl">${list}</ol>
    ${drv&&drv.back?`<div class="goback"><span class="go car">${esc(T("driveBack")(drv.back))}</span></div>`:""}
    ${(()=>{const g=planAll(d).filter(s=>state.gone[s.id]);return g.length?`<div class="gone"><span>${T("goneT")(g.length)}</span>${g.map(s=>`<button data-ungone="${s.id}">${emo(s)} ${esc(L(s.n))} ↩︎</button>`).join("")}</div>`:""})()}
@@ -2510,7 +2605,7 @@ function shuffleAlbum(){
 }
 function renderStatic(){
   document.documentElement.lang=lang==="zh"?"zh-CN":"en";
-  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=T(el.dataset.i));
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=T(el.dataset.i));document.querySelectorAll("[data-ia]").forEach(el=>el.alt=T(el.dataset.ia));
   document.querySelectorAll(".ftab").forEach(b=>b.setAttribute("aria-label",T("tool_"+b.dataset.tool)));
   {const f=document.querySelector("#foldTab .ft");if(f)f.textContent=T(location.hash==="#notes"?"foldClose":"foldOpen")}
   document.getElementById("heroSub").textContent=T("heroSub");
@@ -2657,6 +2752,55 @@ function drawMap(){
   if(oahu.length>1)LF.polyline(oahu.map(p=>p.ll),{color:"#D9480F",weight:3,opacity:.85,dashArray:"4 8"}).addTo(LAYER);
   if(big.length&&oahu.length)LF.polyline([big[big.length-1].ll,oahu[0].ll],{color:"#6B8598",weight:2,opacity:.7,dashArray:"2 10"}).addTo(LAYER);
   if(sig!==lastFit&&all.length){MAP.fitBounds(LF.latLngBounds(all.map(p=>p.ll)),{padding:[34,34],maxZoom:14});lastFit=sig}
+  mapPlane(d);
+}
+/* flight days: a little plane flies its leg across the day map, once each time you open that day */
+let PLANE_DAY=null,PLANE_L=null,PLANE_IO=null;
+function planeLeg(d){
+  const ids=dayItems(d).map(x=>String(x.s.id));
+  if(ids.includes("fly0"))return {to:COORDS[KOA],ne:"in"};
+  if(ids.includes("fly"))return {from:COORDS[KOA],to:COORDS[HNL]};
+  if(ids.includes("fly2"))return {from:COORDS[HNL],ne:"out"};
+  return null;
+}
+function mapPlane(d){
+  if(!MAP||!d||PLANE_DAY===d.id)return;
+  const leg=planeLeg(d);if(!leg){PLANE_DAY=d.id;return}
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){PLANE_DAY=d.id;return}
+  const el=MAP.getContainer();
+  if(!PLANE_IO&&window.IntersectionObserver){PLANE_IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&CUR)setTimeout(()=>mapPlane(CUR.d),300)},{threshold:.6});PLANE_IO.observe(el)}
+  const r=el.getBoundingClientRect();
+  if(document.hidden||!el.offsetParent||!document.getElementById("view-day").classList.contains("on")||r.bottom<r.height*.6||r.top>innerHeight-r.height*.6)return;
+  PLANE_DAY=d.id;
+  setTimeout(()=>{if(CUR&&CUR.d.id===d.id)flyMap(leg)},700);
+}
+function flyMap(leg){
+  if(!PLANE_L)PLANE_L=LF.layerGroup().addTo(MAP);PLANE_L.clearLayers();
+  const sz=MAP.getSize(),P=ll=>MAP.latLngToContainerPoint(ll),far=Math.hypot(sz.x,sz.y)*.7;
+  /* from / to the map's edge, toward San Francisco (north-east) */
+  const ne=p=>{const ux=.9,uy=-.44,f=Math.max(150,Math.min((sz.x+30-p.x)/ux,(p.y+30)/-uy));return LF.point(p.x+f*ux,p.y+f*uy)};
+  let a,b;
+  if(leg.ne==="in"){b=P(leg.to);a=ne(b)}else if(leg.ne==="out"){a=P(leg.from);b=ne(a)}else{a=P(leg.from);b=P(leg.to)}
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,c=LF.point((a.x+b.x)/2-dy/len*len*.16,(a.y+b.y)/2+dx/len*len*.16);
+  const A=MAP.containerPointToLatLng(a),B=MAP.containerPointToLatLng(b),C=MAP.containerPointToLatLng(c);
+  const at=t=>{const u=1-t;return LF.latLng(u*u*A.lat+2*u*t*C.lat+t*t*B.lat,u*u*A.lng+2*u*t*C.lng+t*t*B.lng)};
+  const icon=LF.divIcon({className:"mplane",html:'<i></i>',iconSize:[48,30],iconAnchor:[24,15]});
+  const m=LF.marker(A,{icon,interactive:false,keyboard:false,zIndexOffset:3000}).addTo(PLANE_L);
+  const trail=LF.polyline([A],{color:"#2f4f6b",weight:2.2,opacity:.75,dashArray:"3 7",interactive:false}).addTo(PLANE_L);
+  const t0=performance.now(),D=3800,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const tick=now=>{
+    if(!PLANE_L.hasLayer(m))return;
+    const k=Math.min(1,(now-t0)/D),t=ease(k),ll=at(t);
+    m.setLatLng(ll);trail.addLatLng(ll);
+    const p1=P(at(Math.max(0,t-.01))),p2=P(at(Math.min(1,t+.01))),deg=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;
+    const sc=leg.ne==="in"?1.15-.35*t:leg.ne==="out"?.8+.35*t:.85+.3*Math.sin(Math.PI*t);
+    const i=m.getElement()&&m.getElement().firstChild;
+    if(i){i.style.transform=`rotate(${deg}deg) scale(${sc})`;i.style.opacity=String(Math.min(1,k*8,(1-k)*8+(leg.ne==="out"?0:1)))}
+    if(k<1)requestAnimationFrame(tick);
+    else{const L0=PLANE_L;setTimeout(()=>{const e=m.getElement();if(e)e.style.transition="opacity .8s",e.style.opacity="0";trail.setStyle({opacity:.35})},900);
+      setTimeout(()=>{L0.removeLayer(m);L0.removeLayer(trail)},2200)}
+  };
+  requestAnimationFrame(tick);
 }
 /* volcano tab: its own map with just the park stops and their driving route */
 let VMAP=null,VLAYER=null,vSig="",vFit="";
@@ -2936,17 +3080,133 @@ function paintFold(){
   foldTab.setAttribute("aria-controls","view-notes");
   foldTab.setAttribute("aria-expanded",String(n));
   foldTab.querySelector(".ft").textContent=T(n?"foldClose":"foldOpen");
+  pageL.classList.toggle("nb-notes",n);
+  if(window.notesPaint)notesPaint(n);
+}
+/* a page turn like a real book: the page you are reading is copied onto a loose sheet that
+   lifts at the corner and swings round the spine, showing its paper back, while the next page is
+   already waiting underneath in its shadow. Turning back, the sheet swings in from the left. */
+let TURNING=false;
+function turnPage(dir,swap){
+  const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(rm||!pageL.animate||TURNING){swap();return}
+  TURNING=true;
+  const sp=pageL.parentElement,sh=document.getElementById("sheet");
+  if(window.scrollY>sh.offsetTop)window.scrollTo(0,sh.offsetTop);
+  const box=(cls)=>{const r=pageL.getBoundingClientRect(),sr=sp.getBoundingClientRect();
+    const top=Math.max(0,-r.top),h=Math.max(40,Math.min(r.height,innerHeight-r.top)-top);
+    const w=document.createElement("div");w.className="tsheet "+cls;w.setAttribute("aria-hidden","true");
+    w.style.cssText=`left:${r.left-sr.left}px;top:${r.top-sr.top+top}px;width:${r.width}px;height:${h}px`;
+    return {w,top,r}};
+  const face=(b)=>{const c=pageL.cloneNode(true);c.classList.add("tclone");c.removeAttribute("id");
+    c.style.cssText=`position:absolute;left:0;top:${-b.top}px;width:${b.r.width}px;height:${b.r.height}px;margin:0;animation:none;transform:none`;
+    /* freeze the copy: later renders switch views with querySelectorAll, which would reach it too */
+    const sv=[...pageL.querySelectorAll(".view")];c.querySelectorAll(".view").forEach((v,i)=>v.style.setProperty("display",sv[i]&&sv[i].classList.contains("on")?"block":"none","important"));
+    const rope=c.querySelector(".bmrope");if(rope)rope.style.setProperty("display",pageL.classList.contains("nb-notes")?"block":"none","important");
+    return c};
+  const sheetOf=()=>{const b=box("tturn");
+    b.w.innerHTML='<div class="tfront"></div><div class="tback"><i></i></div>';
+    b.w.firstChild.appendChild(face(b));b.w.firstChild.insertAdjacentHTML("beforeend",'<i class="tshade"></i><i class="tgloss"></i>');
+    return b.w};
+  const underOf=(withFace)=>{const b=box("tunder");if(withFace)b.w.appendChild(face(b));b.w.insertAdjacentHTML("beforeend",'<i class="tdark"></i>');return b.w};
+  const done=els=>{els.forEach(e=>e.remove());TURNING=false;refitMaps()};
+  const D=980,E="cubic-bezier(.42,.02,.3,1)";
+  const rot=(y,x,z)=>`perspective(1700px) rotateY(${y}deg) rotateX(${x}deg) rotateZ(${z}deg)`;
+  if(dir>0){
+    const sheet=sheetOf(),under=underOf(false);
+    pageL.after(under,sheet);swap();
+    const K=[{transform:rot(0,0,0)},{transform:rot(-14,2.2,-1.2),offset:.2},{transform:rot(-96,1.2,-.4),offset:.58},{transform:rot(-180,0,0)}];
+    sheet.animate(K,{duration:D,easing:E,fill:"forwards"});
+    sheet.querySelector(".tshade").animate([{opacity:0},{opacity:.18,offset:.2},{opacity:.62,offset:.58},{opacity:.62}],{duration:D,easing:E,fill:"forwards"});
+    sheet.querySelector(".tgloss").animate([{transform:"translateX(60%)",opacity:0},{transform:"translateX(30%)",opacity:.9,offset:.25},{transform:"translateX(-40%)",opacity:0,offset:.6},{transform:"translateX(-40%)",opacity:0}],{duration:D,easing:E,fill:"forwards"});
+    under.querySelector(".tdark").animate([{opacity:.55,transform:"scaleX(1)"},{opacity:.38,transform:"scaleX(.75)",offset:.55},{opacity:0,transform:"scaleX(.1)"}],{duration:D,easing:E,fill:"forwards"});
+    setTimeout(()=>done([sheet,under]),D+30);
+  }else{
+    const under=underOf(true);pageL.after(under);swap();
+    setTimeout(()=>{
+      const sheet=sheetOf();under.after(sheet);
+      const K=[{transform:rot(-180,0,0)},{transform:rot(-96,1.2,-.4),offset:.42},{transform:rot(-14,2.2,-1.2),offset:.8},{transform:rot(0,0,0)}];
+      sheet.animate(K,{duration:D,easing:E,fill:"forwards"});
+      sheet.querySelector(".tshade").animate([{opacity:.62},{opacity:.62,offset:.42},{opacity:.18,offset:.8},{opacity:0}],{duration:D,easing:E,fill:"forwards"});
+      under.querySelector(".tdark").animate([{opacity:0,transform:"scaleX(.1)"},{opacity:.38,transform:"scaleX(.75)",offset:.45},{opacity:.55,transform:"scaleX(1)"}],{duration:D,easing:E,fill:"forwards"});
+      setTimeout(()=>done([sheet,under]),D+30);
+    },90);
+  }
 }
 foldTab.addEventListener("click",()=>{
+  if(TURNING)return;
   const n=onNotes();
   if(!n)flipBack=location.hash||"#";
-  const go=()=>{location.hash=n?flipBack:"#notes"};
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){go();return}
-  pageL.classList.remove("flip-in");pageL.classList.add("flip-out");
-  setTimeout(()=>{go();pageL.classList.remove("flip-out");void pageL.offsetWidth;pageL.classList.add("flip-in");
-    setTimeout(()=>{pageL.classList.remove("flip-in");refitMaps()},480)},380);
+  turnPage(n?-1:1,()=>{location.hash=n?flipBack:"#notes"});
 });
 window.addEventListener("hashchange",paintFold);
+
+/* notes: three pages (notes, Big Island postcards, Oʻahu postcards) */
+(()=>{
+  const box=document.getElementById("npages"),view=document.getElementById("view-notes"),N=3;let pg=0;
+  const paint=()=>{box.dataset.pg=pg;view.dataset.pg=pg;
+    const n=document.getElementById("npn");n.textContent=`${pg+1} / ${N}`;n.setAttribute("aria-label",T("npPage")(pg+1,N));
+    view.querySelectorAll("[data-npg]").forEach(b=>{const d=+b.dataset.npg;b.disabled=pg+d<0||pg+d>=N;b.setAttribute("aria-label",T(d<0?"npPrev":"npNext"))})};
+  const go=to=>{if(to<0||to>=N||to===pg||TURNING)return;turnPage(to>pg?1:-1,()=>{pg=to;paint()})};
+  window.notesPaint=on=>{if(!on&&pg){pg=0}paint()};
+  view.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-npg]");if(b&&!b.disabled)go(pg+ +b.dataset.npg)});
+  let sx=null,sy=0;
+  view.addEventListener("pointerdown",e=>{if(e.target.closest("textarea,a,button,.bmrope"))return;sx=e.clientX;sy=e.clientY});
+  view.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.7)go(pg+(dx<0?1:-1))});
+  view.addEventListener("pointercancel",()=>{sx=null});
+  paint();
+})();
+
+/* a cord bookmark with a tassel hangs over the notes; pull it and let go */
+(()=>{
+  const host=document.createElement("div");host.className="bmrope";host.setAttribute("aria-hidden","true");
+  host.innerHTML='<svg width="160" height="10"><path class="r-sh"/><path class="r-a"/><path class="r-b"/><g class="tas"><path class="fr" d="M-5 9 L-7 40 M-2.5 9 L-3.5 42 M0 9 L0 43 M2.5 9 L3.5 42 M5 9 L7 40"/><path class="cap" d="M-6 4 Q0 -1 6 4 L5 11 Q0 13 -5 11Z"/><circle class="bead" cy="-2" r="4.6"/></g><circle class="grab" r="24"/></svg>';
+  pageL.appendChild(host);
+  const svg=host.firstChild,pa=svg.querySelector(".r-a"),pb=svg.querySelector(".r-b"),ps=svg.querySelector(".r-sh"),tas=svg.querySelector(".tas"),grab=svg.querySelector(".grab");
+  const NP=15,AX=80,rmq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
+  let L=0,seg=0,P=[],Q=[],raf=0,drag=null,still=0,wind=0,windT=0;
+  function setup(){
+    const h=Math.round(Math.max(200,Math.min(innerHeight*.46,330)));if(h===L)return;L=h;seg=L/(NP-1);
+    svg.setAttribute("height",L+70);svg.setAttribute("viewBox",`0 0 160 ${L+70}`);
+    P=Array.from({length:NP},(_,i)=>({x:AX+i*1.2,y:i*seg}));Q=P.map(p=>({x:p.x,y:p.y}));draw()}
+  function draw(){
+    let d=`M${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`;
+    for(let i=1;i<NP-1;i++){const mx=(P[i].x+P[i+1].x)/2,my=(P[i].y+P[i+1].y)/2;d+=` Q${P[i].x.toFixed(1)} ${P[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`}
+    const e=P[NP-1],f=P[NP-2];d+=` L${e.x.toFixed(1)} ${e.y.toFixed(1)}`;
+    pa.setAttribute("d",d);pb.setAttribute("d",d);ps.setAttribute("d",d);
+    const ang=Math.atan2(e.y-f.y,e.x-f.x)*180/Math.PI-90;
+    tas.setAttribute("transform",`translate(${e.x.toFixed(1)} ${e.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    grab.setAttribute("cx",e.x.toFixed(1));grab.setAttribute("cy",(e.y+14).toFixed(1))}
+  function step(){
+    if(windT>0){windT--;}else wind*=.9;
+    for(let i=1;i<NP;i++){const p=P[i],q=Q[i];if(drag&&i===NP-1)continue;
+      const vx=(p.x-q.x)*.986,vy=(p.y-q.y)*.986;q.x=p.x;q.y=p.y;p.x+=vx+wind*(i/NP);p.y+=vy+.42}
+    for(let it=0;it<12;it++){
+      P[0].x=AX;P[0].y=0;
+      if(drag){P[NP-1].x=drag.x;P[NP-1].y=drag.y}
+      for(let i=0;i<NP-1;i++){const a=P[i],b=P[i+1],dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy)||1e-6,k=(dd-seg)/dd;
+        const wa=i===0?0:.5,wb=(drag&&i+1===NP-1)?0:.5,s=wa+wb||1;
+        a.x+=dx*k*wa/s;a.y+=dy*k*wa/s;b.x-=dx*k*wb/s;b.y-=dy*k*wb/s}}
+    draw();
+    let mv=0;for(let i=1;i<NP;i++)mv=Math.max(mv,Math.abs(P[i].x-Q[i].x)+Math.abs(P[i].y-Q[i].y));
+    still=(!drag&&windT<=0&&mv<.03)?still+1:0;
+    if(still>40||!host.offsetParent){raf=0;return}
+    raf=requestAnimationFrame(step)}
+  const kick=()=>{if(!raf&&host.offsetParent){still=0;raf=requestAnimationFrame(step)}};
+  const toSvg=e=>{const r=svg.getBoundingClientRect();let x=e.clientX-r.left,y=e.clientY-r.top;
+    const dx=x-AX,dd=Math.hypot(dx,y),max=L*1.02;if(dd>max){x=AX+dx*max/dd;y=y*max/dd}return {x,y:y-14}};
+  let moved=0,sx=0,sy=0;
+  grab.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();grab.setPointerCapture(e.pointerId);drag=toSvg(e);moved=0;sx=e.clientX;sy=e.clientY;host.classList.add("held");kick()});
+  grab.addEventListener("pointermove",e=>{if(!drag)return;drag=toSvg(e);moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy))});
+  const up=e=>{if(!drag)return;drag=null;host.classList.remove("held");if(moved<6){const p=P[NP-1];p.x+=(Math.random()<.5?-1:1)*22}kick()};
+  grab.addEventListener("pointerup",up);grab.addEventListener("pointercancel",up);
+  grab.addEventListener("click",e=>e.stopPropagation());
+  const gust=()=>{if(host.offsetParent&&!document.hidden&&!(rmq&&rmq.matches)&&!drag){wind=(Math.random()-.4)*.09;windT=50+Math.random()*40;kick()}setTimeout(gust,4500+Math.random()*3500)};
+  setup();setTimeout(gust,1800);
+  window.addEventListener("resize",()=>{setup();kick()});
+  window.addEventListener("hashchange",()=>setTimeout(()=>{if(location.hash==="#notes"){const p=P[NP-1];p.x+=14;kick()}},1050));
+})();
 paintFold();
 function fitAlbum(){albumIn.style.top=Math.min(18,window.innerHeight-albumIn.offsetHeight-90)+"px"}
 if(window.ResizeObserver)new ResizeObserver(fitAlbum).observe(albumIn);
@@ -3069,28 +3329,6 @@ document.addEventListener("click",e=>{
   document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-grip]")){e.stopPropagation();return}
     if(e.target.closest&&e.target.closest("[data-reord]")){delete state.order[curDay];save();render()}},true);
 })();
-
-/* ---------- flight days: a little plane crosses the page once ---------- */
-let PLANE_SEEN=null;
-function flyPlane(){
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const p=document.createElement("div");p.className="planefx";p.setAttribute("aria-hidden","true");
-  p.innerHTML='<i class="trail"></i><i class="pl"></i>';document.body.appendChild(p);
-  const W=innerWidth,H=innerHeight,y0=H*.30,y1=H*.12;
-  const a=p.animate([
-    {transform:`translate(${-120}px,${y0}px) rotate(-6deg)`,opacity:0},
-    {transform:`translate(${W*.12}px,${y0-H*.03}px) rotate(-8deg)`,opacity:1,offset:.12},
-    {transform:`translate(${W*.5}px,${(y0+y1)/2-H*.05}px) rotate(-4deg)`,offset:.5},
-    {transform:`translate(${W*.88}px,${y1}px) rotate(-9deg)`,opacity:1,offset:.88},
-    {transform:`translate(${W+40}px,${y1-H*.03}px) rotate(-10deg)`,opacity:0}],
-    {duration:4200,easing:"cubic-bezier(.4,.1,.5,1)",fill:"both"});
-  a.onfinish=()=>p.remove();
-}
-function maybeFly(d){
-  if(!d||PLANE_SEEN===d.id)return;PLANE_SEEN=d.id;
-  if(document.hidden||!document.getElementById("view-day").classList.contains("on"))return;
-  if(dayItems(d).some(x=>/^fly/.test(String(x.s.id))))setTimeout(flyPlane,700);
-}
 
 /* ---------- start + live refresh ---------- */
 render();

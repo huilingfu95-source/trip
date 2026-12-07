@@ -2,16 +2,24 @@
 
 ## 版式
 
-手机竖屏手账：整本最宽 430px，电脑上居中显示。照片页展开后接在行程下面，不再左右两栏。纸边是用 SVG 滤镜（`tearPaper`/`tearKraft` 撕出轮廓，`paper-fuzz` 打出棉浆纤维毛边）预先渲染成的 `photos/edges/*.webp`，再用 `border-image` 贴上去；不在页面里实时跑滤镜，因为 iPhone/Safari 跑不动整页高的滤镜层，会白屏。胶带两端仍是实时的 `tape-fuzz-x`/`tape-fuzz-y`（元素小，没问题）。电脑宽屏（≥1024px）撕开胶带后照片页在右边，成左右两页。
+清冷海洋蓝 + 黑沙滩的多层手撕手账。手机竖屏为主：整本最宽 430px，居中，两边留黑沙。电脑宽屏（≥1024px）稍大一点；撕开胶带后照片页在右边，成左右两页。
+
+- 米色亚麻精装封面（带书脊压痕）；右侧露出 4 层错开、微微歪斜的纸（米白毛边纸、奶油纸、两层牛皮纸），倾斜角度按页面高度自动收小，长页面底部不会甩出去。
+- 封面左边缘探出一条手撕牛皮纸胶带和一条网格硫酸纸胶带。
+- 内页只有顶部、底部两条蓝色水彩波浪胶带，右上角和左下角各一簇蓝色压花。
+- 中文/EN、地图搜索、「Google 地图」、撕开胶带看照片、贴纸/文本/地图三个书签都还在，只是换成了手账样式。
+
+手机流畅的关键：页面里不实时跑重的 SVG 滤镜。
+- 纸边：用 SVG 滤镜（`tearPaper`/`tearKraft` 撕出轮廓，`paper-fuzz` 打出棉浆纤维毛边）预先渲染成 `photos/edges/*.webp`，再用 `border-image` 贴上去。
+- 纸纹、沙粒、水彩等噪点纹理：预先渲染成 `photos/tex/*.webp`；黑沙背景合成为一张 `photos/tex/scene.jpg`，亚麻纹理为 `photos/tex/linen.webp`。
+- 只有几条小胶带的撕边还用实时滤镜（`tape-fuzz-x`），元素很小，不影响速度。
 
 ## 照片
 
 照片存在 `photos/` 里（不外链），除了背景纹理都来自 Unsplash：
-- 背景：黑色火山砂纹理 `black-sand-tile.jpg`（程序生成的无缝贴图，不是照片）。
-- 照片页（点手帐右侧书签栏里那条棕榈印花的硫酸纸胶带「撕开胶带」展开，再点「贴回胶带」合上）：`kilauea.jpg`、`lava-tube.jpg`、`lava-coast.jpg`，在 `ALBUM` 列表里改，作者署名自动显示在相册底部。
-- 蓝色木槿花、水彩海浪、熔岩石、金线麻布条、棕榈印花硫酸纸胶带、蓝色格子胶带、火漆印、贝壳/珊瑚/爱心贴纸、手撕纸边都是页面里内嵌的 SVG/CSS。
-- 玫瑰、花瓣：`flatlay/rose-a.webp`（Kathie Shi）、`flatlay/rose-b.webp`（Samuel Fisher）、`flatlay/petal0-5.webp`（Alina Kerimova），摆在黑沙和手账四角。
-- 没在用的旧照片：`black-sand.jpg`、`mist-coast.jpg`、`lanikai.jpg`、`sand.jpg`、`lagoon.jpg`、`palm-road.jpg`、`waves.jpg`，可以删。
+- 照片页（点手账右侧那条棕榈印花的硫酸纸胶带「撕开胶带」展开，再点「贴回胶带」合上）：`kilauea.jpg`、`lava-tube.jpg`、`lava-coast.jpg`，在 `ALBUM` 列表里改，作者署名自动显示在相册底部。
+- 蓝色木槿花、水彩海浪、熔岩石、棕榈印花硫酸纸胶带、火漆印都是页面里内嵌的 SVG/CSS。
+- 没在用的旧图：`flatlay/`（之前的玫瑰、花瓣）、`black-sand-tile.jpg`、`lanikai.jpg`、`lagoon.jpg`、`palm-road.jpg`、`waves.jpg`，可以删。
 
 ## 实时数据（免费，不需要 Key）
 - 火山：USGS 夏威夷火山观测站最新通报，页面打开时每 15 分钟刷新。

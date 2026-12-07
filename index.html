@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hawaiʻi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#141415">
 <title>Hawaiʻi</title>
@@ -1350,7 +1355,7 @@ nav.tabs a.ix[aria-current="page"]{color:#3E5468;background:rgba(120,140,160,.2)
 .mapbox{transform:none!important;margin-left:-4px;margin-right:-4px}
 .mapwrap{box-shadow:none!important;border-radius:0!important;overflow:visible!important;padding:calc(18 * 100cqw / 322)}
 .mapwrap::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border:solid transparent;border-width:calc(24 * 100cqw / 322);
-  border-image:url(photos/art/frame.webp) 24 fill / calc(24 * 100cqw / 322) stretch}
+  border-image:url(photos/art/frame.webp) 48 fill / calc(24 * 100cqw / 322) stretch}
 .mapwrap::after{content:"";position:absolute;z-index:470;pointer-events:none;width:calc(80 * 100cqw / 322);height:calc(80 * 100cqw / 322);right:calc(14 * 100cqw / 322);bottom:calc(-24 * 100cqw / 322);
   background:url(photos/art/seal.webp) center/100% no-repeat;filter:drop-shadow(1px 2px 2px rgba(50,30,10,.45))}
 .mapbar::before{display:none!important}
@@ -1975,6 +1980,17 @@ details.vfold>.vfin>.mapbox{margin-top:4px}
 
 /* ===== iteration 29 ===== */
 .bmk,.bpager,.bdog{display:none!important}
+
+/* ===== iteration 30 ===== */
+.rainfx,.mplane{display:none!important}
+/* buttons stay still */
+button:not([data-fl]),button:not([data-fl]) *,button:not([data-fl])::before,button:not([data-fl])::after,
+summary,summary *,.wtape,.wtape *,.chev,.btn,.btn *,a.ix,#dayTabs .daystog i::before,.st>.ck,.st>span.ck,.npb,.ftab,.ftab *,.foldtab,.foldtab *,
+#mapBox .mapwrap::after,#mapBox .mapwrap::before,.compass,.seal{transition:none!important;animation:none!important}
+.wtape:hover{transform:rotate(var(--rt,-2deg))}
+.st>.ck:active{transform:none}
+#dayBody a.btn[href*="maps/dir"]:hover{transform:none}
+.ftab:hover svg,.ftin .foldtab:hover,.foldtab:hover,.foldtab:hover .hr{transform:none}
 </style>
 <script>try{document.documentElement.classList.add(localStorage.getItem("trip-mode")==="read"?"m-read":"m-fit")}catch(e){document.documentElement.classList.add("m-fit")}</script>
 </head>
@@ -2072,7 +2088,7 @@ details.vfold>.vfin>.mapbox{margin-top:4px}
   <div class="credit" id="credit"></div>
 </header>
 
-<div class="rainfx" aria-hidden="true"><i class="r1"></i><i class="r2"></i></div><main class="sheet" id="sheet"><div class="book folded"><i class="ctape ct1" aria-hidden="true"></i><i class="ctape ct2" aria-hidden="true"></i>
+<main class="sheet" id="sheet"><div class="book folded"><i class="ctape ct1" aria-hidden="true"></i><i class="ctape ct2" aria-hidden="true"></i>
 <div class="spread">
  <div class="page left wrap">
   <div class="ldeco" aria-hidden="true"><i class="art art-c"></i><i class="art art-l"></i><i class="art art-r"></i><i class="art art-t"></i><i class="art art-b"></i><i class="st st4"></i><i class="st st3"></i><i class="st st2"></i><i class="st st1"></i><i class="k3"></i><i class="k2"></i><i class="kraft"></i><i class="white"></i><i class="linen"><svg class="gold" viewBox="0 0 96 600" preserveAspectRatio="none" aria-hidden="true"><path d="M46.1 19.4 C16.7 45.4 20.0 80.1 27.5 106.1 C38.9 123.9 49.7 147.5 43.6 165.3 C22.3 189.0 48.4 220.6 52.0 244.4 C25.5 259.8 92.2 280.3 73.1 295.7 C63.3 309.3 77.1 327.4 82.8 340.9 C56.5 370.6 82.7 410.2 57.8 439.9 C87.0 462.6 63.3 492.8 36.5 515.5 C14.6 529.9 21.3 549.0 32.5 563.4 C44.4 588.5 -11.9 621.9 15.0 646.9" fill="none" stroke="#C9A24E" stroke-width="0.90" stroke-opacity="0.63"/><path d="M56.2 20.1 C58.6 42.0 70.3 71.1 61.8 93.0 C79.1 106.7 31.5 125.0 45.8 138.7 C39.0 170.5 53.5 212.9 64.9 244.6 C57.1 261.9 60.7 285.0 56.3 302.3 C49.2 330.4 61.2 367.8 39.6 395.8 C50.2 408.5 -12.4 425.4 15.0 438.1 C30.2 454.4 3.8 476.2 20.5 492.4 C16.6 506.1 8.7 524.3 8.8 537.9 C9.6 562.5 12.6 595.4 20.5 620.0" fill="none" stroke="#D9B866" stroke-width="0.77" stroke-opacity="0.77"/><path d="M82.9 8.9 C108.3 40.9 57.4 83.7 65.6 115.8 C90.3 131.7 48.9 153.0 78.5 169.0 C69.0 186.7 77.1 210.2 92.6 227.8 C99.7 240.0 97.7 256.2 68.7 268.4 C40.1 301.4 58.2 345.3 68.8 378.3 C77.2 406.8 69.9 444.9 86.1 473.4 C93.7 496.5 70.7 527.2 84.9 550.3 C64.7 582.2 81.5 624.7 94.0 656.6" fill="none" stroke="#C9A24E" stroke-width="0.77" stroke-opacity="0.93"/><path d="M49.2 21.8 C36.3 48.6 19.6 84.3 34.3 111.1 C12.2 137.4 67.6 172.6 44.4 198.9 C40.5 219.7 59.7 247.5 30.9 268.3 C56.1 292.1 65.1 323.8 37.4 347.5 C42.7 375.5 57.2 412.8 33.1 440.8 C24.0 469.3 29.4 507.4 37.3 536.0 C8.3 563.5 53.2 600.1 40.6 627.5" fill="none" stroke="#C9A24E" stroke-width="1.08" stroke-opacity="0.91"/><path d="M79.2 12.1 C55.1 40.7 64.1 78.8 72.9 107.3 C84.3 125.9 96.5 150.6 94.0 169.2 C96.1 194.2 86.5 227.7 74.5 252.7 C68.9 273.0 50.7 300.0 61.3 320.3 C36.7 346.7 31.4 381.9 42.6 408.3 C52.2 434.9 82.2 470.4 56.1 497.0 C55.4 516.7 28.3 542.9 31.7 562.6 C22.2 578.4 24.7 599.4 40.4 615.1 C10.9 634.0 55.1 659.2 63.5 678.1" fill="none" stroke="#D9B866" stroke-width="1.11" stroke-opacity="0.84"/><path d="M32.5 11.0 C22.5 26.1 53.5 46.2 53.4 61.3 C65.8 81.4 51.1 108.3 53.5 128.5 C69.8 157.0 24.5 195.0 30.0 223.5 C31.3 250.1 41.6 285.7 45.2 312.4 C49.4 325.5 13.5 342.9 24.8 356.0 C41.3 384.0 25.7 421.4 2.0 449.4 C0.6 474.7 20.1 508.4 2.0 533.6 C-2.3 548.5 -6.1 568.2 2.0 583.1 C-11.0 603.6 27.4 631.1 8.6 651.7" fill="none" stroke="#B88F3E" stroke-width="0.79" stroke-opacity="0.64"/><path d="M58.7 30.6 C53.5 55.3 80.6 88.4 73.5 113.2 C66.3 130.7 61.7 154.1 68.7 171.6 C48.8 192.0 66.9 219.2 84.6 239.5 C86.0 256.9 67.2 280.0 94.0 297.4 C113.3 326.9 85.5 366.3 94.0 395.9 C72.2 423.3 105.8 459.9 83.9 487.3 C106.7 516.8 40.3 556.1 68.9 585.6 C49.1 604.1 23.3 628.7 43.5 647.2" fill="none" stroke="#B88F3E" stroke-width="1.09" stroke-opacity="0.92"/><path d="M84.6 26.4 C109.2 49.9 51.6 81.2 59.7 104.6 C35.6 127.1 14.5 157.1 44.1 179.5 C43.3 194.2 26.2 213.7 38.6 228.4 C59.7 247.9 79.8 273.8 56.3 293.3 C27.5 305.9 53.5 322.7 74.2 335.3 C50.4 363.2 87.8 400.4 67.3 428.3 C95.0 457.0 62.3 495.3 69.8 524.0 C60.7 537.5 75.4 555.5 91.5 569.0 C111.7 589.9 120.0 617.8 94.0 638.6" fill="none" stroke="#C9A24E" stroke-width="0.67" stroke-opacity="0.84"/><path d="M56.8 37.9 C83.8 70.1 41.3 113.0 69.6 145.2 C68.2 162.0 74.2 184.3 91.8 201.1 C94.4 229.0 76.8 266.2 87.8 294.1 C94.2 311.2 93.5 334.0 66.3 351.0 C92.4 383.7 71.9 427.4 80.1 460.1 C86.1 478.4 104.1 502.7 94.0 521.0 C92.9 533.2 93.7 549.6 79.9 561.8 C70.3 591.2 86.2 630.3 93.3 659.7" fill="none" stroke="#D9B866" stroke-width="0.81" stroke-opacity="0.91"/></svg></i><i class="washi"></i><div class="psh"></div><i class="deckle"><i class="paper"></i></i><i class="wash"></i></div>
@@ -3087,6 +3103,7 @@ function planeLeg(d){
   return null;
 }
 function mapPlane(d){
+  return; /* the plane is gone */
   if(!MAP||!d||PLANE_DAY===d.id)return;
   const leg=planeLeg(d);if(!leg){PLANE_DAY=d.id;return}
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){PLANE_DAY=d.id;return}
@@ -3612,8 +3629,8 @@ document.addEventListener("click",e=>{
     if(!e.target.closest||e.target.closest("[data-fl]"))return;
     const X=e.clientX,Y=e.clientY,inR=r=>r&&X>=r.l-6&&X<=r.r+6&&Y>=r.t-6&&Y<=r.b+6;
     for(const[sel,ps]of KEEP){if(ps==="::x")continue;const el=document.querySelector(sel);if(!el||!el.offsetParent)continue;
-      if(inR(pseudoRect(el,ps))){wob(el,ps==="::after"?"wig-a":"wig-b");break}}
-    document.querySelectorAll(".compass").forEach(c=>{if(!c.offsetParent)return;const b=c.getBoundingClientRect();if(inR({l:b.left,t:b.top,r:b.right,b:b.bottom}))wob(c,"wig")});
+      if(inR(pseudoRect(el,ps)))break}
+    document.querySelectorAll(".compass").forEach(c=>{if(!c.offsetParent)return;const b=c.getBoundingClientRect();if(inR({l:b.left,t:b.top,r:b.right,b:b.bottom}))void 0});
   },{passive:true,capture:true});
   /* a light touch (or hover with a mouse) makes the flowers wobble too */
   document.addEventListener("pointerdown",e=>{const f=e.target.closest&&e.target.closest("[data-fl]");if(f)wob(f,"tap")},{passive:true});
@@ -3675,6 +3692,9 @@ document.addEventListener("visibilitychange",()=>{
   if(!WX||Date.now()-WX.fetched>20*60*1000)loadWeather();
   if(!ROAD||Date.now()-ROAD.fetched>20*60*1000)loadRoads();
 });
+/* installable: keep the journal on the phone, works offline once opened */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>

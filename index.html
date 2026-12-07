@@ -1235,6 +1235,94 @@ nav.tabs a.ix[aria-current="page"]{color:#3E5468;background:rgba(120,140,160,.2)
   url(photos/tex/scene.jpg) 0 0/600px 600px #0c0b0c!important;background-blend-mode:normal!important}
 .book,.book:not(.folded){background:linear-gradient(90deg,transparent 9px,rgba(60,45,25,.22) 11px,rgba(255,250,240,.28) 13px,transparent 16px),
   url(photos/tex/linen.webp) 0 0/240px 240px,linear-gradient(135deg,#E4DAC4,#D8CBB0 55%,#CBBDA0)!important}
+
+/* =====================================================================
+   ITERATION 16 — physical flat-lay structure
+   ===================================================================== */
+/* 1. phone column + coarse black sand + embossed title */
+.book,.book.folded{max-width:420px}
+@media (min-width:1024px){.book,.book.folded{max-width:420px}}
+.scene{background:radial-gradient(ellipse 70% 50% at 50% 28%,rgba(255,248,240,.05),transparent 70%),
+  radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.75) 100%),
+  url(photos/tex/sand2.jpg) 0 0/300px 300px #070709!important}
+.hero h1{color:#D3D7DB;text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.8),0 0 22px rgba(190,200,210,.18)}
+.hero .sub,#heroWhen{display:none!important}
+.hero .eyebrow#countdown{color:rgba(200,205,210,.4);font-size:.58rem}
+.lang button{color:rgba(214,218,222,.32)}
+
+/* 2. linen hardcover: spine crease 16px from the left with depth */
+.book,.book:not(.folded){background:
+  linear-gradient(90deg,transparent 12px,rgba(40,28,12,.10) 13.5px,rgba(40,28,12,.34) 15.5px,rgba(255,250,238,.38) 17px,rgba(255,250,238,.12) 19px,transparent 22px),
+  url(photos/tex/linen.webp) 0 0/240px 240px,linear-gradient(135deg,#E4DAC4,#D8CBB0 55%,#CBBDA0)!important}
+
+/* 3. right stack: more stagger, heavier shadows */
+.ldeco .st1{top:14px;bottom:-6px;right:-10px;box-shadow:6px 3px 9px -1px rgba(30,18,6,.6)}
+.ldeco .st2{top:-12px;bottom:12px;right:-20px;box-shadow:8px 5px 12px -1px rgba(20,12,4,.65)}
+.ldeco .st3{top:22px;bottom:-14px;right:-31px;box-shadow:10px 6px 15px -1px rgba(10,6,2,.7)}
+.ldeco .st4{top:-4px;bottom:6px;right:-42px;box-shadow:12px 9px 20px 0 rgba(0,0,0,.78)}
+
+/* 5a. top / bottom washi: wider */
+.fdeco .bw{height:38px}
+.fdeco .bw-top{top:-22px;left:12%;width:72%}
+#dayTabs{margin-top:20px!important}
+.days::before{background:#f2ece1!important;background-image:var(--grain)!important;background-size:240px!important;-webkit-mask:linear-gradient(180deg,#000 80%,transparent)!important;mask:linear-gradient(180deg,#000 80%,transparent)!important;box-shadow:none!important}
+.fdeco .bw-bot{bottom:-11px;left:6%;width:66%}
+
+/* date strip: handwritten dates, no boxes (still the day switcher) */
+.days{background:none!important;box-shadow:none!important;gap:0!important;padding:6px 0 2px!important}
+.day{background:none!important;box-shadow:none!important;border:0!important;position:relative;isolation:isolate}
+.day .w{color:#7d8a95!important;font-size:.5rem}
+.day .d{font-family:"Caveat",var(--hw);font-size:1.3rem!important;color:#3e4c58!important;font-weight:500}
+.day .r{font-size:.48rem}
+.day[aria-current="true"]{background:none!important;box-shadow:none!important}
+.day[aria-current="true"]::before{content:"";position:absolute;inset:6% 8%;z-index:-1;border-radius:46% 54% 50% 48%/55% 45% 55% 45%;
+  background:radial-gradient(ellipse at 45% 45%,rgba(102,150,196,.42),rgba(102,150,196,.22) 55%,rgba(102,150,196,0) 75%);transform:rotate(-8deg)}
+.day[aria-current="true"] .w{color:#3e5468!important}
+.day[aria-current="true"] .d{color:#22384c!important;text-decoration:underline;text-decoration-color:rgba(34,56,76,.45);text-underline-offset:3px}
+.day[aria-current="true"] .r,.day[aria-current="true"] .r.hi{color:#3e5468!important}
+.ldeco .wash{opacity:.28}
+
+/* 5c. map: a plain aged print on the page */
+.mapbox{background:none!important;box-shadow:none!important;padding:0!important;transform:rotate(-.5deg)}
+.mapwrap{box-shadow:0 1px 1px rgba(60,40,20,.25),0 6px 12px -4px rgba(40,25,10,.45)}
+.compass{position:absolute;right:10px;top:10px;width:56px;height:56px;z-index:460;pointer-events:none}
+.mapsearch{width:34px!important;left:10px!important;right:auto!important;top:10px!important;transition:width .25s ease .35s}
+.mapsearch:focus-within{width:calc(100% - 84px)!important;transition-delay:0s}
+.mapsearch input{height:32px;padding-left:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%233e4c58' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/g%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:8px 50%!important;background-size:16px!important;border-radius:16px!important;border:1px dashed #7a6a58!important;background-color:rgba(244,239,230,.9)!important;color:#3e4c58}
+.mapsearch:not(:focus-within) input{color:transparent;cursor:pointer}
+.mapsearch:not(:focus-within) input::placeholder{color:transparent}
+.gfab{left:52px!important;right:auto!important;top:15px!important;bottom:auto!important;padding:2px 6px!important;border:0!important;background:rgba(244,239,230,.75)!important;
+  font:400 .74rem/1.2 "Caveat",var(--hw)!important;color:#3e4c58!important;text-decoration:underline dashed rgba(62,76,88,.5)}
+.mapsearch:focus-within~.gfab{display:none}
+.mapsearch:focus-within input{background-image:none!important;padding-left:12px!important}
+#mapBar{background:none!important;padding:10px 4px 0!important}
+#mapBar [data-maptoggle]{font:400 .72rem/1 var(--hw);color:#6e7f8e;border:0;background:none;text-decoration:underline dotted;padding:0}
+
+/* 5d. lower half: tape separator, timeline left, route summary in a dashed box bottom-right */
+#dayBody{display:flex;flex-direction:column}
+#dayBody>.day-head.rest{display:contents}
+#dayBody>.day-head.rest>p{order:1;margin:16px 8px 6px}
+#dayBody>.day-head.rest>.wx{order:2;margin-left:8px;margin-right:8px}
+#dayBody>.day-head.rest>.wx:has(.stamp){position:relative;margin-bottom:46px}
+#dayBody>.day-head.rest>.wx:has(.stamp)::after{content:"";display:block!important;position:absolute;left:-18px;right:-26px;top:calc(100% + 12px);height:30px;z-index:5;pointer-events:none;
+  background:url("photos/tex/2eb2f72ba5d2.webp") center/100% 100% no-repeat;mix-blend-mode:multiply;opacity:.82;transform:rotate(-1.2deg);filter:url(#tape-fuzz-x)}
+#dayBody>.road{order:3}
+#dayBody>.stackbar{order:4}
+#dayBody>ol.tl{order:5}
+#dayBody>.goback{order:6}
+#dayBody>.day-head.rest>.routes{order:7;align-self:flex-end;margin:18px 6px 4px auto;padding:10px 12px;border:1px dashed #6b5b4b;border-radius:2px;transform:rotate(.6deg);
+  display:flex;flex-direction:column;gap:6px;align-items:stretch;max-width:72%}
+#dayBody>.day-head.rest>.hint{order:8;align-self:flex-end;max-width:72%;margin:0 8px 10px auto;text-align:right;font-size:.7rem}
+#dayBody>.addday{order:9}
+#dayBody .routes a.btn[href*="maps/dir"]{border:0!important;background:none!important;padding:4px 6px!important;transform:none!important;justify-content:flex-end}
+
+/* HDOT note: no card, just text on the paper */
+.road{background:none!important;box-shadow:none!important;transform:none!important;padding:6px 8px!important}
+.road::before{display:none!important}
+
+/* bottom nav: a quiet ivory paper strip instead of a card */
+.ixrow{background:rgba(241,235,223,.92)!important;background-image:var(--grain)!important;background-size:240px!important;border:0!important;border-radius:1px!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.35) inset!important}
 </style>
 </head>
 <body>
@@ -1367,7 +1455,7 @@ nav.tabs a.ix[aria-current="page"]{color:#3E5468;background:rgba(120,140,160,.2)
 <path d="M30 52 L6 24 C8 10 18 3 30 3 C42 3 52 10 54 24Z" fill="url(#ssg)" stroke="#C98764" stroke-width="1.2"/><g stroke="#C07A55" stroke-opacity=".7" stroke-width="1.1"><path d="M30 52 L10 20M30 52 L16 9M30 52 L30 3M30 52 L44 9M30 52 L50 20"/></g><path d="M22 52 h16 l-3 4 h-10z" fill="#E9A784"/></svg><span class="lb" data-i="tool_sticker"></span></button><button class="ftab ft-text" type="button" data-tool="text"><svg viewBox="0 0 60 56" aria-hidden="true"><g stroke="#E0675E" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 54 V32 C30 24 22 20 18 12"/><path d="M30 38 C36 30 44 30 46 18"/><path d="M20 18 C14 16 10 12 10 6"/><path d="M44 22 C50 20 53 16 53 10"/><path d="M30 30 C30 22 33 14 31 5"/><path d="M24 44 C18 40 12 40 8 34"/></g><g stroke="#FFB3A6" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".8"><path d="M29 52 V32 C29 25 21 21 17 13"/><path d="M31 6 C32 12 30 18 31 24"/></g></svg><span class="lb" data-i="tool_text"></span></button><button class="foldtab" id="foldTab" type="button" aria-controls="albumPage"><span class="tp" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ar">❮</span><span class="ft"></span></button><button class="ftab ft-map" type="button" data-tool="map"><svg viewBox="0 0 70 60" aria-hidden="true"><defs><radialGradient id="hsg" cx="35" cy="56" r="10" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#FCE3E3"/><stop offset=".5" stop-color="#EFA5A8"/><stop offset="1" stop-color="#FCE3E3"/></radialGradient></defs>
 <path d="M35 56 L6 26 C8 10 20 2 35 2 C50 2 62 10 64 26Z" fill="url(#hsg)" stroke="#D07C82" stroke-width="1.2"/><g stroke="#C9737A" stroke-opacity=".6" stroke-width="1"><path d="M35 56 L10 22M35 56 L19 7M35 56 L35 2M35 56 L51 7M35 56 L60 22"/></g>
 <path d="M35 44 C22 36 18 28 22 22 C26 16 33 18 35 24 C37 18 44 16 48 22 C52 28 48 36 35 44Z" fill="#E2464F" stroke="#fff" stroke-width="2"/><path d="M26 24 C27 22 29 21 31 22" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="lb" data-i="tool_map"></span></button></div></div>
-  <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div class="mapwrap"><div id="dayMap"></div><div class="mapsearch"><input id="mapQ" type="search" autocomplete="off" enterkeyhint="search"><div class="sug" id="mapSug"></div></div><a class="gfab" id="gfab" target="_blank" rel="noopener"></a><div class="pickcard" id="pickCard" hidden></div></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
+  <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div class="mapwrap"><div id="dayMap"></div><svg class="compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#5a4632" stroke-width=".9" opacity=".85"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="19" stroke-dasharray="1.2 2.2"/><circle cx="32" cy="32" r="3"/><path d="M32 6 L36 28 L32 32 L28 28 Z" fill="#5a4632" fill-opacity=".55"/><path d="M32 58 L36 36 L32 32 L28 36 Z"/><path d="M6 32 L28 28 L32 32 L28 36 Z"/><path d="M58 32 L36 28 L32 32 L36 36 Z" fill="#5a4632" fill-opacity=".25"/><path d="M14 14 L29 29 M50 14 L35 29 M14 50 L29 35 M50 50 L35 35" stroke-width=".6"/></g><text x="32" y="5.2" text-anchor="middle" font-family="Caveat,cursive" font-size="8" fill="#5a4632">N</text></svg><div class="mapsearch"><input id="mapQ" type="search" autocomplete="off" enterkeyhint="search"><div class="sug" id="mapSug"></div></div><a class="gfab" id="gfab" target="_blank" rel="noopener"></a><div class="pickcard" id="pickCard" hidden></div></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
   <section class="view" id="view-volcano"><div id="volHead"></div><div class="mapbox"><div class="mapwrap"><div id="volMap"></div><a class="gfab" id="vgfab" target="_blank" rel="noopener"></a></div><div class="mapbar" id="volBar"></div></div><div id="volBody"></div></section>
   <section class="view" id="view-guide">
     <h2 class="title" data-i="guideT"></h2>

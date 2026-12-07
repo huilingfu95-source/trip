@@ -1928,6 +1928,20 @@ details.vfold .list{margin-top:0}
 .page.left[data-art=leaf] .bdog{right:15.686%;bottom:calc(14 * 100cqw / 352)}
 .page.left[data-art=plum] .bdog{right:15.686%;bottom:calc(16 * 100cqw / 352)}
 .page.left[data-art=lav] .bdog{right:16.752%;bottom:calc(20 * 100cqw / 419)}
+
+/* ===== iteration 27 ===== */
+/* one page = one screen */
+:root{--pgH:calc(100svh - 170px)}
+.spread>.page.left.wrap{height:var(--pgH)!important;aspect-ratio:auto!important;min-height:0!important}
+.pscroll{height:100%;margin:0 -16px;padding:0 16px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 16px),transparent 100%)}
+.pscroll::-webkit-scrollbar{display:none}
+.pscroll>.view{padding-top:6px}
+.pscroll>.bpager{margin-bottom:14px}
+.ftin{margin-top:min(360px,38vh)!important}
+/* wide silk ribbon, no tassel: the end of the ribbon is the handle */
+.bmk-p{width:44px!important;height:44px!important;border-radius:50%;filter:none!important;transform-origin:22px 30px!important}
+.bmk-rope{filter:drop-shadow(1px 2px 1.8px rgba(40,22,18,.3))}
 </style>
 </head>
 <body>
@@ -2025,8 +2039,8 @@ details.vfold .list{margin-top:0}
 </header>
 
 <div class="rainfx" aria-hidden="true"><i class="r1"></i><i class="r2"></i></div><main class="sheet" id="sheet"><div class="book folded"><div class="bmk"><div class="bmk-in">
-<svg class="bmk-rope" width="1" height="1" aria-hidden="true"><defs><linearGradient id="rbDye" gradientUnits="userSpaceOnUse" x1="19" y1="-14" x2="19" y2="250"><stop offset="0" stop-color="#d79e9c"/><stop offset=".22" stop-color="#ebc0a9"/><stop offset=".45" stop-color="#f1d6bf"/><stop offset=".68" stop-color="#cdb4d1"/><stop offset="1" stop-color="#a6bfca"/></linearGradient><filter id="rbFray" x="-40%" y="-6%" width="180%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.15 .32" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rbFray)"><path class="rb0" fill="url(#rbDye)" opacity=".8"/><path class="rb1" fill="#fff8f2" opacity=".3"/><path class="rbE" fill="none" stroke="#a9737b" stroke-opacity=".5" stroke-width="1"/><path class="rbT" fill="none" stroke="#fff4ec" stroke-opacity=".75" stroke-width=".55" stroke-dasharray="1.1 2.3"/></g></svg>
-<button type="button" class="bmk-p" aria-haspopup="true" aria-expanded="false"><svg viewBox="-20 -4 40 84" aria-hidden="true"><defs><radialGradient id="tbz" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f0cf8e"/><stop offset=".5" stop-color="#b58747"/><stop offset="1" stop-color="#5e3d1a"/></radialGradient><linearGradient id="tsk" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="78"><stop offset="0" stop-color="#9f6168"/><stop offset=".5" stop-color="#c88a8c"/><stop offset="1" stop-color="#ecc5b8"/></linearGradient></defs><path d="M0 -3V4" stroke="#b9858b" stroke-width="2.6"/><circle cy="7.5" r="5.8" fill="url(#tbz)" stroke="#4a3016" stroke-width="1"/><path d="M-2.5 5.2a3 2.4 0 0 1 4-1" stroke="#fff3d6" stroke-width="1" fill="none" opacity=".8"/><g fill="none" stroke-linecap="round"><g class="fr"><path d="M-5.6 25Q-6.4 50 -8.7 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-5.1 27Q-5.9 48 -7.9 64" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M-1.4 25Q-1.6 50 -2.2 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-0.8999999999999999 27Q-1.1 48 -1.6 69" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M2.8 25Q3.2 50 4.3 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M3.3 27Q3.7 48 4.7 67" stroke="#fff0e8" stroke-width=".6" opacity=".6"/></g><g class="fr"><path d="M-4.2 25Q-4.8 50 -6.5 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-3.7 27Q-4.3 48 -5.8 64" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M0 25Q0.0 50 0.0 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M0.5 27Q0.5 48 0.5 69" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M4.2 25Q4.8 50 6.5 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M4.7 27Q5.3 48 6.8 67" stroke="#fff0e8" stroke-width=".6" opacity=".6"/></g><g class="fr"><path d="M-2.8 25Q-3.2 50 -4.3 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-2.3 27Q-2.7 48 -3.7 64" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M1.4 25Q1.6 50 2.2 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M1.9 27Q2.1 48 2.6 69" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M5.6 25Q6.4 50 8.7 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M6.1 27Q6.9 48 8.9 67" stroke="#fff0e8" stroke-width=".6" opacity=".6"/></g></g><path d="M-7 19.5Q-8 12.5 0 12.5T7 19.5L6.6 24.5H-6.6Z" fill="#b9787d" stroke="#7a454b" stroke-width=".9"/><path d="M-5.6 16Q0 13.6 5.6 16" stroke="#e8c58a" stroke-width="1" fill="none"/><rect x="-7.4" y="22.6" width="14.8" height="3.4" rx="1.3" fill="#d8b26a" stroke="#7a5426" stroke-width=".6"/></svg></button>
+<svg class="bmk-rope" width="1" height="1" aria-hidden="true"><defs><linearGradient id="rbDye" gradientUnits="userSpaceOnUse" x1="19" y1="-14" x2="19" y2="250"><stop offset="0" stop-color="#d79e9c"/><stop offset=".22" stop-color="#ebc0a9"/><stop offset=".45" stop-color="#f1d6bf"/><stop offset=".68" stop-color="#cdb4d1"/><stop offset="1" stop-color="#a6bfca"/></linearGradient><filter id="rbFray" x="-40%" y="-6%" width="180%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.15 .32" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rbFray)"><path class="rb0" fill="url(#rbDye)" opacity=".8"/><path class="rb1" fill="#fff8f2" opacity=".3"/><path class="rbE" fill="none" stroke="#a9737b" stroke-opacity=".5" stroke-width="1"/><path class="rbT" fill="none" stroke="#fff4ec" stroke-opacity=".75" stroke-width=".55" stroke-dasharray="1.1 2.3"/><path class="rbX" fill="none" stroke="#c9a3b4" stroke-opacity=".8" stroke-width=".7" stroke-linecap="round"/></g></svg>
+<button type="button" class="bmk-p" aria-haspopup="true" aria-expanded="false"></button>
 <div class="bmk-toc" id="bmkToc" hidden><b data-ti="tocT"></b><button type="button" data-toc="day" data-ti="tocDay"></button><button type="button" data-toc="volcano" data-ti="tape_volcano"></button><button type="button" data-toc="food" data-ti="tape_food"></button><button type="button" data-toc="notes" data-ti="tape_notes"></button><button type="button" data-toc="photos" data-ti="tape_photos"></button><button type="button" data-toc="top" data-ti="tocTop"></button></div>
 </div></div><i class="ctape ct1" aria-hidden="true"></i><i class="ctape ct2" aria-hidden="true"></i>
 <div class="spread">
@@ -2068,6 +2082,7 @@ details.vfold .list{margin-top:0}
 <path d="M0 0 Q18 -18 30 -46" stroke="#D9B44A" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#wcs)"/>
 <g fill="#E8C250" filter="url(#wcs)"><circle cx="30" cy="-48" r="3.6"/><circle cx="24" cy="-50" r="2.6"/><circle cx="34" cy="-43" r="2.6"/></g></svg></div>
   <div class="ftabs"><div class="ftin"><button class="wtape wt-vol" type="button" data-page="volcano" aria-controls="view-volcano"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-food" type="button" data-page="food" aria-controls="view-food"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-notes" type="button" id="foldTab" data-page="notes" aria-controls="view-notes"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-photo" type="button" data-page="photos" aria-controls="view-photos"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-map" type="button" data-tool="map"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button></div></div>
+  <div class="pscroll">
   <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div class="mapwrap"><div id="dayMap"></div><svg class="compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#5a4632" stroke-width=".9" opacity=".85"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="19" stroke-dasharray="1.2 2.2"/><circle cx="32" cy="32" r="3"/><path d="M32 6 L36 28 L32 32 L28 28 Z" fill="#5a4632" fill-opacity=".55"/><path d="M32 58 L36 36 L32 32 L28 36 Z"/><path d="M6 32 L28 28 L32 32 L28 36 Z"/><path d="M58 32 L36 28 L32 32 L36 36 Z" fill="#5a4632" fill-opacity=".25"/><path d="M14 14 L29 29 M50 14 L35 29 M14 50 L29 35 M50 50 L35 35" stroke-width=".6"/></g><text x="32" y="5.2" text-anchor="middle" font-family="Caveat,cursive" font-size="8" fill="#5a4632">N</text></svg><div class="mapsearch"><input id="mapQ" type="search" autocomplete="off" enterkeyhint="search"><div class="sug" id="mapSug"></div></div><a class="gfab" id="gfab" target="_blank" rel="noopener"></a><div class="pickcard" id="pickCard" hidden></div></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
   <section class="view" id="view-volcano"><div id="volHead"></div><div class="mapbox"><div class="mapwrap"><div id="volMap"></div><a class="gfab" id="vgfab" target="_blank" rel="noopener"></a></div><div class="mapbar" id="volBar"></div></div><div id="volBody"></div></section>
   <section class="view" id="view-guide">
@@ -2095,6 +2110,7 @@ details.vfold .list{margin-top:0}
   </section>
   <section class="view" id="view-photos"><div class="phead"><figure class="pw pw1"><img src="photos/notes/kilauea.jpg" width="800" height="533" loading="lazy" alt="" data-ia="cKil"></figure><figure class="pw pw2"><img src="photos/notes/lanikai.jpg" width="900" height="675" loading="lazy" alt="" data-ia="cLani"></figure><span class="pwc pwc1" data-i="cKil"></span><span class="pwc pwc2" data-i="cLani"></span></div><h2 class="title" data-i="np2T"></h2><p class="lead" data-i="np2L"></p><div class="snaps s2"><figure class="snap a" style="--r:-2.2deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lava-coast.jpg" width="800" height="600" loading="lazy" alt="" data-ia="cCoast"><figcaption data-i="cCoast"></figcaption></figure><figure class="snap b" style="--r:2.4deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/palm-road.jpg" width="600" height="900" loading="lazy" alt="" data-ia="cPalm"><figcaption data-i="cPalm"></figcaption></figure></div><p class="pcred"><span data-i="photoBy"></span><a href="https://unsplash.com/photos/iujjIfsPBqE" target="_blank" rel="noopener">James Lee</a>, <a href="https://unsplash.com/photos/sZ2Tq5ZjtC0" target="_blank" rel="noopener">DD Wido</a>, <a href="https://unsplash.com/photos/NysO5Rdn7Mc" target="_blank" rel="noopener">Marc Szeglat</a>, <a href="https://unsplash.com/photos/g3esK1uXCjM" target="_blank" rel="noopener">Guille Pozzi</a></p></section>
   <nav class="bpager" aria-label="pages"><button type="button" class="bpb" data-bk="-1"><span class="ar" aria-hidden="true">‹</span><span class="bl"></span></button><span class="bpn"></span><button type="button" class="bpb" data-bk="1"><span class="bl"></span><span class="ar" aria-hidden="true">›</span></button></nav>
+  </div>
   <button type="button" class="dogear bdog" data-bk="1"><i aria-hidden="true"></i></button>
  </div>
  <aside class="page right" id="albumPage"><div class="ldeco" aria-hidden="true"><div class="psh"></div><i class="deckle"><i class="paper"></i></i></div>
@@ -2843,6 +2859,7 @@ function ideaHTML(x){
    <div class="meta">${links}<a target="_blank" rel="noopener" href="${place(x.m)}">${T("map")}</a>${addedDays.map(d=>`<button class="rm" data-rm="${d.id}:${x.id}">${T("remove")} 12/${d.d}</button>`).join("")}</div></div>`;
 }
 /* folding sections on the turned pages; open / closed is remembered */
+function psc(){return document.querySelector(".page.left:not(.tclone)>.pscroll")}
 function foldsGet(){try{return JSON.parse(localStorage.getItem("trip-folds")||"{}")}catch(e){return {}}}
 function foldHTML(key,def,title,small,inner){const f=foldsGet(),o=key in f?f[key]:def;
   return `<details class="vfold" data-fold="${key}"${o?" open":""}><summary><span class="vt">${title}</span>${small?`<small>${small}</small>`:""}<i class="chev" aria-hidden="true"></i></summary><div class="vfin">${inner}</div></details>`}
@@ -3282,7 +3299,7 @@ document.addEventListener("submit",e=>{
   else state.custom.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),slot:formAt.slot||d.id,isle,...rec});
   formAt=null;save();document.activeElement.blur();render();
 });
-window.addEventListener("hashchange",()=>{formAt=null;pendingAfter=null;if(LF&&PICKL)pkClose();render();const s=document.getElementById("sheet");if(window.scrollY>s.offsetTop)window.scrollTo(0,s.offsetTop)});
+window.addEventListener("hashchange",()=>{formAt=null;pendingAfter=null;if(LF&&PICKL)pkClose();render();{const p=psc();if(p)p.scrollTop=0}const s=document.getElementById("sheet");if(window.scrollY>s.offsetTop)window.scrollTo(0,s.offsetTop)});
 const ta=document.getElementById("notes"),msg=document.getElementById("savedMsg");
 ta.value=state.notes||"";let tmr;
 ta.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{state.notes=ta.value;msg.textContent=save()?T("saved"):T("saveFail")},400)});
@@ -3396,9 +3413,9 @@ window.applyArt=applyArt;
 let TURNING=false;
 function turnPage(dir,swap){
   const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(rm||!pageL.animate||TURNING){swap();return}
+  if(rm||!pageL.animate||TURNING){swap();psc().scrollTop=0;return}
   TURNING=true;
-  const sp=pageL.parentElement,sh=document.getElementById("sheet");
+  const sp=pageL.parentElement,sh=document.getElementById("sheet"),ST0=psc().scrollTop,syncST=(el,v)=>{const p=el.querySelector(".pscroll");if(p)p.scrollTop=v};
   if(window.scrollY>sh.offsetTop)window.scrollTo(0,sh.offsetTop);
   const box=(cls)=>{const r=pageL.getBoundingClientRect(),sr=sp.getBoundingClientRect();
     const top=Math.max(0,-r.top),h=Math.max(40,Math.min(r.height,innerHeight-r.top)-top);
@@ -3421,7 +3438,7 @@ function turnPage(dir,swap){
   const rot=(y,x,z)=>`perspective(1700px) rotateY(${y}deg) rotateX(${x}deg) rotateZ(${z}deg)`;
   if(dir>0){
     const sheet=sheetOf(),under=underOf(false);
-    pageL.after(under,sheet);swap();
+    pageL.after(under,sheet);syncST(sheet,ST0);swap();psc().scrollTop=0;
     const K=[{transform:rot(0,0,0)},{transform:rot(-14,2.2,-1.2),offset:.2},{transform:rot(-96,1.2,-.4),offset:.58},{transform:rot(-180,0,0)}];
     sheet.animate(K,{duration:D,easing:E,fill:"forwards"});
     sheet.querySelector(".tshade").animate([{opacity:0},{opacity:.18,offset:.2},{opacity:.62,offset:.58},{opacity:.62}],{duration:D,easing:E,fill:"forwards"});
@@ -3429,9 +3446,9 @@ function turnPage(dir,swap){
     under.querySelector(".tdark").animate([{opacity:.55,transform:"scaleX(1)"},{opacity:.38,transform:"scaleX(.75)",offset:.55},{opacity:0,transform:"scaleX(.1)"}],{duration:D,easing:E,fill:"forwards"});
     setTimeout(()=>done([sheet,under]),D+30);
   }else{
-    const under=underOf(true);pageL.after(under);swap();
+    const under=underOf(true);pageL.after(under);syncST(under,ST0);swap();psc().scrollTop=0;
     setTimeout(()=>{
-      const sheet=sheetOf();under.after(sheet);
+      const sheet=sheetOf();under.after(sheet);syncST(sheet,0);
       const K=[{transform:rot(-180,0,0)},{transform:rot(-96,1.2,-.4),offset:.42},{transform:rot(-14,2.2,-1.2),offset:.8},{transform:rot(0,0,0)}];
       sheet.animate(K,{duration:D,easing:E,fill:"forwards"});
       sheet.querySelector(".tshade").animate([{opacity:.62},{opacity:.62,offset:.42},{opacity:.18,offset:.8},{opacity:0}],{duration:D,easing:E,fill:"forwards"});
@@ -3490,15 +3507,15 @@ window.addEventListener("hashchange",paintFold);
   bookPaint();
 })();
 
-/* bookmark: a hand-dyed silk chiffon ribbon (a verlet rope pinned at the top of the spine, drawn as a
-   twisting, frayed band) ending in a silk tassel.
+/* bookmark: a wide hand-dyed silk ribbon (a verlet rope pinned at the top of the spine, drawn as a
+   twisting, frayed band) with a swallow-tail end.
    Drag the tassel anywhere and let go: it swings back and settles; the fringe lags behind on springs.
    A tap (not a drag) opens the contents next to it. A little breeze and scrolling keep it alive. */
 (()=>{
   const inn=document.querySelector(".bmk-in"),p=document.querySelector(".bmk-p"),toc=document.getElementById("bmkToc");if(!inn||!p)return;
   const rsvg=inn.querySelector(".bmk-rope"),rb=k=>rsvg.querySelector(".rb"+k),dye=rsvg.querySelector("#rbDye"),frs=[...p.querySelectorAll(".fr")];
   const still=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const N=16,L=16.5,AX=19,AY=-14,G=1150,DT=1/60,R=(N-1)*L*.985,HW=6.6;let ph=0;
+  const N=19,L=16.5,AX=19,AY=-14,G=1150,DT=1/60,R=(N-1)*L*.985,HW=11;let ph=0;
   const P=[];for(let i=0;i<N;i++)P.push({x:AX,y:AY+i*L,px:AX,py:AY+i*L});
   const IM=i=>i===0?0:i===N-1?.45:1; /* inverse masses: the tassel is the heavy end */
   const FR=frs.map((g,i)=>({g,a:0,v:0,k:[95,70,50][i%3],c:[8,6.5,5][i%3]}));
@@ -3525,15 +3542,19 @@ window.addEventListener("hashchange",paintFold);
   function draw(){
     const S=centre(),n=S.length,Lp=[],Rp=[],Sh=[];let sp=0;
     for(let j=0;j<n;j++){const a=S[Math.max(0,j-1)],b=S[Math.min(n-1,j+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
-      const tw=Math.cos(j*.16+ph),w=HW*(.34+.66*Math.abs(tw))*(j<2?.8:1),sw=w*.55*(tw>0?1:-1);
+      const tw=Math.cos(j*.06+ph),w=HW*(j>n-5?1:.58+.42*Math.abs(tw))*(j<2?.8:1),sw=w*.55*(tw>0?1:-1);
       Lp.push([S[j][0]-ty*w,S[j][1]+tx*w]);Rp.push([S[j][0]+ty*w,S[j][1]-tx*w]);Sh.push([S[j][0]-ty*sw,S[j][1]+tx*sw])}
     P.forEach(q=>sp+=Math.abs(q.x-q.px)+Math.abs(q.y-q.py));ph+=.012+Math.min(.12,sp*.004);
-    rb(0).setAttribute("d",pl(Lp)+pl([...Rp].reverse()).replace("M","L")+"Z");
+    /* swallow-tail: a notch cut back into the end, a few loose threads at the two points */
+    const E=S[n-1],F=S[n-3];let ex=E[0]-F[0],ey=E[1]-F[1];{const l=Math.hypot(ex,ey)||1;ex/=l;ey/=l}
+    const notch="L"+r1(E[0]-ex*15)+" "+r1(E[1]-ey*15),tl=Lp[n-1],tr=Rp[n-1];
+    rb(0).setAttribute("d",pl(Lp)+notch+pl([...Rp].reverse()).replace("M","L")+"Z");
+    rb("X").setAttribute("d",[[tl,1],[tl,-.6],[tr,-1],[tr,.6]].map(([q,a],i)=>`M${r1(q[0])} ${r1(q[1])}q${r1(ex*4-ey*a*2)} ${r1(ey*4+ex*a*2)} ${r1(ex*(7+i)-ey*a*3)} ${r1(ey*(7+i)+ex*a*3)}`).join(""));
     rb(1).setAttribute("d",pl(Sh)+pl([...S].reverse()).replace("M","L")+"Z");
-    rb("E").setAttribute("d",pl(Lp)+pl(Rp));
+    rb("E").setAttribute("d",pl(Lp)+notch+pl([...Rp].reverse()).replace("M","L"));
     rb("T").setAttribute("d",pl(Lp.map((q,j)=>[q[0]*.92+S[j][0]*.08,q[1]*.92+S[j][1]*.08]))+pl(Rp.map((q,j)=>[q[0]*.92+S[j][0]*.08,q[1]*.92+S[j][1]*.08])));
     dye.setAttribute("x1",r1(P[0].x));dye.setAttribute("y1",r1(P[0].y));dye.setAttribute("x2",r1(P[N-1].x));dye.setAttribute("y2",r1(P[N-1].y));
-    const b=P[N-1];p.style.transform=`translate(${r1(b.x-20)}px,${r1(b.y-3)}px) rotate(${r1(th)}deg)`;
+    const b=P[N-1];p.style.transform=`translate(${r1(b.x-22)}px,${r1(b.y-30)}px)`;
     FR.forEach(f=>f.g.setAttribute("transform",`rotate(${r1(f.a)} 0 25)`));
   }
   function tick(t){raf=0;const n=last?Math.min(4,Math.max(1,Math.round((t-last)/16.7))):1;last=t;
@@ -3547,9 +3568,10 @@ window.addEventListener("hashchange",paintFold);
   /* breeze */
   (function gust(){setTimeout(()=>{if(!still()&&!document.hidden&&!drag){wind=(Math.random()<.5?-1:1)*(240+Math.random()*320);wake();setTimeout(()=>{wind=0},650+Math.random()*500)}gust()},5200+Math.random()*4800)})();
   /* scrolling gives it a nudge */
-  let sy=window.scrollY;
-  window.addEventListener("scroll",()=>{const d=window.scrollY-sy;sy=window.scrollY;if(still()||drag||!d)return;
-    const k=Math.max(-5,Math.min(5,d*.06));for(let i=1;i<N;i++){P[i].py+=k*(i/N);P[i].px+=k*.25*(i/N)}wake()},{passive:true});
+  const nudge=d=>{if(still()||drag||!d)return;const k=Math.max(-5,Math.min(5,d*.06));for(let i=1;i<N;i++){P[i].py+=k*(i/N);P[i].px+=k*.25*(i/N)}wake()};
+  let sy=window.scrollY,py=0;
+  window.addEventListener("scroll",()=>{const d=window.scrollY-sy;sy=window.scrollY;nudge(d)},{passive:true});
+  {const ps=psc();if(ps)ps.addEventListener("scroll",()=>{const d=ps.scrollTop-py;py=ps.scrollTop;nudge(d)},{passive:true})}
   const loc=e=>{const r=inn.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
   p.addEventListener("pointerdown",e=>{if(e.button)return;const q=loc(e),b=P[N-1];
     drag={ox:b.x-q.x,oy:b.y-q.y,tx:b.x,ty:b.y,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:false};
@@ -3569,14 +3591,27 @@ window.addEventListener("hashchange",paintFold);
   /* keyboard (Enter / Space) arrives as a click with no pointer */
   p.addEventListener("click",e=>{e.stopPropagation();if(e.detail===0){kick();show(toc.hidden)}});
   toc.addEventListener("click",e=>{const b=e.target.closest("[data-toc]");if(!b)return;e.stopPropagation();show(false);const k=b.dataset.toc;
-    if(k==="top"){window.scrollTo({top:0,behavior:"smooth"});return}
-    if(k==="day"){if(onPage())openPage(null);else window.scrollTo({top:0,behavior:"smooth"});return}
+    if(k==="top"){window.scrollTo({top:0,behavior:"smooth"});psc().scrollTo({top:0,behavior:"smooth"});return}
+    if(k==="day"){if(onPage())openPage(null);else{window.scrollTo({top:0,behavior:"smooth"});psc().scrollTo({top:0,behavior:"smooth"})}return}
     if(onPage()!==k)openPage(k)});
   document.addEventListener("click",e=>{if(!toc.hidden&&!e.target.closest(".bmk-in"))show(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!toc.hidden){show(false);p.focus()}});
 })();
 paintFold();
 
+
+/* the journal fits the phone screen: the page is as tall as the screen under the title (at least 70% of it),
+   so the whole spread shows at once; the writing scrolls inside the paper. Keyboards don't resize it. */
+(()=>{let lw=0,lh=0;
+  const fit=()=>{const w=innerWidth,h=window.visualViewport?visualViewport.height:innerHeight;
+    const ae=document.activeElement,typing=ae&&/^(TEXTAREA|INPUT|SELECT)$/.test(ae.tagName);
+    if(w===lw&&(typing||Math.abs(h-lh)<60))return;lw=w;lh=h;
+    const top=pageL.getBoundingClientRect().top+window.scrollY;
+    document.documentElement.style.setProperty("--pgH",Math.round(Math.max(520,Math.min(h-12-Math.min(top,h*.3),1100)))+"px");refitMaps()};
+  fit();window.addEventListener("resize",fit);
+  /* the title above settles once fonts and images arrive: measure again */
+  const again=()=>{lw=0;fit()};window.addEventListener("load",again);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);setTimeout(again,1500);window.addEventListener("orientationchange",()=>setTimeout(()=>{lw=0;fit()},350));
+})();
 
 function fitAlbum(){albumIn.style.top=Math.min(18,window.innerHeight-albumIn.offsetHeight-90)+"px"}
 if(window.ResizeObserver)new ResizeObserver(fitAlbum).observe(albumIn);
@@ -3606,7 +3641,7 @@ document.addEventListener("click",e=>{
   const sec=b.closest(".dsec-plan");sec.classList.toggle("open",PLAN_OPEN);
   b.setAttribute("aria-expanded",String(PLAN_OPEN));
   b.querySelector("small").textContent=PLAN_OPEN?T("planHide"):T("planShow")(+b.dataset.n);
-  if(PLAN_OPEN)setTimeout(()=>{const r=sec.getBoundingClientRect();if(r.top>innerHeight*.55)window.scrollBy({top:r.top-innerHeight*.25,behavior:"smooth"})},120);
+  if(PLAN_OPEN)setTimeout(()=>{const r=sec.getBoundingClientRect();if(r.top>innerHeight*.55)psc().scrollBy({top:r.top-innerHeight*.25,behavior:"smooth"})},120);
 });
 
 
@@ -3672,15 +3707,15 @@ document.addEventListener("click",e=>{
     e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}
     const lis=[...ol.querySelectorAll(":scope>li.st")],i=lis.indexOf(li);
     const cs=getComputedStyle(li),step=li.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
-    D={g,li,ol,lis,i,to:i,y0:e.clientY,s0:scrollY,step,mids:lis.map(x=>{const b=x.getBoundingClientRect();return b.top+scrollY+b.height/2})};
+    const SY=psc().scrollTop;D={g,li,ol,lis,i,to:i,y0:e.clientY,s0:SY,step,mids:lis.map(x=>{const b=x.getBoundingClientRect();return b.top+SY+b.height/2})};
     li.classList.add("dragging");ol.classList.add("sorting");
   });
   document.addEventListener("pointermove",e=>{
     if(!D)return;
-    const dy=e.clientY-D.y0+(scrollY-D.s0);D.li.style.transform=`translateY(${dy}px) rotate(-.6deg)`;
-    const y=e.clientY+scrollY;let to=0;D.mids.forEach((m,k)=>{if(k!==D.i&&m<y)to++});D.to=to;
+    const PS=psc(),SY=PS.scrollTop,PR=PS.getBoundingClientRect();const dy=e.clientY-D.y0+(SY-D.s0);D.li.style.transform=`translateY(${dy}px) rotate(-.6deg)`;
+    const y=e.clientY+SY;let to=0;D.mids.forEach((m,k)=>{if(k!==D.i&&m<y)to++});D.to=to;
     D.lis.forEach((x,k)=>{if(k===D.i)return;let t=0;if(D.i<to&&k>D.i&&k<=to)t=-D.step;else if(D.i>to&&k>=to&&k<D.i)t=D.step;x.style.transform=t?`translateY(${t}px)`:""});
-    if(e.clientY<90)window.scrollBy(0,-10);else if(e.clientY>innerHeight-130)window.scrollBy(0,10);
+    if(e.clientY<PR.top+70)PS.scrollBy(0,-10);else if(e.clientY>PR.bottom-90)PS.scrollBy(0,10);
   });
   function end(){
     if(!D)return;const d=D;D=null;

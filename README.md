@@ -1,8 +1,17 @@
 # 夏威夷自驾手账
 
-## 背景照片
+## 版式
 
-`photos/` 文件夹里的 4 张 Unsplash 照片（已压缩），在 `index.html` 的 `LOCAL_PHOTOS` 里增删。想加新照片：把图片放进 `photos/`，再在列表里加一行。
+手机竖屏手账：整本最宽 430px，电脑上居中显示。照片页展开后接在行程下面，不再左右两栏。纸边是 SVG 滤镜（feTurbulence + feDisplacementMap）撕出来的，在 `<body>` 开头：`tearPaper`/`tearKraft` 撕出大轮廓，`paper-fuzz` 打出棉浆纤维毛边，`tape-fuzz-x`/`tape-fuzz-y` 撕胶带两端。
+
+## 照片
+
+照片存在 `photos/` 里（不外链），除了背景纹理都来自 Unsplash：
+- 背景：黑色火山砂纹理 `black-sand-tile.jpg`（程序生成的无缝贴图，不是照片）。
+- 照片页（点手帐右侧书签栏里那条棕榈印花的硫酸纸胶带「撕开胶带」展开，再点「贴回胶带」合上）：`kilauea.jpg`、`lava-tube.jpg`、`lava-coast.jpg`，在 `ALBUM` 列表里改，作者署名自动显示在相册底部。
+- 蓝色木槿花、水彩海浪、熔岩石、金线麻布条、棕榈印花硫酸纸胶带、蓝色格子胶带、火漆印、贝壳/珊瑚/爱心贴纸、手撕纸边都是页面里内嵌的 SVG/CSS。
+- 玫瑰、花瓣：`flatlay/rose-a.webp`（Kathie Shi）、`flatlay/rose-b.webp`（Samuel Fisher）、`flatlay/petal0-5.webp`（Alina Kerimova），摆在黑沙和手账四角。
+- 没在用的旧照片：`black-sand.jpg`、`mist-coast.jpg`、`lanikai.jpg`、`sand.jpg`、`lagoon.jpg`、`palm-road.jpg`、`waves.jpg`，可以删。
 
 ## 实时数据（免费，不需要 Key）
 - 火山：USGS 夏威夷火山观测站最新通报，页面打开时每 15 分钟刷新。

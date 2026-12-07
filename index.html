@@ -1575,6 +1575,41 @@ body.rainy:has(#view-day.on) .rainfx{display:block}
 @keyframes rainfall{from{transform:translate3d(0,-140px,0)}to{transform:translate3d(-31px,0,0)}}
 @keyframes rainfall2{from{transform:translate3d(0,-190px,0)}to{transform:translate3d(-42px,0,0)}}
 @media (prefers-reduced-motion: reduce){.rainfx i{animation:none}}
+
+/* =====================================================================
+   ITERATION 22 — smaller heads, seal on the itinerary, drag to reorder, plane
+   ===================================================================== */
+#dayBody .sech,#dayBody .dsec-remind .sech{font-size:1.12rem!important;letter-spacing:.08em}
+#dayBody .plantog small{font-size:.7rem}
+#dayBody .plantog .chev{width:22px;height:22px}
+.day-head h2,:lang(zh) .day-head h2{font-size:1.16rem!important;padding:2px 12px!important}
+:lang(en) .day-head h2{font-size:1.5rem!important}
+
+/* seal on 今日行程 too */
+#dayBody .dsec-plan::after{content:"";position:absolute;right:38px;top:-4px;width:36px;height:36px;pointer-events:none;
+  background:url(photos/art/seal.webp) center/100% no-repeat;transform:rotate(-18deg);filter:drop-shadow(1px 2px 1.5px rgba(40,25,10,.5))}
+#dayBody .dsec-plan.wig-a::after{animation:keep .8s cubic-bezier(.3,.6,.4,1)}
+#dayBody .dsec-remind::after{width:36px!important;height:36px!important}
+
+/* drag handle on each stop */
+#dayBody li.st{position:relative}
+#dayBody li.st .grip{all:unset;position:absolute;right:-4px;top:34px;width:26px;height:34px;cursor:grab;touch-action:none;z-index:3;
+  border-radius:6px;-webkit-tap-highlight-color:transparent}
+#dayBody li.st .grip i{position:absolute;inset:8px 8px;background:radial-gradient(circle,#7a6a58 1.3px,transparent 1.6px) 0 0/5px 6px}
+#dayBody li.st .grip:focus-visible{outline:2px dashed #3f6f95}
+#dayBody ol.tl.sorting li.st{transition:transform .18s ease}
+#dayBody ol.tl.sorting li.st.dragging{transition:none;z-index:20;cursor:grabbing;filter:drop-shadow(0 8px 10px rgba(40,25,10,.28));background:rgba(240,234,222,.92);border-radius:8px}
+#dayBody ol.tl.sorting{user-select:none;-webkit-user-select:none}
+#dayBody li.st.dropped{animation:dropIn .6s ease}
+@keyframes dropIn{0%{background:rgba(94,159,207,.22)}100%{background:transparent}}
+#dayBody .stackbar .reord{all:unset;margin-left:8px;cursor:pointer;font:400 .74rem var(--hw);color:#3f6f95;border-bottom:1px dashed rgba(63,111,149,.6)}
+
+/* the plane */
+.planefx{position:fixed;left:0;top:0;z-index:75;pointer-events:none;width:58px;height:36px;will-change:transform,opacity}
+.planefx .pl{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' fill='none' stroke='%23382f26' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 21.5c8.6-.6 17.4-1.5 26-2.6l10.7-12c1.4-1.3 3.7-1.2 4.1.3l-5 11.6 8.7-1.2 3.9-4.6 2.8.4-2 7.4 2.6 6.4-2.8.5-4.2-3.7-8.8.9 6.6 10.3c-.3 1.6-2.6 2.1-4 1.1l-12.8-9.7c-8.2.7-16.4 1.1-24.6 1.3-2.1-.3-2.5-3.7-.2-5.4z' fill='%23f6f1e6'/%3E%3Cpath d='M30.2 21.6l6.8-.4M42 20.6l3.2-.2' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.planefx .trail{position:absolute;right:52px;top:19px;width:150px;height:2px;
+  background:repeating-linear-gradient(90deg,rgba(246,241,230,.85) 0 7px,transparent 7px 13px);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 85%);mask:linear-gradient(90deg,transparent,#000 85%)}
 </style>
 </head>
 <body>
@@ -1801,7 +1836,7 @@ const UI={
   volT:"火山国家公园",volL:d=>`火山日：12/${d}。$30/车，7 天内可重复进入，园内停车免费。`,volNote:d=>`这里选中的点会加进 12/${d} 的全天路线。前四站合计约 2 小时。`,volNow:"火山正在喷发：喷发观景台已排到最前面。",
   usgs:"USGS 喷发状态",nps:"国家公园官网",foodT:"美食",foodL:"行程里所有吃的；想加的地方在「攻略」里。",ideaT:"备选，可以加进某一天",skipT:"这次先不去",
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
-  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",secRemind:"今日提醒",secRemindS:"出门前看一眼",secPlan:"今日行程",secPlanS:"一站一站走",planShow:n=>`${n} 站 · 点开看看`,planHide:"点一下收起",remShow:n=>`${n} 条 · 点开看看`,daysShow:"全部日期",daysHide:"收起日期",tagLead:"今日安排",tagWx:"天气",tagTip:"注意",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
+  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"点卡片看详情，按住右边 ⠿ 拖动换顺序",reorder:"恢复按时间排序",dragT:"拖动换顺序（也可以用上下方向键）",secRemind:"今日提醒",secRemindS:"出门前看一眼",secPlan:"今日行程",secPlanS:"一站一站走",planShow:n=>`${n} 站 · 点开看看`,planHide:"点一下收起",remShow:n=>`${n} 条 · 点开看看`,daysShow:"全部日期",daysHide:"收起日期",tagLead:"今日安排",tagWx:"天气",tagTip:"注意",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
   notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
@@ -1827,7 +1862,7 @@ const UI={
   volT:"Volcanoes National Park",volL:d=>`Volcano day: Dec ${d}. $30 per car, valid 7 days, parking inside is free.`,volNote:d=>`Selected stops here are added to the Dec ${d} route. The first four take about 2 hours.`,volNow:"Kīlauea is erupting: the eruption viewpoints are now first.",
   usgs:"USGS eruption status",nps:"Park website",foodT:"Food",foodL:"Every food stop on the trip; ideas to add are under Guide.",ideaT:"Ideas you can add to a day",skipT:"Skipping this trip",
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
-  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",secRemind:"Heads-up",secRemindS:"read before you go",secPlan:"Itinerary",secPlanS:"stop by stop",planShow:n=>`${n} stops · tap to open`,planHide:"tap to fold away",remShow:n=>`${n} notes · tap to open`,daysShow:"All dates",daysHide:"Fold dates",tagLead:"Plan",tagWx:"Weather",tagTip:"Note",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
+  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Tap a card for details; hold ⠿ on the right to drag it",reorder:"Back to time order",dragT:"Drag to reorder (or use the arrow keys)",secRemind:"Heads-up",secRemindS:"read before you go",secPlan:"Itinerary",secPlanS:"stop by stop",planShow:n=>`${n} stops · tap to open`,planHide:"tap to fold away",remShow:n=>`${n} notes · tap to open`,daysShow:"All dates",daysHide:"Fold dates",tagLead:"Plan",tagWx:"Weather",tagTip:"Note",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
   notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
@@ -2036,6 +2071,7 @@ let state={sel:{},added:{},custom:[],notes:"",lang:"zh",volAuto:true,gone:{}};
 try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
 if(!Array.isArray(state.custom))state.custom=[];
 if(!state.gone||typeof state.gone!=="object")state.gone={};
+if(!state.order||typeof state.order!=="object")state.order={};
 lang=state.lang==="en"?"en":"zh";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}};
 const isSel=s=>state.sel[s.id]??!s.opt;
@@ -2134,7 +2170,17 @@ function dayItems(d){
   planAll(d).forEach(s=>{if(!state.gone[s.id])out.push({s,isle:stopIsle(s,d)});customsAfter(s.id).forEach(c=>out.push({s:customStop(c),c,isle:c.isle}))});
   state.custom.filter(c=>!c.after&&c.slot===d.id).forEach(c=>out.push({s:customStop(c),c,isle:c.isle}));
   (state.added[d.id]||[]).map(ideaById).filter(Boolean).forEach(it=>out.push({s:{id:"add_"+it.id,n:it.n,note:it.p,park:it.m},idea:it,isle:it.isle}));
-  return out;
+  return orderItems(d,out);
+}
+/* your own order for the day (drag & drop); stops added later slot in after their natural neighbour */
+function orderItems(d,out){
+  const ord=state.order&&state.order[d.id];if(!ord||!ord.length)return out;
+  const byId=new Map(out.map(x=>[x.s.id,x]));
+  const res=ord.filter(id=>byId.has(id)).map(id=>byId.get(id)),have=new Set(res.map(x=>x.s.id));
+  out.forEach((x,i)=>{if(have.has(x.s.id))return;let j=-1;
+    for(let k=i-1;k>=0;k--){const p=res.findIndex(y=>y.s.id===out[k].s.id);if(p>=0){j=p;break}}
+    res.splice(j+1,0,x);have.add(x.s.id)});
+  return res;
 }
 const customStop=c=>{const ll=c.lat!=null?[c.lat,c.lon]:null;return {id:"c_"+c.id,t:c.t||"",n:c.n,note:[c.note,ll&&c.place&&c.place!==c.n?c.place:""].filter(Boolean).join(" · ")||null,park:ll?`${c.lat},${c.lon}`:(c.place||null),ll,mine:1}};
 
@@ -2317,7 +2363,7 @@ function stopHTML(s,time,isle,opts={}){
     (opts.gone?`<button class="rm" data-gone="${opts.gone}">${T("del")}</button>`:"")+
     (opts.plus?`<button class="plus" data-cadd="${opts.plus}">${T("plus")}</button>`:"");
   return `<li class="st ${on?"on":"off"}${s.mine||opts.added?" mine":""}${OPEN.has(s.id)?" open":""}" data-sid="${s.id}">
-   <span class="chev" aria-hidden="true">⌄</span>
+   <span class="chev" aria-hidden="true">⌄</span><button type="button" class="grip" data-grip aria-label="${esc(T("dragT"))}: ${esc(L(s.n))}"><i aria-hidden="true"></i></button>
    <div class="t">${esc(time||"")}</div>
    ${selectable?ck(on,`data-sel="${s.id}"`,s.n,emo(s)):`<span class="ck static" aria-hidden="true"><span class="em">${emo(s)}</span></span>`}
    <div class="bd">
@@ -2371,7 +2417,8 @@ function renderDay(){
   {const dt=document.getElementById("dayTabs"),o=foldOpen("trip-days");
    dt.innerHTML=tabs+`<button type="button" class="daystog" data-daystog aria-expanded="${o}" aria-label="${o?T("daysHide"):T("daysShow")}"><i aria-hidden="true"></i></button>`;
    dt.classList.toggle("folded",!o);
-   document.body.classList.toggle("rainy",(dayRain(E.find(x=>x.id===curDay)||{})??0)>=50);}
+   document.body.classList.toggle("rainy",(dayRain(E.find(x=>x.id===curDay)||{})??0)>=50);
+   setTimeout(()=>{try{maybeFly(E.find(x=>x.id===curDay))}catch(e){}},0);}
   const d=E.find(x=>x.id===curDay);
   if(MINI){MINI.remove();MINI=null}
   const mp=mapPoints(d);CUR={d,mp};
@@ -2406,7 +2453,7 @@ function renderDay(){
    ${roadHTML(d)}
    </div></div></section>
    ${(()=>{const po=planIsOpen();return `<section class="dsec dsec-plan${po?" open":""}"><h3 class="sech"><button type="button" class="plantog" data-plantog data-n="${items.length}" aria-expanded="${po}" aria-controls="planBody"><span class="pt">${T("secPlan")}</span><small>${po?T("planHide"):T("planShow")(items.length)}</small><i class="chev" aria-hidden="true"></i></button></h3><div class="planwrap" id="planBody"><div class="planclip"><div class="planbox">`})()}
-   <div class="stackbar"><span>${T("stackHint")}</span><button data-expall="${items.every(x=>OPEN.has(x.s.id))?0:1}">${items.every(x=>OPEN.has(x.s.id))?T("collapseAll"):T("expandAll")}</button></div>
+   <div class="stackbar"><span>${T("stackHint")}${state.order[d.id]?`<button type="button" class="reord" data-reord>${T("reorder")}</button>`:""}</span><button data-expall="${items.every(x=>OPEN.has(x.s.id))?0:1}">${items.every(x=>OPEN.has(x.s.id))?T("collapseAll"):T("expandAll")}</button></div>
    <ol class="tl">${list}</ol>
    ${drv&&drv.back?`<div class="goback"><span class="go car">${esc(T("driveBack")(drv.back))}</span></div>`:""}
    ${(()=>{const g=planAll(d).filter(s=>state.gone[s.id]);return g.length?`<div class="gone"><span>${T("goneT")(g.length)}</span>${g.map(s=>`<button data-ungone="${s.id}">${emo(s)} ${esc(L(s.n))} ↩︎</button>`).join("")}</div>`:""})()}
@@ -2958,8 +3005,10 @@ document.addEventListener("click",e=>{
     }
   }
   document.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(!f)return;wob(f,"tap");petals(f)});
+  /* once, when the page opens */
+  setTimeout(()=>{const f=document.querySelector(".fl-t");if(f&&f.offsetParent){wob(f,"tap");petals(f)}},1300);
   /* keepsakes drawn as pseudo-elements: find them by position */
-  const KEEP=[["#mapBox .mapwrap","::after"],["#volMap","::x"],["#dayBody .dsec-remind","::after"],["#dayBody .dsec-plan","::before"]];
+  const KEEP=[["#mapBox .mapwrap","::after"],["#volMap","::x"],["#dayBody .dsec-remind","::after"],["#dayBody .dsec-plan","::before"],["#dayBody .dsec-plan","::after"]];
   function pseudoRect(el,ps){
     const c=getComputedStyle(el,ps);if(c.content==="none"||c.display==="none")return null;
     const b=el.getBoundingClientRect(),w=parseFloat(c.width),h=parseFloat(c.height);
@@ -2973,12 +3022,75 @@ document.addEventListener("click",e=>{
     if(!e.target.closest||e.target.closest("[data-fl]"))return;
     const X=e.clientX,Y=e.clientY,inR=r=>r&&X>=r.l-6&&X<=r.r+6&&Y>=r.t-6&&Y<=r.b+6;
     for(const[sel,ps]of KEEP){if(ps==="::x")continue;const el=document.querySelector(sel);if(!el||!el.offsetParent)continue;
-      if(inR(pseudoRect(el,ps)))wob(el,ps==="::after"?"wig-a":"wig-b")}
+      if(inR(pseudoRect(el,ps))){wob(el,ps==="::after"?"wig-a":"wig-b");break}}
     document.querySelectorAll(".compass").forEach(c=>{if(!c.offsetParent)return;const b=c.getBoundingClientRect();if(inR({l:b.left,t:b.top,r:b.right,b:b.bottom}))wob(c,"wig")});
   },{passive:true,capture:true});
   /* a light touch (or hover with a mouse) makes the flowers wobble too */
   document.addEventListener("pointerdown",e=>{const f=e.target.closest&&e.target.closest("[data-fl]");if(f)wob(f,"tap")},{passive:true});
 })();
+
+
+/* ---------- drag the itinerary into your own order ---------- */
+(()=>{
+  let D=null;
+  const idsOf=ol=>[...ol.querySelectorAll(":scope>li.st")].map(li=>li.dataset.sid);
+  function commit(ids){state.order[curDay]=ids;save();render()}
+  document.addEventListener("pointerdown",e=>{
+    const g=e.target.closest&&e.target.closest("[data-grip]");if(!g)return;
+    const li=g.closest("li.st"),ol=li&&li.parentElement;if(!ol)return;
+    e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}
+    const lis=[...ol.querySelectorAll(":scope>li.st")],i=lis.indexOf(li);
+    const cs=getComputedStyle(li),step=li.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    D={g,li,ol,lis,i,to:i,y0:e.clientY,s0:scrollY,step,mids:lis.map(x=>{const b=x.getBoundingClientRect();return b.top+scrollY+b.height/2})};
+    li.classList.add("dragging");ol.classList.add("sorting");
+  });
+  document.addEventListener("pointermove",e=>{
+    if(!D)return;
+    const dy=e.clientY-D.y0+(scrollY-D.s0);D.li.style.transform=`translateY(${dy}px) rotate(-.6deg)`;
+    const y=e.clientY+scrollY;let to=0;D.mids.forEach((m,k)=>{if(k!==D.i&&m<y)to++});D.to=to;
+    D.lis.forEach((x,k)=>{if(k===D.i)return;let t=0;if(D.i<to&&k>D.i&&k<=to)t=-D.step;else if(D.i>to&&k>=to&&k<D.i)t=D.step;x.style.transform=t?`translateY(${t}px)`:""});
+    if(e.clientY<90)window.scrollBy(0,-10);else if(e.clientY>innerHeight-130)window.scrollBy(0,10);
+  });
+  function end(){
+    if(!D)return;const d=D;D=null;
+    d.lis.forEach(x=>x.style.transform="");d.li.classList.remove("dragging");d.ol.classList.remove("sorting");
+    if(d.to===d.i)return;
+    const ids=d.lis.map(x=>x.dataset.sid);const [m]=ids.splice(d.i,1);ids.splice(d.to,0,m);commit(ids);
+    setTimeout(()=>{const n=document.querySelector(`#dayBody li.st[data-sid="${CSS.escape(m)}"]`);if(n){n.classList.add("dropped");setTimeout(()=>n.classList.remove("dropped"),700)}},30);
+  }
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+  /* keyboard: arrow keys on the grip */
+  document.addEventListener("keydown",e=>{
+    const g=e.target.closest&&e.target.closest("[data-grip]");if(!g||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
+    e.preventDefault();const li=g.closest("li.st"),ids=idsOf(li.parentElement),i=ids.indexOf(li.dataset.sid),j=i+(e.key==="ArrowUp"?-1:1);
+    if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];const sid=li.dataset.sid;commit(ids);
+    setTimeout(()=>{const n=document.querySelector(`#dayBody li.st[data-sid="${CSS.escape(sid)}"] [data-grip]`);if(n)n.focus()},30);
+  });
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-grip]")){e.stopPropagation();return}
+    if(e.target.closest&&e.target.closest("[data-reord]")){delete state.order[curDay];save();render()}},true);
+})();
+
+/* ---------- flight days: a little plane crosses the page once ---------- */
+let PLANE_SEEN=null;
+function flyPlane(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const p=document.createElement("div");p.className="planefx";p.setAttribute("aria-hidden","true");
+  p.innerHTML='<i class="trail"></i><i class="pl"></i>';document.body.appendChild(p);
+  const W=innerWidth,H=innerHeight,y0=H*.30,y1=H*.12;
+  const a=p.animate([
+    {transform:`translate(${-120}px,${y0}px) rotate(-6deg)`,opacity:0},
+    {transform:`translate(${W*.12}px,${y0-H*.03}px) rotate(-8deg)`,opacity:1,offset:.12},
+    {transform:`translate(${W*.5}px,${(y0+y1)/2-H*.05}px) rotate(-4deg)`,offset:.5},
+    {transform:`translate(${W*.88}px,${y1}px) rotate(-9deg)`,opacity:1,offset:.88},
+    {transform:`translate(${W+40}px,${y1-H*.03}px) rotate(-10deg)`,opacity:0}],
+    {duration:4200,easing:"cubic-bezier(.4,.1,.5,1)",fill:"both"});
+  a.onfinish=()=>p.remove();
+}
+function maybeFly(d){
+  if(!d||PLANE_SEEN===d.id)return;PLANE_SEEN=d.id;
+  if(document.hidden||!document.getElementById("view-day").classList.contains("on"))return;
+  if(dayItems(d).some(x=>/^fly/.test(String(x.s.id))))setTimeout(flyPlane,700);
+}
 
 /* ---------- start + live refresh ---------- */
 render();

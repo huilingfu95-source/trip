@@ -1795,28 +1795,6 @@ details.vfold[open]>.vfin{animation:vfIn .45s cubic-bezier(.3,.7,.3,1)}
 @keyframes vfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 details.vfold .list{margin-top:0}
 
-/* full-screen pop-up */
-.popfx{position:fixed;inset:0;z-index:120;display:grid;place-items:center;opacity:0;transition:opacity .45s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
-.popfx[hidden]{display:none}
-.popfx.on{opacity:1}
-.pfx-bg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 42%,#fdf7ea 0,#f5e9d2 55%,#e1cda8 100%)}
-.pfx-bg::after{content:"";position:absolute;inset:0;background:var(--grain,none);background-size:240px;opacity:.45;mix-blend-mode:multiply}
-.pfx-book{position:relative;width:min(94vw,66vh,640px);aspect-ratio:1/1.2}
-.pfx-cap{position:absolute;left:0;right:0;top:0;text-align:center;font:400 clamp(1.5rem,7vw,2.4rem)/1.15 var(--hw);color:#6a4426;letter-spacing:.04em;
-  opacity:0;transform:translateY(-8px);transition:opacity .5s .55s,transform .5s .55s}
-.popfx.on .pfx-cap{opacity:1;transform:none}
-.popfx .popbook{position:absolute;left:0;right:0;bottom:7%;height:auto;aspect-ratio:1;margin:0;display:none;perspective:1400px;perspective-origin:50% 8%;cursor:pointer}
-.popfx[data-scene=volcano] .pop-vol,.popfx[data-scene=food] .pop-food{display:block}
-.popfx .popbook::after{display:none}
-.popfx .pl{filter:drop-shadow(0 3px 2px rgba(60,40,15,.22)) drop-shadow(0 10px 10px rgba(60,40,15,.12))}
-.popfx .pop-vol .l4 svg{filter:none}
-.popfx .twinkle{animation:pTw 2.2s ease-in-out infinite alternate}
-.pfx-base{position:absolute;left:-5%;right:-5%;bottom:0;height:17%;border-radius:6px 6px 16px 16px;
-  background:linear-gradient(90deg,#e6d7ba,#f8f0e0 44%,#d6c39f 50%,#f8f0e0 56%,#e6d7ba);
-  box-shadow:0 16px 28px -10px rgba(60,40,15,.45),inset 0 2px 0 rgba(255,255,255,.6);transform:perspective(600px) rotateX(40deg);transform-origin:50% 100%}
-.pfx-skip{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:400 .82rem var(--hw);color:#8a6a45;opacity:.75}
-@media (prefers-reduced-motion:reduce){.popfx{display:none!important}}
-
 /* bookmark: cord + tassel */
 .bmk-rope{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(2px 3px 2px rgba(25,12,4,.42))}
 .bmk-p{left:0!important;top:0!important;width:40px!important;height:84px!important;animation:none!important;transform-origin:20px 3px!important;
@@ -1920,6 +1898,36 @@ details.vfold .list{margin-top:0}
 .tflora .tf-lav-fc{left:26.325%;width:49.744%;aspect-ratio:291/69;top:0;margin-top:71.795%;transform-origin:50% 45%;background-image:url(photos/art/lav/f_fc.webp)}
 .tflora .tf-lav-bl{left:8.205%;width:42.564%;aspect-ratio:249/301;bottom:0;margin-bottom:5.128%;transform-origin:50% 100%;background-image:url(photos/art/lav/f_bl.webp)}
 .tflora .tf-lav-br{left:43.248%;width:40.855%;aspect-ratio:239/290;bottom:0;margin-bottom:5.470%;transform-origin:50% 100%;background-image:url(photos/art/lav/f_br.webp)}
+
+/* ===== iteration 26 ===== */
+/* chiffon ribbon */
+.bmk-rope{filter:drop-shadow(1px 2px 1.6px rgba(40,22,18,.28))}
+/* photos tape: aged indigo watercolour */
+.wt-photo{--tb:#4c5f86;--tl:#6f82a8;--td:#3e4f73;--te:rgba(25,35,60,.45);--ink:#f3f0e6}
+.wt-photo .ft{text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.wtape:nth-child(5){--rt:-1.5deg}
+/* notes pages */
+.npages[data-pg="3"]>.np3,.npages[data-pg="4"]>.np4{display:block}
+.nta{background-color:transparent!important;box-shadow:none!important;border:0!important}
+#view-photos>.title{margin-top:4px}
+/* page turning on the page */
+.bpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:28px 0 0;position:relative;z-index:5;font:400 .88rem/1.2 var(--hw);color:#5a4632}
+.bpb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:34px;max-width:42%;padding:0 12px;border-radius:17px;
+  background:rgba(250,245,233,.85);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 3px rgba(60,40,15,.3);-webkit-tap-highlight-color:transparent}
+.bpb .ar{font-size:1.3rem;line-height:1}
+.bpb .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpb:disabled{visibility:hidden}
+.bpb:focus-visible{outline:2px solid #3f6f95;outline-offset:2px}
+.bpn{flex:none;font-size:.82rem;color:#8a7458}
+.bdog{z-index:6;right:13.5%;bottom:calc(70 * 100cqw / 665)}
+.bdog:disabled{display:none}
+.page.left{touch-action:pan-y pinch-zoom}
+.page.left[data-art=daisy] .bdog{right:15.686%;bottom:calc(109 * 100cqw / 352)}
+.page.left[data-art=mari] .bdog{right:16.275%;bottom:calc(16 * 100cqw / 352)}
+.page.left[data-art=rose] .bdog{right:16.275%;bottom:calc(14 * 100cqw / 349)}
+.page.left[data-art=leaf] .bdog{right:15.686%;bottom:calc(14 * 100cqw / 352)}
+.page.left[data-art=plum] .bdog{right:15.686%;bottom:calc(16 * 100cqw / 352)}
+.page.left[data-art=lav] .bdog{right:16.752%;bottom:calc(20 * 100cqw / 419)}
 </style>
 </head>
 <body>
@@ -2016,17 +2024,10 @@ details.vfold .list{margin-top:0}
   <div class="credit" id="credit"></div>
 </header>
 
-<div class="rainfx" aria-hidden="true"><i class="r1"></i><i class="r2"></i></div><div class="popfx" id="popfx" hidden aria-hidden="true"><i class="pfx-bg"></i><div class="pfx-book"><div class="pfx-cap"></div><i class="pfx-base"></i><div class="popbook pop-vol" data-scene="volcano" data-lb="popVol"><div class="pstage"><div class="pl l1" style="--z:-70px;--d:0s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g stroke="#e0a93a" stroke-width="4"><path d="M66 24v-12M66 124v12M16 74h-12M116 74h12M31 39l-9-9M101 109l9 9M101 39l9-9M31 109l-9 9"/></g><circle cx="66" cy="74" r="32" fill="#f9d46b"/><g stroke="none"><circle cx="57.2" cy="72" r="3.2" fill="#4a3020"/><circle cx="74.8" cy="72" r="3.2" fill="#4a3020"/><circle cx="58.24" cy="70.88" r="1.04" fill="#fff"/><circle cx="75.84" cy="70.88" r="1.04" fill="#fff"/><ellipse cx="51.6" cy="78.4" rx="4.800000000000001" ry="2.8000000000000003" fill="#f49a9a" opacity=".8"/><ellipse cx="80.39999999999999" cy="78.4" rx="4.800000000000001" ry="2.8000000000000003" fill="#f49a9a" opacity=".8"/></g><path d="M61.2 77.6q4.800000000000001 5.6000000000000005 9.600000000000001 0" fill="none" stroke-width="1.92"/><path transform="translate(318 88) scale(1)" d="M-46 14q-22 0-22-17t22-17q6-22 32-21 22 0 30 16 22-4 30 14 20 2 20 18t-22 17Z" fill="#fffdf6"/><path transform="translate(214 40) scale(0.6)" d="M-46 14q-22 0-22-17t22-17q6-22 32-21 22 0 30 16 22-4 30 14 20 2 20 18t-22 17Z" fill="#fffdf6"/><path d="M-10 410V262Q40 214 92 240T190 226T290 236T352 206T410 236V410Z" fill="#b8dca6"/><path d="M-10 410V300Q60 262 126 290T250 276T410 288V410Z" fill="#94c98a"/><g stroke-width="2.2" fill="none"><path d="M40 270q8-8 16 0M70 258q8-8 16 0M300 238q8-8 16 0M340 226q8-8 16 0"/></g></g></svg></div>
-<div class="pl l2" style="--z:-20px;--d:0.12s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="smoke"><circle cx="170" cy="92" r="24" fill="#e2dcec"/><circle cx="204" cy="70" r="30" fill="#ece7f3"/><circle cx="240" cy="94" r="22" fill="#e2dcec"/></g><g class="fount"><circle cx="200" cy="150" r="20" fill="#f9b44c"/><circle cx="176" cy="132" r="13" fill="#f6873a"/><circle cx="226" cy="128" r="14" fill="#f6873a"/><circle cx="202" cy="114" r="10" fill="#fbd36a"/><circle cx="160" cy="112" r="6" fill="#f9b44c"/><circle cx="244" cy="106" r="7" fill="#f9b44c"/></g><path d="M58 392L156 196Q200 176 244 196L342 392Z" fill="#eaa17d"/><ellipse cx="200" cy="194" rx="46" ry="11" fill="#f6873a"/><path d="M162 198q-4 26 6 40 8 12 2 28 14-6 14-28 0-16 10-24 4 20 18 26-2-22 10-34 6-6 16-12Z" fill="#f6873a"/><g fill="none" stroke-width="2.2"><path d="M110 330q14-10 28 0M262 330q14-10 28 0M128 366q12-8 24 0M250 366q12-8 24 0"/></g><g stroke="none"><circle cx="181.25" cy="300" r="5.0" fill="#4a3020"/><circle cx="218.75" cy="300" r="5.0" fill="#4a3020"/><circle cx="182.875" cy="298.25" r="1.625" fill="#fff"/><circle cx="220.375" cy="298.25" r="1.625" fill="#fff"/><ellipse cx="172.5" cy="310.0" rx="7.5" ry="4.375" fill="#f49a9a" opacity=".8"/><ellipse cx="227.5" cy="310.0" rx="7.5" ry="4.375" fill="#f49a9a" opacity=".8"/></g><path d="M192.5 308.75q7.5 8.75 15.0 0" fill="none" stroke-width="3.0"/></g></svg></div>
-<div class="pl l3" style="--z:26px;--d:0.24s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(-30 2)"><path d="M70 362Q34 356 26 330Q46 350 80 346Z" fill="#9fd38a"/><path d="M74 322l7-14 7 14ZM92 316l7-14 7 14ZM110 318l7-14 7 14Z" fill="#f6cf55" stroke-width="2.4"/><ellipse cx="104" cy="348" rx="44" ry="30" fill="#9fd38a"/><path d="M122 334Q128 296 152 286Q180 278 186 300Q190 318 166 322Q148 324 144 338Z" fill="#9fd38a"/><ellipse cx="108" cy="358" rx="26" ry="15" fill="#e9f4c9" stroke-width="2.4"/><path d="M82 372v18h16v-16ZM116 372v18h16v-18Z" fill="#9fd38a"/><g stroke="none" fill="#79b268"><circle cx="90" cy="334" r="4.5"/><circle cx="106" cy="326" r="3.5"/><circle cx="122" cy="342" r="4"/></g><g stroke="none"><circle cx="168" cy="298" r="4.2" fill="#4a3020"/><circle cx="169.5" cy="296.5" r="1.4" fill="#fff"/><ellipse cx="174" cy="310" rx="5" ry="3" fill="#f49a9a" opacity=".85"/></g><path d="M184 308q-5 5-11 2" fill="none" stroke-width="2.2"/></g><path d="M350 394Q340 330 322 272" fill="none" stroke="#4a3020" stroke-width="14"/><path d="M350 394Q340 330 322 272" fill="none" stroke="#c9945a" stroke-width="8"/><g fill="none" stroke-width="2"><path d="M334 300h12M338 326h12M342 352h12"/></g><g fill="#7cc26a"><path d="M322 270Q298 234 254 244Q290 258 322 270Z"/><path d="M322 270Q336 228 380 226Q354 252 322 270Z"/><path d="M322 270Q290 264 266 298Q298 284 322 270Z"/><path d="M322 270Q356 262 386 290Q350 284 322 270Z"/><path d="M322 270Q314 232 330 208Q332 244 322 270Z"/></g><g fill="#8a5a32"><circle cx="316" cy="276" r="6"/><circle cx="328" cy="278" r="6"/></g><path d="M192 400q0-24 24-24 8-16 28-10 18-6 26 12 22 2 20 22Z" fill="#8cc084"/><path d="M-6 400q0-18 18-20 10-14 28-6 14 6 12 26Z" fill="#8cc084"/></g></svg></div>
-<div class="pl l4" style="--z:50px;--d:0.36s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="twinkle"><path d="M46 174L49.6 182.4 58 186 49.6 189.6 46 198 42.4 189.6 34 186 42.4 182.4Z" fill="#f6cf55" stroke-width="2"/><path d="M362 150L365.0 157.0 372 160 365.0 163.0 362 170 359.0 163.0 352 160 359.0 157.0Z" fill="#f6a3b8" stroke-width="2"/><path d="M150 228L152.4 233.6 158 236 152.4 238.4 150 244 147.6 238.4 142 236 147.6 233.6Z" fill="#9fd0e8" stroke-width="2"/><path d="M262 43L264.7 49.3 271 52 264.7 54.7 262 61 259.3 54.7 253 52 259.3 49.3Z" fill="#f6cf55" stroke-width="2"/><path d="M250 243L252.1 247.9 257 250 252.1 252.1 250 257 247.9 252.1 243 250 247.9 247.9Z" fill="#f6a3b8" stroke-width="2"/></g><g transform="translate(232 382)"><g fill="#f6a3b8" stroke-width="2.2"><circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="5" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-2" r="7"/></g><circle r="4.5" fill="#f9d46b" stroke-width="2"/></g><g transform="translate(168 392) scale(.75)"><g fill="#fffdf6" stroke-width="2.4"><circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="5" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-2" r="7"/></g><circle r="4.5" fill="#f9d46b" stroke-width="2"/></g></g></svg></div></div></div><div class="popbook pop-food" data-scene="food" data-lb="popFood"><div class="pstage"><div class="pl l1" style="--z:-70px;--d:0s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g stroke="#e0a93a" stroke-width="4"><path d="M62 14v-12M62 114v12M12 64h-12M112 64h12M27 29l-9-9M97 99l9 9M97 29l9-9M27 99l-9 9"/></g><circle cx="62" cy="64" r="32" fill="#f9d46b"/><g stroke="none"><circle cx="53.2" cy="62" r="3.2" fill="#4a3020"/><circle cx="70.8" cy="62" r="3.2" fill="#4a3020"/><circle cx="54.24" cy="60.88" r="1.04" fill="#fff"/><circle cx="71.84" cy="60.88" r="1.04" fill="#fff"/><ellipse cx="47.6" cy="68.4" rx="4.800000000000001" ry="2.8000000000000003" fill="#f49a9a" opacity=".8"/><ellipse cx="76.39999999999999" cy="68.4" rx="4.800000000000001" ry="2.8000000000000003" fill="#f49a9a" opacity=".8"/></g><path d="M57.2 67.6q4.800000000000001 5.6000000000000005 9.600000000000001 0" fill="none" stroke-width="1.92"/><path transform="translate(346 56) scale(0.55)" d="M-46 14q-22 0-22-17t22-17q6-22 32-21 22 0 30 16 22-4 30 14 20 2 20 18t-22 17Z" fill="#fffdf6"/><path d="M86 112H330" stroke-width="8"/><path d="M86 112H330" stroke="#a07a52" stroke-width="4"/><g fill="#5b7db3"><path d="M94 116h72v120q-36 10-72 0Z"/><path d="M172 116h72v126q-36 10-72 0Z"/><path d="M250 116h72v120q-36 10-72 0Z"/></g><circle cx="208" cy="172" r="25" fill="#fbf6ea"/><text x="208" y="182" text-anchor="middle" font-size="28" font-family="Hiragino Mincho ProN,Songti SC,serif" fill="#3f5f8f" stroke="none">麺</text><g fill="none" stroke="#fbf6ea" stroke-width="2.4"><path d="M106 150q12 8 24 0t24 0M262 150q12 8 24 0t24 0"/></g><path d="M362 112v12" stroke-width="3"/><rect x="348" y="124" width="28" height="6" rx="2" fill="#4a3020"/><ellipse cx="362" cy="156" rx="21" ry="27" fill="#ef6a50"/><path d="M344 146h36M342 156h40M344 166h36" stroke="#f9b48a" stroke-width="2.4"/><rect x="348" y="181" width="28" height="6" rx="2" fill="#4a3020"/></g></svg></div>
-<div class="pl l2" style="--z:-15px;--d:0.12s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="steam" fill="none" stroke="#9fbfd6" stroke-width="6" stroke-linecap="round"><path d="M164 246q-14-16 0-32t0-32"/><path d="M200 238q-14-16 0-32t0-34"/><path d="M236 246q-14-16 0-32t0-32"/></g><path d="M286 268L372 176" stroke-width="12"/><path d="M286 268L372 176" stroke="#d8aa6c" stroke-width="7"/><path d="M298 276L384 186" stroke-width="12"/><path d="M298 276L384 186" stroke="#d8aa6c" stroke-width="7"/><ellipse cx="200" cy="272" rx="112" ry="25" fill="#f4c676"/><g fill="none" stroke="#f9e7a2" stroke-width="4"><path d="M122 272q10-8 20 0t20 0 20 0 20 0 20 0 20 0"/><path d="M136 284q10-8 20 0t20 0 20 0 20 0 20 0"/></g><ellipse cx="156" cy="266" rx="20" ry="12" fill="#fffaf0"/><ellipse cx="156" cy="266" rx="9" ry="6.5" fill="#f6a93b" stroke-width="2"/><circle cx="240" cy="266" r="13" fill="#fffaf0"/><path d="M240 266m-5 0a5 5 0 1 1 5 5" fill="none" stroke="#e57aa0" stroke-width="2.6"/><rect x="262" y="236" width="22" height="38" rx="2" fill="#2d4a34" transform="rotate(12 273 255)"/><g fill="#7cc26a" stroke-width="1.6"><circle cx="196" cy="262" r="4"/><circle cx="206" cy="270" r="4"/><circle cx="188" cy="276" r="3.4"/><circle cx="214" cy="260" r="3.4"/></g><path d="M88 274Q94 366 200 378 306 366 312 274Q258 300 200 298 142 300 88 274Z" fill="#e85c47"/><path d="M106 300l12 9 12-9 12 9 12-9 12 9 12-9 12 9 12-9 12 9 12-9 12 9 12-9 12 9 12-9 12 9" fill="none" stroke="#fbf6ea" stroke-width="3"/><g stroke="none"><circle cx="182.15" cy="334" r="4.2" fill="#4a3020"/><circle cx="217.85" cy="334" r="4.2" fill="#4a3020"/><circle cx="183.51500000000001" cy="332.53" r="1.3650000000000002" fill="#fff"/><circle cx="219.215" cy="332.53" r="1.3650000000000002" fill="#fff"/><ellipse cx="174.8" cy="342.4" rx="6.300000000000001" ry="3.6750000000000003" fill="#f49a9a" opacity=".8"/><ellipse cx="225.2" cy="342.4" rx="6.300000000000001" ry="3.6750000000000003" fill="#f49a9a" opacity=".8"/></g><path d="M193.7 341.35q6.300000000000001 7.3500000000000005 12.600000000000001 0" fill="none" stroke-width="2.52"/><path d="M166 376h68l-7 16h-54Z" fill="#c2432f"/></g></svg></div>
-<div class="pl l3" style="--z:30px;--d:0.24s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M86 262Q98 258 140 334Q148 366 122 370H52Q26 368 32 336 74 260 86 262Z" fill="#fffdf6"/><path d="M58 340h58v30H58Z" fill="#2d3a2d"/><g stroke="none"><circle cx="78.5" cy="314" r="3.4" fill="#4a3020"/><circle cx="95.5" cy="314" r="3.4" fill="#4a3020"/><circle cx="79.605" cy="312.81" r="1.105" fill="#fff"/><circle cx="96.605" cy="312.81" r="1.105" fill="#fff"/><ellipse cx="72.55" cy="320.8" rx="5.1" ry="2.975" fill="#f49a9a" opacity=".8"/><ellipse cx="101.45" cy="320.8" rx="5.1" ry="2.975" fill="#f49a9a" opacity=".8"/></g><path d="M81.9 319.95q5.1 5.95 10.2 0" fill="none" stroke-width="2.04"/><g stroke="none" fill="#4a3020"><ellipse cx="76" cy="290" rx="1.4" ry="2.4" transform="rotate(30 76 290)"/><ellipse cx="98" cy="294" rx="1.4" ry="2.4" transform="rotate(-20 98 294)"/><ellipse cx="88" cy="282" rx="1.4" ry="2.4"/></g><path d="M336 254L356 186" stroke-width="15"/><path d="M336 254L356 186" stroke="#f29bb3" stroke-width="9"/><path d="M290 262H364L354 384H300Z" fill="#ecc89e"/><path d="M294 284H360" stroke="#fffaf0" stroke-width="2.4" opacity=".8"/><g fill="#4a3020" stroke="none"><circle cx="310" cy="370" r="6"/><circle cx="324" cy="374" r="6"/><circle cx="338" cy="369" r="6"/><circle cx="316" cy="357" r="6"/><circle cx="331" cy="356" r="6"/><circle cx="345" cy="376" r="5"/></g><path d="M282 264Q327 226 372 264Z" fill="#f6ecdd"/><g stroke="none"><circle cx="317.65" cy="310" r="3.4" fill="#4a3020"/><circle cx="336.35" cy="310" r="3.4" fill="#4a3020"/><circle cx="318.755" cy="308.81" r="1.105" fill="#fff"/><circle cx="337.45500000000004" cy="308.81" r="1.105" fill="#fff"/><ellipse cx="311.7" cy="316.8" rx="5.1" ry="2.975" fill="#f49a9a" opacity=".8"/><ellipse cx="342.3" cy="316.8" rx="5.1" ry="2.975" fill="#f49a9a" opacity=".8"/></g><path d="M321.9 315.95q5.1 5.95 10.2 0" fill="none" stroke-width="2.04"/></g></svg></div>
-<div class="pl l4" style="--z:50px;--d:0.36s"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#crayon)" stroke="#4a3020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="twinkle"><path d="M34 224L37.6 232.4 46 236 37.6 239.6 34 248 30.4 239.6 22 236 30.4 232.4Z" fill="#f6cf55" stroke-width="2"/><path d="M374 210L377.0 217.0 384 220 377.0 223.0 374 230 371.0 223.0 364 220 371.0 217.0Z" fill="#f6a3b8" stroke-width="2"/><path d="M150 188L152.4 193.6 158 196 152.4 198.4 150 204 147.6 198.4 142 196 147.6 193.6Z" fill="#9fd0e8" stroke-width="2"/><path d="M270 159L272.7 165.3 279 168 272.7 170.7 270 177 267.3 170.7 261 168 267.3 165.3Z" fill="#f6cf55" stroke-width="2"/><path d="M250 379L252.1 383.9 257 386 252.1 388.1 250 393 247.9 388.1 243 386 247.9 383.9Z" fill="#9fd0e8" stroke-width="2"/></g><path d="M20 392q10-14 20 0-10 10-20 0Z" fill="#f6b8c6" stroke-width="2"/><path d="M372 392q10-14 20 0-10 10-20 0Z" fill="#f6b8c6" stroke-width="2"/></g></svg></div></div></div></div><span class="pfx-skip" data-ti="popSkip"></span></div>
-<main class="sheet" id="sheet"><div class="book folded"><div class="bmk"><div class="bmk-in">
-<svg class="bmk-rope" width="1" height="1" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="rp0" stroke="#4e1f16" stroke-width="5.2"/><path class="rp1" stroke="#9c4434" stroke-width="3.4" stroke-dasharray="2.6 2.2"/><path class="rp2" stroke="#eab394" stroke-width="1.1" stroke-dasharray="1 3.8" stroke-dashoffset="1.3" opacity=".8"/></g></svg>
-<button type="button" class="bmk-p" aria-haspopup="true" aria-expanded="false"><svg viewBox="-20 -4 40 84" aria-hidden="true"><defs><radialGradient id="tbz" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f0cf8e"/><stop offset=".5" stop-color="#b58747"/><stop offset="1" stop-color="#5e3d1a"/></radialGradient><linearGradient id="tsk" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="78"><stop offset="0" stop-color="#6e261d"/><stop offset=".5" stop-color="#a5473a"/><stop offset="1" stop-color="#d98d70"/></linearGradient></defs><path d="M0 -3V4" stroke="#4e1f16" stroke-width="2.6"/><circle cy="7.5" r="5.8" fill="url(#tbz)" stroke="#4a3016" stroke-width="1"/><path d="M-2.5 5.2a3 2.4 0 0 1 4-1" stroke="#fff3d6" stroke-width="1" fill="none" opacity=".8"/><g fill="none" stroke-linecap="round"><g class="fr"><path d="M-5.6 25Q-6.4 50 -8.7 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-5.1 27Q-5.9 48 -7.9 64" stroke="#f0b597" stroke-width=".6" opacity=".55"/><path d="M-1.4 25Q-1.6 50 -2.2 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-0.8999999999999999 27Q-1.1 48 -1.6 69" stroke="#f0b597" stroke-width=".6" opacity=".55"/><path d="M2.8 25Q3.2 50 4.3 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M3.3 27Q3.7 48 4.7 67" stroke="#f0b597" stroke-width=".6" opacity=".55"/></g><g class="fr"><path d="M-4.2 25Q-4.8 50 -6.5 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-3.7 27Q-4.3 48 -5.8 64" stroke="#f0b597" stroke-width=".6" opacity=".55"/><path d="M0 25Q0.0 50 0.0 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M0.5 27Q0.5 48 0.5 69" stroke="#f0b597" stroke-width=".6" opacity=".55"/><path d="M4.2 25Q4.8 50 6.5 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M4.7 27Q5.3 48 6.8 67" stroke="#f0b597" stroke-width=".6" opacity=".55"/></g><g class="fr"><path d="M-2.8 25Q-3.2 50 -4.3 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-2.3 27Q-2.7 48 -3.7 64" stroke="#f0b597" stroke-width=".6" opacity=".55"/><path d="M1.4 25Q1.6 50 2.2 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M1.9 27Q2.1 48 2.6 69" stroke="#f0b597" stroke-width=".6" opacity=".55"/><path d="M5.6 25Q6.4 50 8.7 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M6.1 27Q6.9 48 8.9 67" stroke="#f0b597" stroke-width=".6" opacity=".55"/></g></g><path d="M-7 19.5Q-8 12.5 0 12.5T7 19.5L6.6 24.5H-6.6Z" fill="#8e3527" stroke="#4e1c14" stroke-width=".9"/><path d="M-5.6 16Q0 13.6 5.6 16" stroke="#e8c58a" stroke-width="1" fill="none"/><rect x="-7.4" y="22.6" width="14.8" height="3.4" rx="1.3" fill="#d8b26a" stroke="#7a5426" stroke-width=".6"/></svg></button>
-<div class="bmk-toc" id="bmkToc" hidden><b data-ti="tocT"></b><button type="button" data-toc="day" data-ti="tocDay"></button><button type="button" data-toc="volcano" data-ti="tape_volcano"></button><button type="button" data-toc="food" data-ti="tape_food"></button><button type="button" data-toc="notes" data-ti="tape_notes"></button><button type="button" data-toc="top" data-ti="tocTop"></button></div>
+<div class="rainfx" aria-hidden="true"><i class="r1"></i><i class="r2"></i></div><main class="sheet" id="sheet"><div class="book folded"><div class="bmk"><div class="bmk-in">
+<svg class="bmk-rope" width="1" height="1" aria-hidden="true"><defs><linearGradient id="rbDye" gradientUnits="userSpaceOnUse" x1="19" y1="-14" x2="19" y2="250"><stop offset="0" stop-color="#d79e9c"/><stop offset=".22" stop-color="#ebc0a9"/><stop offset=".45" stop-color="#f1d6bf"/><stop offset=".68" stop-color="#cdb4d1"/><stop offset="1" stop-color="#a6bfca"/></linearGradient><filter id="rbFray" x="-40%" y="-6%" width="180%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.15 .32" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rbFray)"><path class="rb0" fill="url(#rbDye)" opacity=".8"/><path class="rb1" fill="#fff8f2" opacity=".3"/><path class="rbE" fill="none" stroke="#a9737b" stroke-opacity=".5" stroke-width="1"/><path class="rbT" fill="none" stroke="#fff4ec" stroke-opacity=".75" stroke-width=".55" stroke-dasharray="1.1 2.3"/></g></svg>
+<button type="button" class="bmk-p" aria-haspopup="true" aria-expanded="false"><svg viewBox="-20 -4 40 84" aria-hidden="true"><defs><radialGradient id="tbz" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f0cf8e"/><stop offset=".5" stop-color="#b58747"/><stop offset="1" stop-color="#5e3d1a"/></radialGradient><linearGradient id="tsk" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="78"><stop offset="0" stop-color="#9f6168"/><stop offset=".5" stop-color="#c88a8c"/><stop offset="1" stop-color="#ecc5b8"/></linearGradient></defs><path d="M0 -3V4" stroke="#b9858b" stroke-width="2.6"/><circle cy="7.5" r="5.8" fill="url(#tbz)" stroke="#4a3016" stroke-width="1"/><path d="M-2.5 5.2a3 2.4 0 0 1 4-1" stroke="#fff3d6" stroke-width="1" fill="none" opacity=".8"/><g fill="none" stroke-linecap="round"><g class="fr"><path d="M-5.6 25Q-6.4 50 -8.7 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-5.1 27Q-5.9 48 -7.9 64" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M-1.4 25Q-1.6 50 -2.2 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-0.8999999999999999 27Q-1.1 48 -1.6 69" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M2.8 25Q3.2 50 4.3 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M3.3 27Q3.7 48 4.7 67" stroke="#fff0e8" stroke-width=".6" opacity=".6"/></g><g class="fr"><path d="M-4.2 25Q-4.8 50 -6.5 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-3.7 27Q-4.3 48 -5.8 64" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M0 25Q0.0 50 0.0 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M0.5 27Q0.5 48 0.5 69" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M4.2 25Q4.8 50 6.5 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M4.7 27Q5.3 48 6.8 67" stroke="#fff0e8" stroke-width=".6" opacity=".6"/></g><g class="fr"><path d="M-2.8 25Q-3.2 50 -4.3 72" stroke="url(#tsk)" stroke-width="2.3"/><path d="M-2.3 27Q-2.7 48 -3.7 64" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M1.4 25Q1.6 50 2.2 77" stroke="url(#tsk)" stroke-width="2.3"/><path d="M1.9 27Q2.1 48 2.6 69" stroke="#fff0e8" stroke-width=".6" opacity=".6"/><path d="M5.6 25Q6.4 50 8.7 75" stroke="url(#tsk)" stroke-width="2.3"/><path d="M6.1 27Q6.9 48 8.9 67" stroke="#fff0e8" stroke-width=".6" opacity=".6"/></g></g><path d="M-7 19.5Q-8 12.5 0 12.5T7 19.5L6.6 24.5H-6.6Z" fill="#b9787d" stroke="#7a454b" stroke-width=".9"/><path d="M-5.6 16Q0 13.6 5.6 16" stroke="#e8c58a" stroke-width="1" fill="none"/><rect x="-7.4" y="22.6" width="14.8" height="3.4" rx="1.3" fill="#d8b26a" stroke="#7a5426" stroke-width=".6"/></svg></button>
+<div class="bmk-toc" id="bmkToc" hidden><b data-ti="tocT"></b><button type="button" data-toc="day" data-ti="tocDay"></button><button type="button" data-toc="volcano" data-ti="tape_volcano"></button><button type="button" data-toc="food" data-ti="tape_food"></button><button type="button" data-toc="notes" data-ti="tape_notes"></button><button type="button" data-toc="photos" data-ti="tape_photos"></button><button type="button" data-toc="top" data-ti="tocTop"></button></div>
 </div></div><i class="ctape ct1" aria-hidden="true"></i><i class="ctape ct2" aria-hidden="true"></i>
 <div class="spread">
  <div class="page left wrap">
@@ -2066,7 +2067,7 @@ details.vfold .list{margin-top:0}
 <g filter="url(#wc)"><g transform="rotate(-14) scale(1 .94)"><g transform="rotate(8)"><path d="M0 0 C-30 -8 -46 -52 -22 -74 C-10 -84 10 -84 22 -74 C46 -52 30 -8 0 0Z" fill="url(#lh4)" filter="url(#wcEdge)"/><path d="M0 -8 Q-6 -40 -14 -64 M0 -8 Q0 -44 2 -70 M0 -8 Q8 -40 15 -62" stroke="#1B3A84" stroke-opacity=".3" stroke-width="1.4" fill="none"/></g><g transform="rotate(80)"><path d="M0 0 C-30 -8 -46 -52 -22 -74 C-10 -84 10 -84 22 -74 C46 -52 30 -8 0 0Z" fill="url(#lh4)" filter="url(#wcEdge)"/><path d="M0 -8 Q-6 -40 -14 -64 M0 -8 Q0 -44 2 -70 M0 -8 Q8 -40 15 -62" stroke="#1B3A84" stroke-opacity=".3" stroke-width="1.4" fill="none"/></g><g transform="rotate(152)"><path d="M0 0 C-30 -8 -46 -52 -22 -74 C-10 -84 10 -84 22 -74 C46 -52 30 -8 0 0Z" fill="url(#lh4)" filter="url(#wcEdge)"/><path d="M0 -8 Q-6 -40 -14 -64 M0 -8 Q0 -44 2 -70 M0 -8 Q8 -40 15 -62" stroke="#1B3A84" stroke-opacity=".3" stroke-width="1.4" fill="none"/></g><g transform="rotate(224)"><path d="M0 0 C-30 -8 -46 -52 -22 -74 C-10 -84 10 -84 22 -74 C46 -52 30 -8 0 0Z" fill="url(#lh4)" filter="url(#wcEdge)"/><path d="M0 -8 Q-6 -40 -14 -64 M0 -8 Q0 -44 2 -70 M0 -8 Q8 -40 15 -62" stroke="#1B3A84" stroke-opacity=".3" stroke-width="1.4" fill="none"/></g><g transform="rotate(296)"><path d="M0 0 C-30 -8 -46 -52 -22 -74 C-10 -84 10 -84 22 -74 C46 -52 30 -8 0 0Z" fill="url(#lh4)" filter="url(#wcEdge)"/><path d="M0 -8 Q-6 -40 -14 -64 M0 -8 Q0 -44 2 -70 M0 -8 Q8 -40 15 -62" stroke="#1B3A84" stroke-opacity=".3" stroke-width="1.4" fill="none"/></g></g></g>
 <path d="M0 0 Q18 -18 30 -46" stroke="#D9B44A" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#wcs)"/>
 <g fill="#E8C250" filter="url(#wcs)"><circle cx="30" cy="-48" r="3.6"/><circle cx="24" cy="-50" r="2.6"/><circle cx="34" cy="-43" r="2.6"/></g></svg></div>
-  <div class="ftabs"><div class="ftin"><button class="wtape wt-vol" type="button" data-page="volcano" aria-controls="view-volcano"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-food" type="button" data-page="food" aria-controls="view-food"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-notes" type="button" id="foldTab" data-page="notes" aria-controls="view-notes"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-map" type="button" data-tool="map"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button></div></div>
+  <div class="ftabs"><div class="ftin"><button class="wtape wt-vol" type="button" data-page="volcano" aria-controls="view-volcano"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-food" type="button" data-page="food" aria-controls="view-food"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-notes" type="button" id="foldTab" data-page="notes" aria-controls="view-notes"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-photo" type="button" data-page="photos" aria-controls="view-photos"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button><button class="wtape wt-map" type="button" data-tool="map"><span class="wtb" aria-hidden="true"><i class="h hl"></i><i class="h hr"></i></span><span class="ft"></span></button></div></div>
   <section class="view" id="view-day"><div class="days" id="dayTabs" role="tablist"></div><div id="dayTop"></div><div class="mapbox" id="mapBox"><div class="mapwrap"><div id="dayMap"></div><svg class="compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#5a4632" stroke-width=".9" opacity=".85"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="19" stroke-dasharray="1.2 2.2"/><circle cx="32" cy="32" r="3"/><path d="M32 6 L36 28 L32 32 L28 28 Z" fill="#5a4632" fill-opacity=".55"/><path d="M32 58 L36 36 L32 32 L28 36 Z"/><path d="M6 32 L28 28 L32 32 L28 36 Z"/><path d="M58 32 L36 28 L32 32 L36 36 Z" fill="#5a4632" fill-opacity=".25"/><path d="M14 14 L29 29 M50 14 L35 29 M14 50 L29 35 M50 50 L35 35" stroke-width=".6"/></g><text x="32" y="5.2" text-anchor="middle" font-family="Caveat,cursive" font-size="8" fill="#5a4632">N</text></svg><div class="mapsearch"><input id="mapQ" type="search" autocomplete="off" enterkeyhint="search"><div class="sug" id="mapSug"></div></div><a class="gfab" id="gfab" target="_blank" rel="noopener"></a><div class="pickcard" id="pickCard" hidden></div></div><div class="mapbar" id="mapBar"></div></div><div id="dayBody"></div></section>
   <section class="view" id="view-volcano"><div id="volHead"></div><div class="mapbox"><div class="mapwrap"><div id="volMap"></div><a class="gfab" id="vgfab" target="_blank" rel="noopener"></a></div><div class="mapbar" id="volBar"></div></div><div id="volBody"></div></section>
   <section class="view" id="view-guide">
@@ -2086,11 +2087,15 @@ details.vfold .list{margin-top:0}
     <textarea id="notes"></textarea>
     <div class="saved" id="savedMsg"></div>
     </div>
-    <div class="npage np1"><div class="phead"><figure class="pw pw1"><img src="photos/notes/kilauea.jpg" width="800" height="533" loading="lazy" alt="" data-ia="cKil"></figure><figure class="pw pw2"><img src="photos/notes/lanikai.jpg" width="900" height="675" loading="lazy" alt="" data-ia="cLani"></figure><span class="pwc pwc1" data-i="cKil"></span><span class="pwc pwc2" data-i="cLani"></span></div><h2 class="title" data-i="np2T"></h2><p class="lead" data-i="np2L"></p><div class="snaps s2"><figure class="snap a" style="--r:-2.2deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lava-coast.jpg" width="800" height="600" loading="lazy" alt="" data-ia="cCoast"><figcaption data-i="cCoast"></figcaption></figure><figure class="snap b" style="--r:2.4deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/palm-road.jpg" width="600" height="900" loading="lazy" alt="" data-ia="cPalm"><figcaption data-i="cPalm"></figcaption></figure></div><p class="pcred"><span data-i="photoBy"></span><a href="https://unsplash.com/photos/iujjIfsPBqE" target="_blank" rel="noopener">James Lee</a>, <a href="https://unsplash.com/photos/sZ2Tq5ZjtC0" target="_blank" rel="noopener">DD Wido</a>, <a href="https://unsplash.com/photos/NysO5Rdn7Mc" target="_blank" rel="noopener">Marc Szeglat</a>, <a href="https://unsplash.com/photos/g3esK1uXCjM" target="_blank" rel="noopener">Guille Pozzi</a></p></div>
+    <div class="npage np1"><div class="chead"><h2 class="title" data-i="nb1T"></h2><p class="lead" data-i="nb1L"></p></div><textarea class="nta" data-nb="1"></textarea><div class="saved"></div></div>
+    <div class="npage np2"><div class="chead"><h2 class="title" data-i="nb2T"></h2><p class="lead" data-i="nb2L"></p></div><textarea class="nta" data-nb="2"></textarea><div class="saved"></div></div>
+    <div class="npage np3"><div class="chead"><h2 class="title" data-i="nb3T"></h2><p class="lead" data-i="nb3L"></p></div><textarea class="nta" data-nb="3"></textarea><div class="saved"></div></div>
+    <div class="npage np4"><div class="chead"><h2 class="title" data-i="nb4T"></h2><p class="lead" data-i="nb4L"></p></div><textarea class="nta" data-nb="4"></textarea><div class="saved"></div></div>
    </div>
-   <nav class="npnav"><button type="button" class="npb" data-npg="-1">‹</button><span class="npn" id="npn">1 / 2</span><button type="button" class="npb" data-npg="1">›</button></nav>
-   <button type="button" class="dogear" data-npg="1"><i aria-hidden="true"></i></button>
   </section>
+  <section class="view" id="view-photos"><div class="phead"><figure class="pw pw1"><img src="photos/notes/kilauea.jpg" width="800" height="533" loading="lazy" alt="" data-ia="cKil"></figure><figure class="pw pw2"><img src="photos/notes/lanikai.jpg" width="900" height="675" loading="lazy" alt="" data-ia="cLani"></figure><span class="pwc pwc1" data-i="cKil"></span><span class="pwc pwc2" data-i="cLani"></span></div><h2 class="title" data-i="np2T"></h2><p class="lead" data-i="np2L"></p><div class="snaps s2"><figure class="snap a" style="--r:-2.2deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/lava-coast.jpg" width="800" height="600" loading="lazy" alt="" data-ia="cCoast"><figcaption data-i="cCoast"></figcaption></figure><figure class="snap b" style="--r:2.4deg"><i class="tp" aria-hidden="true"></i><img src="photos/notes/palm-road.jpg" width="600" height="900" loading="lazy" alt="" data-ia="cPalm"><figcaption data-i="cPalm"></figcaption></figure></div><p class="pcred"><span data-i="photoBy"></span><a href="https://unsplash.com/photos/iujjIfsPBqE" target="_blank" rel="noopener">James Lee</a>, <a href="https://unsplash.com/photos/sZ2Tq5ZjtC0" target="_blank" rel="noopener">DD Wido</a>, <a href="https://unsplash.com/photos/NysO5Rdn7Mc" target="_blank" rel="noopener">Marc Szeglat</a>, <a href="https://unsplash.com/photos/g3esK1uXCjM" target="_blank" rel="noopener">Guille Pozzi</a></p></section>
+  <nav class="bpager" aria-label="pages"><button type="button" class="bpb" data-bk="-1"><span class="ar" aria-hidden="true">‹</span><span class="bl"></span></button><span class="bpn"></span><button type="button" class="bpb" data-bk="1"><span class="bl"></span><span class="ar" aria-hidden="true">›</span></button></nav>
+  <button type="button" class="dogear bdog" data-bk="1"><i aria-hidden="true"></i></button>
  </div>
  <aside class="page right" id="albumPage"><div class="ldeco" aria-hidden="true"><div class="psh"></div><i class="deckle"><i class="paper"></i></i></div>
   <div class="album-in" id="albumIn">
@@ -2171,7 +2176,7 @@ const UI={
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
   plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"点卡片看详情，按住右边 ⠿ 拖动换顺序",reorder:"恢复按时间排序",dragT:"拖动换顺序（也可以用上下方向键）",secRemind:"今日提醒",secRemindS:"出门前看一眼",secPlan:"今日行程",secPlanS:"一站一站走",planShow:n=>`${n} 站 · 点开看看`,planHide:"点一下收起",remShow:n=>`${n} 条 · 点开看看`,daysShow:"全部日期",daysHide:"收起日期",tagLead:"今日安排",tagWx:"天气",tagTip:"注意",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
-  notesT:"备忘录",tape_volcano:"火山",tape_food:"美食",tape_notes:"备忘录",tape_map:"地图",tapeBack:"↺ 回行程",tocT:"目录",tocDay:"行程",tocTop:"回到顶部",bmkL:"书签：打开目录",popVol:"立体火山：点一下再立起来一次",popFood:"立体美食：点一下再立起来一次",np2T:"照片",np2L:"大岛和欧胡岛的几张明信片。",fLive:"火山实况",fPark:"园区路线",fStops:n=>`${n} 站`,fEat:n=>`${n} 处`,popAgain:"▶ 再看一次立体书",popCapV:"基拉韦厄 · 火山醒啦",popCapF:"开饭啦！",popSkip:"轻点任意处跳过",np3T:"欧胡岛 · 海与椰林",np3L:"最后几天，慢慢晒太阳。",cKil:"Kīlauea 火山口",cTube:"熔岩管",cCoast:"熔岩海岸",cLani:"Lanikai · 双子岛",cLag:"泻湖游泳",cWave:"浪花与青山",cPalm:"椰林大道",photoBy:"照片来自 Unsplash：",npPrev:"上一页",npNext:"下一页",npPage:(a,b)=>`第 ${a} / ${b} 页`,reT:"按新顺序和车程重新估算的时间",reHint:"时间已按新顺序和车程重新估算",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
+  notesT:"备忘录",tape_volcano:"火山",tape_food:"美食",tape_notes:"备忘录",tape_map:"地图",tapeBack:"↺ 回行程",tocT:"目录",tocDay:"行程",tocTop:"回到顶部",bmkL:"书签：打开目录",popVol:"立体火山：点一下再立起来一次",popFood:"立体美食：点一下再立起来一次",np2T:"照片",tape_photos:"照片",nb1T:"行前清单",nb1L:"出发前要带的东西，一行一件。",nb1P:"护照、驾照、礁石友好防晒霜、薄外套、转换插头……",nb2T:"想吃的",nb2L:"路上看到想吃的就记下来。",nb2P:"Matsumoto 刨冰、Leonard's 马拉萨达……",nb3T:"大岛随记",nb3L:"火山、星空和咖啡园。",nb3P:"Mauna Kea 的星星、Kona 咖啡……",nb4T:"欧胡岛随记",nb4L:"海浪、日落和小镇。",nb4P:"北岸的浪、Waikīkī 的日落……",bkPrev:"上一页",bkNext:"下一页",bkDay:"行程",np2L:"大岛和欧胡岛的几张明信片。",fLive:"火山实况",fPark:"园区路线",fStops:n=>`${n} 站`,fEat:n=>`${n} 处`,popAgain:"▶ 再看一次立体书",popCapV:"基拉韦厄 · 火山醒啦",popCapF:"开饭啦！",popSkip:"轻点任意处跳过",np3T:"欧胡岛 · 海与椰林",np3L:"最后几天，慢慢晒太阳。",cKil:"Kīlauea 火山口",cTube:"熔岩管",cCoast:"熔岩海岸",cLani:"Lanikai · 双子岛",cLag:"泻湖游泳",cWave:"浪花与青山",cPalm:"椰林大道",photoBy:"照片来自 Unsplash：",npPrev:"上一页",npNext:"下一页",npPage:(a,b)=>`第 ${a} / ${b} 页`,reT:"按新顺序和车程重新估算的时间",reHint:"时间已按新顺序和车程重新估算",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
   weather:"夏威夷天气",akaka:"Akaka Falls 官网",dh:"Diamond Head 预约",ph2:"珍珠港预约",bus2:"TheBus 公交",wk:["周日","周一","周二","周三","周四","周五","周六"],
   rain:"降雨",wxLater:d=>`降雨预报 12/${d} 起可看`,wxUpd:t=>`天气更新于 ${t}`,wxErr:"天气暂时取不到",
@@ -2197,7 +2202,7 @@ const UI={
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
   plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Tap a card for details; hold ⠿ on the right to drag it",reorder:"Back to time order",dragT:"Drag to reorder (or use the arrow keys)",secRemind:"Heads-up",secRemindS:"read before you go",secPlan:"Itinerary",secPlanS:"stop by stop",planShow:n=>`${n} stops · tap to open`,planHide:"tap to fold away",remShow:n=>`${n} notes · tap to open`,daysShow:"All dates",daysHide:"Fold dates",tagLead:"Plan",tagWx:"Weather",tagTip:"Note",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
-  notesT:"Notes",tape_volcano:"Volcano",tape_food:"Food",tape_notes:"Notes",tape_map:"Map",tapeBack:"↺ Days",tocT:"Contents",tocDay:"Days",tocTop:"Back to top",bmkL:"Bookmark: open contents",popVol:"Pop-up volcano: tap to raise it again",popFood:"Pop-up food: tap to raise it again",np2T:"Photos",np2L:"A few postcards from both islands.",fLive:"Live status",fPark:"Park route",fStops:n=>`${n} stops`,fEat:n=>`${n} ${n===1?"stop":"stops"}`,popAgain:"▶ Replay the pop-up",popCapV:"Kīlauea wakes up",popCapF:"Time to eat!",popSkip:"Tap anywhere to skip",np3T:"Oʻahu · sea & palms",np3L:"The slow beach days at the end.",cKil:"Kīlauea caldera",cTube:"lava tube",cCoast:"lava coast",cLani:"Lanikai & the Mokuluas",cLag:"lagoon swim",cWave:"waves & green ridges",cPalm:"palm road",photoBy:"Photos on Unsplash: ",npPrev:"Previous page",npNext:"Next page",npPage:(a,b)=>`Page ${a} of ${b}`,reT:"Re-estimated for the new order and drive",reHint:"Times re-estimated for the new order",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
+  notesT:"Notes",tape_volcano:"Volcano",tape_food:"Food",tape_notes:"Notes",tape_map:"Map",tapeBack:"↺ Days",tocT:"Contents",tocDay:"Days",tocTop:"Back to top",bmkL:"Bookmark: open contents",popVol:"Pop-up volcano: tap to raise it again",popFood:"Pop-up food: tap to raise it again",np2T:"Photos",tape_photos:"Photos",nb1T:"Packing list",nb1L:"Things to bring, one per line.",nb1P:"Passport, licence, reef-safe sunscreen, a light jacket, plug adapter…",nb2T:"Food wishlist",nb2L:"Jot down anything you spot and want to try.",nb2P:"Matsumoto shave ice, Leonard's malasadas…",nb3T:"Big Island notes",nb3L:"Volcano, stars and coffee farms.",nb3P:"Stars on Mauna Kea, Kona coffee…",nb4T:"Oʻahu notes",nb4L:"Waves, sunsets and small towns.",nb4P:"North Shore waves, Waikīkī sunset…",bkPrev:"Previous page",bkNext:"Next page",bkDay:"Days",np2L:"A few postcards from both islands.",fLive:"Live status",fPark:"Park route",fStops:n=>`${n} stops`,fEat:n=>`${n} ${n===1?"stop":"stops"}`,popAgain:"▶ Replay the pop-up",popCapV:"Kīlauea wakes up",popCapF:"Time to eat!",popSkip:"Tap anywhere to skip",np3T:"Oʻahu · sea & palms",np3L:"The slow beach days at the end.",cKil:"Kīlauea caldera",cTube:"lava tube",cCoast:"lava coast",cLani:"Lanikai & the Mokuluas",cLag:"lagoon swim",cWave:"waves & green ridges",cPalm:"palm road",photoBy:"Photos on Unsplash: ",npPrev:"Previous page",npNext:"Next page",npPage:(a,b)=>`Page ${a} of ${b}`,reT:"Re-estimated for the new order and drive",reHint:"Times re-estimated for the new order",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
   weather:"Hawaii weather",akaka:"ʻAkaka Falls website",dh:"Diamond Head booking",ph2:"Pearl Harbor booking",bus2:"TheBus",wk:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
   rain:"Rain",wxLater:d=>`Rain forecast available from Dec ${d}`,wxUpd:t=>`Weather updated ${t}`,wxErr:"Weather unavailable right now",
@@ -2820,7 +2825,7 @@ function renderVolcano(){
   document.getElementById("volHead").innerHTML=`<div class="chead">
    <h2 class="title">${T("volT")}</h2><p class="lead">${esc(T("volL")(vd))}</p>
 </div>
-   <div class="links-row vlinks"><button type="button" class="popagain" data-popagain="volcano">${T("popAgain")}</button><a class="tlink" target="_blank" rel="noopener" href="https://www.usgs.gov/volcanoes/kilauea">${T("usgs")}</a><a class="tlink" target="_blank" rel="noopener" href="https://www.nps.gov/havo/index.htm">${T("nps")}</a><a class="tlink gold" href="#d${vd}">12/${vd}</a></div>`;
+   <div class="links-row vlinks"><a class="tlink" target="_blank" rel="noopener" href="https://www.usgs.gov/volcanoes/kilauea">${T("usgs")}</a><a class="tlink" target="_blank" rel="noopener" href="https://www.nps.gov/havo/index.htm">${T("nps")}</a><a class="tlink gold" href="#d${vd}">12/${vd}</a></div>`;
   const vl=volList();
   document.getElementById("volBody").innerHTML=`
    ${foldHTML("vol-live",false,T("fLive"),"",`${liveHTML("vol")}<div class="note-line">${esc(v&&v.active?T("volNow"):T("volNote")(vd))}</div>`)}
@@ -2847,8 +2852,7 @@ function renderFood(){
   const by=[];food.forEach(x=>{let g=by.find(y=>y.d===x.d);if(!g)by.push(g={d:x.d,items:[]});g.items.push(x)});
   const it=({d,s,isle})=>`<div class="it"><div class="top"><div><h3>${esc(L(s.n))}</h3><div class="eat">${ICON.fork}<span>${esc(L(s.eat))}</span></div><p>12/${d.d} ${esc(s.t)} · ${isleName(isle)}</p></div></div><div class="meta">${linksHTML(s,isle)}<a href="#${d.id}">12/${d.d}</a></div></div>`;
   document.getElementById("foodBody").innerHTML=`<div class="chead">
-   <h2 class="title">${T("foodT")}</h2><p class="lead">${T("foodL")}</p>
-   <div class="links-row"><button type="button" class="popagain" data-popagain="food">${T("popAgain")}</button></div></div>
+   <h2 class="title">${T("foodT")}</h2><p class="lead">${T("foodL")}</p></div>
    ${by.map((g,i)=>foldHTML("food-"+g.d.id,false,`12/${g.d.d} · ${esc(L(g.d.title))}`,T("fEat")(g.items.length),`<div class="list">${g.items.map(it).join("")}</div>`)).join("")}`;
 }
 function renderGuide(){
@@ -2880,7 +2884,7 @@ function renderStatic(){
   try{paintFold()}catch(e){}
   document.getElementById("heroSub").textContent=T("heroSub");
   document.getElementById("heroWhen").textContent=T("when");
-  document.getElementById("notes").placeholder=T("ph");
+  document.getElementById("notes").placeholder=T("ph");document.querySelectorAll(".nta").forEach(t=>t.placeholder=T("nb"+t.dataset.nb+"P"));if(window.bookPaint)bookPaint();
   document.getElementById("resetBtn").textContent=T("reset");
   document.getElementById("usefulLinks").innerHTML=[
     ["https://www.usgs.gov/volcanoes/kilauea",T("usgs")],["https://www.nps.gov/havo/index.htm",T("nps")],
@@ -2896,7 +2900,7 @@ const VIEWS=[["day","cal"],["volcano","vol"],["guide","guide"],["food","food"],[
 function parseHash(){
   const h=location.hash.slice(1);
   if(DAYS.some(d=>d.id===h)){curDay=h;return"day"}
-  if(["volcano","guide","food","notes"].includes(h))return h;
+  if(["volcano","guide","food","notes","photos"].includes(h))return h;
   curDay=tripDay()||curDay;return"day";
 }
 function render(){
@@ -3282,6 +3286,9 @@ window.addEventListener("hashchange",()=>{formAt=null;pendingAfter=null;if(LF&&P
 const ta=document.getElementById("notes"),msg=document.getElementById("savedMsg");
 ta.value=state.notes||"";let tmr;
 ta.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{state.notes=ta.value;msg.textContent=save()?T("saved"):T("saveFail")},400)});
+if(!state.nb||typeof state.nb!=="object")state.nb={};
+document.querySelectorAll(".nta").forEach(t=>{const k=t.dataset.nb,m=t.nextElementSibling;t.value=state.nb[k]||"";let tm;
+  t.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{state.nb[k]=t.value;m.textContent=save()?T("saved"):T("saveFail")},400)})});
 const rb=document.getElementById("resetBtn");let armed=false;
 rb.addEventListener("click",()=>{
   if(!armed){armed=true;rb.textContent=T("resetConfirm");setTimeout(()=>{armed=false;rb.textContent=T("reset")},3000);return}
@@ -3343,7 +3350,7 @@ let folded=true,flipBack="#";
 const pageL=document.querySelector(".page.left");
 const onNotes=()=>location.hash==="#notes";
 /* volcano, food and notes are pages you turn to with the tapes; the itinerary is underneath */
-const PAGES=["volcano","food","notes"];
+const PAGES=["volcano","food","notes","photos"];
 const onPage=()=>{const h=location.hash.slice(1);return PAGES.includes(h)?h:null};
 const dayHash=()=>flipBack&&/^#d\d+$/.test(flipBack)?flipBack:"#"+curDay;
 function openPage(p){
@@ -3369,7 +3376,7 @@ function paintFold(){
    The pressed flowers open one after another whenever the spread changes. */
 const ART_BIG=DAYS.filter(d=>d.isle!=="oahu").map(d=>d.id);
 function artNow(){
-  const p=onPage();if(p==="volcano")return"mari";if(p==="food")return"rose";if(p==="notes")return window.NOTES_PG?"plum":"lav";
+  const p=onPage();if(p==="volcano")return"mari";if(p==="food")return"rose";if(p==="photos")return"plum";if(p==="notes")return["lav","daisy","rose","mari","leaf"][window.NOTES_PG||0]||"lav";
   const h=location.hash.slice(1),d=DAYS.find(x=>x.id===(DAYS.some(y=>y.id===h)?h:curDay));
   if(!d)return"sea";if(d.isle==="oahu")return"leaf";return ART_BIG.indexOf(d.id)%2?"daisy":"sea"}
 let ART=null,BLT=[];
@@ -3443,65 +3450,62 @@ document.addEventListener("click",e=>{
 },true);
 window.addEventListener("hashchange",paintFold);
 
-/* notes: two pages (notes, photos) */
+/* notes: five pages (notes, packing list, food wishlist, Big Island, Oʻahu), each on its own background */
 (()=>{
-  const box=document.getElementById("npages"),view=document.getElementById("view-notes"),N=2;let pg=0;
-  const paint=()=>{box.dataset.pg=pg;view.dataset.pg=pg;window.NOTES_PG=pg;if(window.applyArt&&onPage()==="notes")applyArt();
-    const n=document.getElementById("npn");n.textContent=`${pg+1} / ${N}`;n.setAttribute("aria-label",T("npPage")(pg+1,N));
-    view.querySelectorAll("[data-npg]").forEach(b=>{const d=+b.dataset.npg;b.disabled=pg+d<0||pg+d>=N;b.setAttribute("aria-label",T(d<0?"npPrev":"npNext"))})};
-  const go=to=>{if(to<0||to>=N||to===pg||TURNING)return;turnPage(to>pg?1:-1,()=>{pg=to;paint()})};
-  window.notesPaint=on=>{if(!on&&pg){pg=0}paint()};
-  view.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-npg]");if(b&&!b.disabled)go(pg+ +b.dataset.npg)});
-  let sx=null,sy=0;
-  view.addEventListener("pointerdown",e=>{if(e.target.closest("textarea,a,button,.bmrope"))return;sx=e.clientX;sy=e.clientY});
-  view.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
-    if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.7)go(pg+(dx<0?1:-1))});
-  view.addEventListener("pointercancel",()=>{sx=null});
+  const box=document.getElementById("npages"),view=document.getElementById("view-notes"),N=5;let pg=0;
+  const paint=()=>{box.dataset.pg=pg;view.dataset.pg=pg;window.NOTES_PG=pg;if(window.applyArt&&onPage()==="notes")applyArt();if(window.bookPaint)bookPaint()};
+  window.NOTES_N=N;
+  window.setNotesPg=n=>{pg=Math.max(0,Math.min(N-1,n));paint()};
+  window.notesPaint=on=>{if(!on&&pg)pg=0;paint()};
   paint();
 })();
-/* 3-D paper pop-ups, full screen: after the page turn the layers stand up one after another,
-   hold for a few seconds, fold flat again and the overlay fades away. Tap anywhere to skip. */
+/* turn the pages right on the page: ‹ › at the foot of every page, the folded corner, or a sideways swipe.
+   The book runs: the day you're on → volcano → food → the five notes pages → photos */
 (()=>{
-  const fx=document.getElementById("popfx");if(!fx)return;
-  const cap=fx.querySelector(".pfx-cap");
-  const rm=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let T3=[],on=false;
-  const clear=()=>{T3.forEach(clearTimeout);T3=[]};
-  const pbOf=p=>fx.querySelector(`.popbook[data-scene="${p}"]`);
-  function end(fast){if(!on)return;clear();const pb=pbOf(fx.dataset.scene);if(pb){pb.classList.remove("settled");pb.classList.add("closed")}
-    T3.push(setTimeout(()=>fx.classList.remove("on"),fast?40:420));
-    T3.push(setTimeout(()=>{fx.hidden=true;on=false;refitMaps()},fast?500:920))}
-  function play(p,delay){if(rm())return;clear();
-    T3.push(setTimeout(()=>{const pb=pbOf(p);if(!pb)return;fx.dataset.scene=p;cap.textContent=T(p==="volcano"?"popCapV":"popCapF");
-      pb.classList.remove("settled");pb.classList.add("snap","closed");fx.hidden=false;on=true;void fx.offsetWidth;pb.classList.remove("snap");fx.classList.add("on");
-      T3.push(setTimeout(()=>pb.classList.remove("closed"),320));
-      /* if the tab was hidden and transitions stalled, settle on the standing state */
-      T3.push(setTimeout(()=>pb.classList.add("settled"),320+1500));
-      T3.push(setTimeout(()=>end(false),3700))},delay))}
-  window.playPop=play;
-  fx.addEventListener("click",()=>end(true));
-  document.addEventListener("keydown",e=>{if(on&&(e.key==="Escape"||e.key==="Enter"||e.key===" ")){e.preventDefault();end(true)}});
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-popagain]");if(b){e.preventDefault();play(b.dataset.popagain,0)}});
-  let last=onPage();
-  window.addEventListener("hashchange",()=>{const p=onPage();if(p!==last){if(p==="volcano"||p==="food")play(p,TURNING?760:60);else end(true)}last=p});
-  if(last==="volcano"||last==="food")play(last,450);
+  const nav=document.querySelector(".bpager"),dog=document.querySelector(".bdog");if(!nav)return;
+  const keys=()=>["day","volcano","food",...Array.from({length:window.NOTES_N||1},(_,i)=>"notes:"+i),"photos"];
+  const cur=()=>{const p=onPage();return !p?"day":p==="notes"?"notes:"+(window.NOTES_PG||0):p};
+  const label=k=>{if(k==="day")return T("bkDay");const [p,i]=k.split(":");if(p==="notes")return +i?T("nb"+i+"T"):T("tape_notes");return T("tape_"+p)};
+  function go(d){
+    if(TURNING)return;const ks=keys(),a=ks.indexOf(cur()),b=a+d;if(a<0||b<0||b>=ks.length)return;
+    const [p,i]=ks[b].split(":"),c=onPage();
+    if(p==="day"){turnPage(-1,()=>{location.hash=dayHash()});return}
+    if(p==="notes"&&c==="notes"){turnPage(d,()=>setNotesPg(+i));return}
+    turnPage(d,()=>{if(p==="notes")setNotesPg(+i);if(!c)flipBack=location.hash||"#"+curDay;location.hash="#"+p});
+  }
+  window.bookGo=go;
+  window.bookPaint=()=>{const ks=keys(),a=ks.indexOf(cur());
+    nav.querySelectorAll(".bpb").forEach(b=>{const d=+b.dataset.bk,k=ks[a+d];b.disabled=!k;b.querySelector(".bl").textContent=k?label(k):"";
+      b.setAttribute("aria-label",T(d<0?"bkPrev":"bkNext")+(k?": "+label(k):""))});
+    nav.querySelector(".bpn").textContent=`${a+1} / ${ks.length}`;
+    if(dog){dog.disabled=a>=ks.length-1;dog.setAttribute("aria-label",T("bkNext"))}};
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||b.disabled)return;e.preventDefault();go(+b.dataset.bk)});
+  let sx=null,sy=0,st=0;
+  pageL.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button)return;
+    if(e.target.closest("textarea,input,select,a,button,summary,.mapbox,.days,[data-fl],.leaflet-container"))return;sx=e.clientX;sy=e.clientY;st=performance.now()});
+  pageL.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+    if(performance.now()-st<800&&Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.6)go(dx<0?1:-1)});
+  pageL.addEventListener("pointercancel",()=>{sx=null});
+  window.addEventListener("hashchange",()=>bookPaint());
+  bookPaint();
 })();
 
-/* bookmark: a real cord (a verlet rope pinned at the top of the spine) ending in a silk tassel.
+/* bookmark: a hand-dyed silk chiffon ribbon (a verlet rope pinned at the top of the spine, drawn as a
+   twisting, frayed band) ending in a silk tassel.
    Drag the tassel anywhere and let go: it swings back and settles; the fringe lags behind on springs.
    A tap (not a drag) opens the contents next to it. A little breeze and scrolling keep it alive. */
 (()=>{
   const inn=document.querySelector(".bmk-in"),p=document.querySelector(".bmk-p"),toc=document.getElementById("bmkToc");if(!inn||!p)return;
-  const paths=[...inn.querySelectorAll(".bmk-rope path")],frs=[...p.querySelectorAll(".fr")];
+  const rsvg=inn.querySelector(".bmk-rope"),rb=k=>rsvg.querySelector(".rb"+k),dye=rsvg.querySelector("#rbDye"),frs=[...p.querySelectorAll(".fr")];
   const still=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const N=16,L=16.5,AX=19,AY=-14,G=1500,DT=1/60,R=(N-1)*L*.985;
+  const N=16,L=16.5,AX=19,AY=-14,G=1150,DT=1/60,R=(N-1)*L*.985,HW=6.6;let ph=0;
   const P=[];for(let i=0;i<N;i++)P.push({x:AX,y:AY+i*L,px:AX,py:AY+i*L});
   const IM=i=>i===0?0:i===N-1?.45:1; /* inverse masses: the tassel is the heavy end */
   const FR=frs.map((g,i)=>({g,a:0,v:0,k:[95,70,50][i%3],c:[8,6.5,5][i%3]}));
   let drag=null,raf=0,quiet=0,last=0,wind=0,th=0,thp=0;
   function step(){
     for(let i=1;i<N;i++){const q=P[i];if(drag&&i===N-1)continue;
-      const vx=(q.x-q.px)*.991,vy=(q.y-q.py)*.991;q.px=q.x;q.py=q.y;q.x+=vx+wind*(i/N)*DT*DT;q.y+=vy+G*DT*DT}
+      const vx=(q.x-q.px)*.986,vy=(q.y-q.py)*.986;q.px=q.x;q.py=q.y;q.x+=vx+wind*(i/N)*DT*DT;q.y+=vy+G*DT*DT}
     if(drag){const q=P[N-1];q.px=q.x;q.py=q.y;q.x=drag.tx;q.y=drag.ty}
     for(let k=0;k<18;k++)for(let i=0;i<N-1;i++){const a=P[i],b=P[i+1],wa=IM(i),wb=drag&&i+1===N-1?0:IM(i+1),sw=wa+wb;if(!sw)continue;
       const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-6,f=(d-L)/d/sw;a.x+=dx*f*wa;a.y+=dy*f*wa;b.x-=dx*f*wb;b.y-=dy*f*wb}
@@ -3510,11 +3514,25 @@ window.addEventListener("hashchange",paintFold);
     FR.forEach(f=>{f.a-=dth*.8;f.v+=(-f.k*f.a-f.c*f.v)*DT;f.a=Math.max(-38,Math.min(38,f.a+f.v*DT))});
   }
   const r1=v=>v.toFixed(1);
+  /* a smooth centre line through the rope points (Catmull-Rom), then a band around it that twists:
+     where the twist turns edge-on the ribbon narrows and the sheen flips side */
+  function centre(){const S=[];
+    for(let i=0;i<N-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(N-1,i+2)];
+      for(let k=0;k<3;k++){const t=k/3,t2=t*t,t3=t2*t,f=(A,B,C,D)=>.5*(2*B+(C-A)*t+(2*A-5*B+4*C-D)*t2+(3*B-A-3*C+D)*t3);
+        S.push([f(a.x,b.x,c.x,d.x),f(a.y,b.y,c.y,d.y)])}}
+    S.push([P[N-1].x,P[N-1].y]);return S}
+  const pl=a=>a.map((q,i)=>(i?"L":"M")+r1(q[0])+" "+r1(q[1])).join("");
   function draw(){
-    let d=`M${r1(P[0].x)} ${r1(P[0].y)}`;
-    for(let i=1;i<N-1;i++)d+=`Q${r1(P[i].x)} ${r1(P[i].y)} ${r1((P[i].x+P[i+1].x)/2)} ${r1((P[i].y+P[i+1].y)/2)}`;
-    d+=`L${r1(P[N-1].x)} ${r1(P[N-1].y)}`;
-    paths.forEach(e=>e.setAttribute("d",d));
+    const S=centre(),n=S.length,Lp=[],Rp=[],Sh=[];let sp=0;
+    for(let j=0;j<n;j++){const a=S[Math.max(0,j-1)],b=S[Math.min(n-1,j+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+      const tw=Math.cos(j*.16+ph),w=HW*(.34+.66*Math.abs(tw))*(j<2?.8:1),sw=w*.55*(tw>0?1:-1);
+      Lp.push([S[j][0]-ty*w,S[j][1]+tx*w]);Rp.push([S[j][0]+ty*w,S[j][1]-tx*w]);Sh.push([S[j][0]-ty*sw,S[j][1]+tx*sw])}
+    P.forEach(q=>sp+=Math.abs(q.x-q.px)+Math.abs(q.y-q.py));ph+=.012+Math.min(.12,sp*.004);
+    rb(0).setAttribute("d",pl(Lp)+pl([...Rp].reverse()).replace("M","L")+"Z");
+    rb(1).setAttribute("d",pl(Sh)+pl([...S].reverse()).replace("M","L")+"Z");
+    rb("E").setAttribute("d",pl(Lp)+pl(Rp));
+    rb("T").setAttribute("d",pl(Lp.map((q,j)=>[q[0]*.92+S[j][0]*.08,q[1]*.92+S[j][1]*.08]))+pl(Rp.map((q,j)=>[q[0]*.92+S[j][0]*.08,q[1]*.92+S[j][1]*.08])));
+    dye.setAttribute("x1",r1(P[0].x));dye.setAttribute("y1",r1(P[0].y));dye.setAttribute("x2",r1(P[N-1].x));dye.setAttribute("y2",r1(P[N-1].y));
     const b=P[N-1];p.style.transform=`translate(${r1(b.x-20)}px,${r1(b.y-3)}px) rotate(${r1(th)}deg)`;
     FR.forEach(f=>f.g.setAttribute("transform",`rotate(${r1(f.a)} 0 25)`));
   }
@@ -3527,7 +3545,7 @@ window.addEventListener("hashchange",paintFold);
   const kick=(s)=>{const b=P[N-1];b.px-=(s||(Math.random()<.5?-1:1))*8;wake()};
   draw();
   /* breeze */
-  (function gust(){setTimeout(()=>{if(!still()&&!document.hidden&&!drag){wind=(Math.random()<.5?-1:1)*(160+Math.random()*200);wake();setTimeout(()=>{wind=0},650+Math.random()*500)}gust()},5200+Math.random()*4800)})();
+  (function gust(){setTimeout(()=>{if(!still()&&!document.hidden&&!drag){wind=(Math.random()<.5?-1:1)*(240+Math.random()*320);wake();setTimeout(()=>{wind=0},650+Math.random()*500)}gust()},5200+Math.random()*4800)})();
   /* scrolling gives it a nudge */
   let sy=window.scrollY;
   window.addEventListener("scroll",()=>{const d=window.scrollY-sy;sy=window.scrollY;if(still()||drag||!d)return;

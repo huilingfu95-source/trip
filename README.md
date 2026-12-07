@@ -2,7 +2,7 @@
 
 ## 版式
 
-手机竖屏手账：整本最宽 430px，电脑上居中显示。照片页展开后接在行程下面，不再左右两栏。纸边是 SVG 滤镜（feTurbulence + feDisplacementMap）撕出来的，在 `<body>` 开头：`tearPaper`/`tearKraft` 撕出大轮廓，`paper-fuzz` 打出棉浆纤维毛边，`tape-fuzz-x`/`tape-fuzz-y` 撕胶带两端。
+手机竖屏手账：整本最宽 430px，电脑上居中显示。照片页展开后接在行程下面，不再左右两栏。纸边是用 SVG 滤镜（`tearPaper`/`tearKraft` 撕出轮廓，`paper-fuzz` 打出棉浆纤维毛边）预先渲染成的 `photos/edges/*.webp`，再用 `border-image` 贴上去；不在页面里实时跑滤镜，因为 iPhone/Safari 跑不动整页高的滤镜层，会白屏。胶带两端仍是实时的 `tape-fuzz-x`/`tape-fuzz-y`（元素小，没问题）。电脑宽屏（≥1024px）撕开胶带后照片页在右边，成左右两页。
 
 ## 照片
 

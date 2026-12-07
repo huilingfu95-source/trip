@@ -1373,6 +1373,67 @@ nav.tabs a.ix[aria-current="page"]{color:#3E5468;background:rgba(120,140,160,.2)
 .note-line{padding:12px 4px!important;border-bottom:1px dashed rgba(107,91,75,.35)!important}
 .it,.it.skip{margin:0!important;padding:14px 2px!important;border-bottom:1px dashed rgba(107,91,75,.4)!important}
 #notes{background-color:transparent!important;box-shadow:none!important;border:0!important}
+
+/* =====================================================================
+   ITERATION 18 — tidy day page, tear tape turns to the notes
+   ===================================================================== */
+/* no photo album any more */
+.page.right,#albumPage{display:none!important}
+.book .spread,.book:not(.folded) .spread{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important}
+
+/* the tape tears while the notes page is open */
+.foldtab.torn .hr{transform:translate(52px,40px) rotate(28deg);opacity:0}
+.foldtab.torn .hl{transform:rotate(-1.5deg) translateY(1px)}
+.foldtab.torn .ar{transform:rotate(180deg)}
+
+/* sticky date strip keeps a paper-coloured backing so text scrolls under it cleanly */
+.days{background:linear-gradient(180deg,#e7e2d7 0,#e7e2d7 82%,rgba(231,226,215,0) 100%)!important;margin-left:-6px!important;margin-right:-6px!important;padding-left:6px!important;padding-right:6px!important}
+
+/* page turn */
+.page.left.flip-out{transform-origin:0 50%;animation:pgOut .38s cubic-bezier(.55,.05,.7,.4) forwards}
+.page.left.flip-in{transform-origin:0 50%;animation:pgIn .46s cubic-bezier(.2,.6,.3,1)}
+@keyframes pgOut{to{transform:perspective(1400px) rotateY(-88deg);filter:brightness(.8)}}
+@keyframes pgIn{from{transform:perspective(1400px) rotateY(70deg);filter:brightness(.85)}}
+
+/* 1. full-day route right under the map */
+#dayBody .routes-wrap{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px}
+#dayBody .routes-wrap:empty{display:none}
+#dayBody .routes-wrap .routes{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;padding:8px 12px;border:1px dashed #6b5b4b;border-radius:2px;transform:rotate(-.3deg);max-width:none}
+#dayBody .routes-wrap .routes a.btn[href*="maps/dir"]{justify-content:flex-start!important;padding:2px 0!important;font-weight:600;color:#22384c}
+#dayBody .routes-wrap .hint{margin:0 4px;text-align:left;font-size:.7rem;max-width:none}
+
+/* 2. section titles */
+#dayBody .dsec{display:block;margin-top:26px}
+#dayBody .sech{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:6px;
+  font:600 1.45rem/1.15 var(--hw);color:#22384c;letter-spacing:.04em;
+  border-bottom:2px solid rgba(34,56,76,.75);box-shadow:0 3px 0 -1px rgba(255,255,255,0),0 4px 0 0 rgba(34,56,76,.35)}
+#dayBody .sech small{font:400 .72rem/1 var(--hw);color:#7d8a95;letter-spacing:.08em}
+/* the photographed blue tape separates the two sections */
+#dayBody .dsec-plan{position:relative;margin-top:64px}
+#dayBody .dsec-plan::before{content:"";position:absolute;left:-6%;right:-6%;top:-54px;height:40px;
+  background:url(photos/art/tape.webp) center/100% 100% no-repeat;transform:rotate(-.5deg);pointer-events:none}
+
+/* 3. reminders: one block per kind, each with its own colour */
+#dayBody .rm,#dayBody .road,#dayBody .live{position:relative;margin:0 0 12px!important;padding:10px 12px 10px 14px!important;
+  border:0!important;border-left:3px solid var(--rc,#6b5b4b)!important;border-radius:0 3px 3px 0!important;background:var(--rb,rgba(107,91,75,.07))!important;box-shadow:none!important}
+#dayBody .rtag,#dayBody .road .hd{display:table;margin:0 0 4px;padding:1px 8px;border-radius:2px;font:600 .7rem/1.5 var(--hw);letter-spacing:.08em;
+  color:#fff;background:var(--rc,#6b5b4b)}
+#dayBody .rm>p{margin:0}
+#dayBody .rm-lead{--rc:#7a5c3e;--rb:rgba(122,92,62,.07)}
+#dayBody .rm-wx{--rc:#3f6f95;--rb:rgba(63,111,149,.08)}
+#dayBody .rm-wx .wx{margin:0!important;text-align:left!important;justify-content:flex-start!important}
+#dayBody .rm-wx .wx::after{display:none!important}
+#dayBody .rm-tip{--rc:#b07a1f;--rb:rgba(214,160,60,.12)}
+#dayBody .road{--rc:#3e7b5a;--rb:rgba(62,123,90,.08)}
+#dayBody .road:has(.hd:is(:first-child)) .hd{white-space:normal}
+#dayBody .live{--rc:#b5532f;--rb:rgba(181,83,47,.08)}
+#dayBody .road p{margin:2px 0 6px}
+
+/* 4. the whole itinerary in a framed box */
+#dayBody .planbox{position:relative;padding:8px 10px 12px;border:1.5px solid rgba(34,56,76,.6);outline:1px solid rgba(34,56,76,.35);outline-offset:3px;border-radius:2px;background:rgba(255,255,255,.16)}
+#dayBody .planbox .stackbar{margin:2px 0 6px!important}
+#dayBody .planbox ol.tl{margin-top:4px}
+#dayBody .planbox .addday{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1596,11 +1657,11 @@ const UI={
  zh:{when:"2026 年 12 月 18 日 — 25 日",heroSub:"大岛自驾五日 · 欧胡岛无车过圣诞",route:"全天路线",stops:n=>`${n} 站`,nav:"导航",map:"地图",bus:"公交",uber:"Uber",opt:"可选",free:"免费",
   hint:"点圆圈选择要去的地方，全天路线只包含选中的点。",noCar:"欧胡岛没有车：每站点「公交」看实时班次，远的点「Uber」。公交 $3/人。",
   big:"大岛",oahu:"欧胡岛",both:"大岛 → 欧胡岛",part:n=>`第 ${n} 段`,dayN:n=>`第 ${n} 天`,
-  tabs:["行程","火山","攻略","美食","备忘"],guideT:"旅行攻略",guideL:"可以加进某一天的备选、这次先不去的地方，以及常用链接。",tool_sticker:"贴纸",foldClose:"贴回胶带",foldOpen:"撕开胶带 · 看照片",tool_text:"文本",tool_map:"地图",photosBy:"照片",toGo:n=>`还有 ${n} 天出发`,inTrip:n=>`旅行第 ${n} 天`,after:"A hui hou",
+  tabs:["行程","火山","攻略","美食","备忘"],guideT:"旅行攻略",guideL:"可以加进某一天的备选、这次先不去的地方，以及常用链接。",tool_sticker:"贴纸",foldClose:"贴回胶带 · 回行程",foldOpen:"撕开胶带 · 翻到备忘录",tool_text:"文本",tool_map:"地图",photosBy:"照片",toGo:n=>`还有 ${n} 天出发`,inTrip:n=>`旅行第 ${n} 天`,after:"A hui hou",
   volT:"火山国家公园",volL:d=>`火山日：12/${d}。$30/车，7 天内可重复进入，园内停车免费。`,volNote:d=>`这里选中的点会加进 12/${d} 的全天路线。前四站合计约 2 小时。`,volNow:"火山正在喷发：喷发观景台已排到最前面。",
   usgs:"USGS 喷发状态",nps:"国家公园官网",foodT:"美食",foodL:"行程里所有吃的；想加的地方在「攻略」里。",ideaT:"备选，可以加进某一天",skipT:"这次先不去",
   addTo:"加入行程",addedTo:d=>`已加入 12/${d}`,remove:"移除",addedBadge:"我加的",cancel:"取消",only:d=>`只在 12/${d}`,
-  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
+  plus:"＋ 在这之后加一站",addMine:"＋ 添加我的行程",fTime:"时间",fName:"名称",fPlace:"地点（可选，用来导航）",fNote:"备注",save:"保存",edit:"编辑",del:"🗑 删除",stackHint:"按时间从上往下，点卡片看详情",secRemind:"今日提醒",secRemindS:"出门前看一眼",secPlan:"今日行程",secPlanS:"一站一站走",tagLead:"今日安排",tagWx:"天气",tagTip:"注意",drive:v=>`🚗 从${v.from==="hotel"?"酒店":v.from==="airport"?"机场":"上一站"}开车，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,driveBack:v=>`🏨 开回酒店，预计 ${fmtDur(v.min)} · ${Math.round(v.km)} 公里`,fromPrev:" · 从上一站，预计",roadT:"沿路封路（夏威夷交通局 HDOT）",roadLoading:"正在查封路…",roadErr:"封路信息暂时取不到。",roadNone:"这天沿路暂时没有公布的封路。HDOT 每周五公布下一周的计划施工，越临近越准。",roadFull:"沿路有整段封路：开车请直接用 Google 地图导航，它会按实时路况自动绕开。",roadPart:"沿路有部分车道封闭，路还能走，可能会慢一点；用 Google 地图导航会按实时路况选路。",roadUpd:t=>`${t} 更新，每 30 分钟刷新`,hdot:"HDOT 封路地图",hwy:"公路",lanes:n=>`封 ${n} 条车道`,closType:{Static:"固定封道",Roving:"移动施工",Alternating:"单车道交替通行",Detour:"封路绕行",Contraflow:"借对向车道"},closWhy:{Construction:"施工",Maintenance:"养护",Utility:"管线",Event:"活动",Emergency:"紧急"},expandAll:"全部展开",collapseAll:"全部收起",goneT:n=>`已删除 ${n} 站，点一下恢复：`,needName:"写一个名称",
   phName:"例如：Kona 咖啡",phPlace:"例如：Greenwell Farms",
   notesT:"备忘录",notesL:"自动保存在这台手机的浏览器里。",ph:"租车确认号、欧胡岛酒店、航班时间……",saved:"已保存",saveFail:"这个浏览器不能保存，请另外备份",
   linksT:"常用链接",fine:"选择、自己加的行程和备忘录只保存在当前浏览器。地图链接按地点名称生成，以现场标识为准。",reset:"恢复默认选择",resetConfirm:"再点一次确认",resetDone:"已恢复",
@@ -1622,11 +1683,11 @@ const UI={
  en:{when:"December 18 — 25, 2026",heroSub:"Five days driving the Big Island · a car-free Christmas on Oʻahu",route:"Full-day route",stops:n=>`${n} stops`,nav:"Directions",map:"Map",bus:"Transit",uber:"Uber",opt:"Optional",free:"Free",
   hint:"Tap a circle to choose where to go. The route only includes selected stops.",noCar:"No car on Oʻahu: tap Transit for live bus times, Uber for longer hops. The bus is $3 per person.",
   big:"Big Island",oahu:"Oʻahu",both:"Big Island → Oʻahu",part:n=>`part ${n}`,dayN:n=>`Day ${n}`,
-  tabs:["Days","Volcano","Guide","Food","Notes"],guideT:"Trip guide",guideL:"Ideas you can add to a day, places we are skipping, and useful links.",tool_sticker:"Stickers",foldClose:"Tape it back",foldOpen:"Tear the tape · photos",tool_text:"Text",tool_map:"Map",photosBy:"Photos",toGo:n=>`${n} days to go`,inTrip:n=>`Day ${n} of the trip`,after:"A hui hou",
+  tabs:["Days","Volcano","Guide","Food","Notes"],guideT:"Trip guide",guideL:"Ideas you can add to a day, places we are skipping, and useful links.",tool_sticker:"Stickers",foldClose:"Tape it back · days",foldOpen:"Tear the tape · notes",tool_text:"Text",tool_map:"Map",photosBy:"Photos",toGo:n=>`${n} days to go`,inTrip:n=>`Day ${n} of the trip`,after:"A hui hou",
   volT:"Volcanoes National Park",volL:d=>`Volcano day: Dec ${d}. $30 per car, valid 7 days, parking inside is free.`,volNote:d=>`Selected stops here are added to the Dec ${d} route. The first four take about 2 hours.`,volNow:"Kīlauea is erupting: the eruption viewpoints are now first.",
   usgs:"USGS eruption status",nps:"Park website",foodT:"Food",foodL:"Every food stop on the trip; ideas to add are under Guide.",ideaT:"Ideas you can add to a day",skipT:"Skipping this trip",
   addTo:"Add to a day",addedTo:d=>`Added to Dec ${d}`,remove:"Remove",addedBadge:"Mine",cancel:"Cancel",only:d=>`Dec ${d} only`,
-  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
+  plus:"+ Add a stop after this",addMine:"+ Add my own stop",fTime:"Time",fName:"Name",fPlace:"Place (optional, for directions)",fNote:"Note",save:"Save",edit:"Edit",del:"🗑 Delete",stackHint:"Top to bottom in time order; tap a card for details",secRemind:"Heads-up",secRemindS:"read before you go",secPlan:"Itinerary",secPlanS:"stop by stop",tagLead:"Plan",tagWx:"Weather",tagTip:"Note",drive:v=>`🚗 ~${fmtDur(v.min)} drive from ${v.from==="hotel"?"the hotel":v.from==="airport"?"the airport":"the previous stop"} · ${Math.round(v.km*0.621)} mi`,driveBack:v=>`🏨 ~${fmtDur(v.min)} drive back to the hotel · ${Math.round(v.km*0.621)} mi`,fromPrev:" · from the previous stop, estimate",roadT:"Road closures on the way (HDOT)",roadLoading:"Checking road closures…",roadErr:"Couldn’t load road closures right now.",roadNone:"No closures posted along today’s route yet. HDOT posts the next week’s planned work every Friday.",roadFull:"A full closure is on the route: drive with Google Maps navigation, which reroutes around it live.",roadPart:"Some lanes are closed along the route; roads stay open but may be slow. Google Maps navigation picks the route with live traffic.",roadUpd:t=>`Updated ${t}, refreshes every 30 min`,hdot:"HDOT closure map",hwy:"Hwy",lanes:n=>`${n} lane${n>1?"s":""} closed`,closType:{Static:"Lane closed",Roving:"Moving work crew",Alternating:"One lane, alternating",Detour:"Road closed, detour",Contraflow:"Contraflow"},closWhy:{},expandAll:"Expand all",collapseAll:"Collapse all",goneT:n=>`${n} deleted; tap to bring back:`,needName:"Give it a name",
   phName:"e.g. Kona coffee",phPlace:"e.g. Greenwell Farms",
   notesT:"Notes",notesL:"Saved automatically in this phone’s browser.",ph:"Rental confirmation, Oʻahu hotel, flight times…",saved:"Saved",saveFail:"This browser can’t save notes; keep a copy elsewhere",
   linksT:"Useful links",fine:"Selections, your own stops and notes stay in this browser only. Map links are built from place names; follow on-site signs.",reset:"Restore default selection",resetConfirm:"Tap again to confirm",resetDone:"Restored",
@@ -2191,19 +2252,22 @@ function renderDay(){
   const hasOahu=items.some(x=>x.isle==="oahu");
   document.getElementById("dayTop").innerHTML=`<div class="day-head top"><div class="eyebrow">${isleName(d.isle)} · ${T("dayN")(d.d-17)}</div><h2>${esc(L(d.title))}</h2></div>`;
   document.getElementById("dayBody").innerHTML=`
-   <div class="day-head rest"><p>${esc(L(lead))}</p>
-    ${wxHTML(d)}
-    ${btns?`<div class="routes">${btns}</div><div class="hint">${T("hint")}</div>`:""}
+   <div class="routes-wrap">${btns?`<div class="routes">${btns}</div><div class="hint">${T("hint")}</div>`:""}
     ${hasOahu?`<div class="hint">${T("noCar")}</div>`:""}</div>
-   ${d.movedFrom?`<div class="note-line">${esc(T("movedTip")(d.movedFrom))}</div>`:""}
+   <section class="dsec dsec-remind"><h3 class="sech">${T("secRemind")}<small>${T("secRemindS")}</small></h3>
+   <div class="rm rm-lead"><span class="rtag">${T("tagLead")}</span><p>${esc(L(lead))}</p></div>
+   <div class="rm rm-wx"><span class="rtag">${T("tagWx")}</span>${wxHTML(d)}</div>
+   ${d.movedFrom?`<div class="rm rm-tip note-line"><span class="rtag">${T("tagTip")}</span>${esc(T("movedTip")(d.movedFrom))}</div>`:""}
    ${showLive?liveHTML("day"):""}
-   ${tip?`<div class="note-line">${esc(L(tip))}</div>`:""}
+   ${tip?`<div class="rm rm-tip note-line"><span class="rtag">${T("tagTip")}</span>${esc(L(tip))}</div>`:""}
    ${roadHTML(d)}
+   </section>
+   <section class="dsec dsec-plan"><h3 class="sech">${T("secPlan")}<small>${T("secPlanS")}</small></h3><div class="planbox">
    <div class="stackbar"><span>${T("stackHint")}</span><button data-expall="${items.every(x=>OPEN.has(x.s.id))?0:1}">${items.every(x=>OPEN.has(x.s.id))?T("collapseAll"):T("expandAll")}</button></div>
    <ol class="tl">${list}</ol>
    ${drv&&drv.back?`<div class="goback"><span class="go car">${esc(T("driveBack")(drv.back))}</span></div>`:""}
    ${(()=>{const g=planAll(d).filter(s=>state.gone[s.id]);return g.length?`<div class="gone"><span>${T("goneT")(g.length)}</span>${g.map(s=>`<button data-ungone="${s.id}">${emo(s)} ${esc(L(s.n))} ↩︎</button>`).join("")}</div>`:""})()}
-   ${formAt&&!formAt.editId&&formAt.slot===d.id&&!formAt.after?"":`<div class="addday"><button class="btn ghost" data-cadd="${d.id}|">${T("addMine")}</button></div>`}`;
+   ${formAt&&!formAt.editId&&formAt.slot===d.id&&!formAt.after?"":`<div class="addday"><button class="btn ghost" data-cadd="${d.id}|">${T("addMine")}</button></div>`}</div></section>`;
 }
 function renderVolcano(){
   const vd=volDayNum(),v=liveVS();
@@ -2258,7 +2322,7 @@ function renderStatic(){
   document.documentElement.lang=lang==="zh"?"zh-CN":"en";
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=T(el.dataset.i));
   document.querySelectorAll(".ftab").forEach(b=>b.setAttribute("aria-label",T("tool_"+b.dataset.tool)));
-  {const f=document.querySelector("#foldTab .ft");if(f)f.textContent=T(document.querySelector(".book").classList.contains("folded")?"foldOpen":"foldClose")}
+  {const f=document.querySelector("#foldTab .ft");if(f)f.textContent=T(location.hash==="#notes"?"foldClose":"foldOpen")}
   document.getElementById("heroSub").textContent=T("heroSub");
   document.getElementById("heroWhen").textContent=T("when");
   document.getElementById("notes").placeholder=T("ph");
@@ -2664,26 +2728,35 @@ function goDay(then){const onDay=parseHash()==="day";if(!onDay)location.hash="#"
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-tool]");if(!b)return;
   const k=b.dataset.tool;
-  if(k==="sticker"){shuffleAlbum();return}
+  if(k==="sticker"){location.hash="#guide";return}
   if(k==="text"){location.hash="#notes";setTimeout(()=>{const t=document.getElementById("notes");t.scrollIntoView({block:"center",behavior:"smooth"});t.focus({preventScroll:true})},120);return}
   if(k==="map"){goDay(()=>document.getElementById("mapBox").scrollIntoView({block:"center",behavior:"smooth"}));return}
 });
 /* album page stays in view while the itinerary scrolls; if taller than the window, pin its bottom instead */
 const albumIn=document.getElementById("albumIn");
 const book=document.querySelector(".book"),foldTab=document.getElementById("foldTab");
-let folded=localStorage.getItem("trip-album")!=="open";
-function paintFold(){
-  book.classList.toggle("folded",folded);
-  foldTab.setAttribute("aria-expanded",String(!folded));
-  foldTab.querySelector(".ft").textContent=T(folded?"foldOpen":"foldClose");
-  document.getElementById("albumPage").setAttribute("aria-hidden",String(folded));
-}
+let folded=true,flipBack="#";
+const pageL=document.querySelector(".page.left");
+const onNotes=()=>location.hash==="#notes";
 const refitMaps=()=>{try{MAP&&MAP.invalidateSize();VMAP&&VMAP.invalidateSize()}catch(e){}};
+function paintFold(){
+  book.classList.add("folded");
+  const n=onNotes();
+  foldTab.classList.toggle("torn",n);
+  foldTab.setAttribute("aria-controls","view-notes");
+  foldTab.setAttribute("aria-expanded",String(n));
+  foldTab.querySelector(".ft").textContent=T(n?"foldClose":"foldOpen");
+}
 foldTab.addEventListener("click",()=>{
-  folded=!folded;try{localStorage.setItem("trip-album",folded?"closed":"open")}catch(e){}
-  paintFold();
-  let n=0;const t=setInterval(()=>{refitMaps();if(++n>16){clearInterval(t);fitAlbum()}},90);
+  const n=onNotes();
+  if(!n)flipBack=location.hash||"#";
+  const go=()=>{location.hash=n?flipBack:"#notes"};
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){go();return}
+  pageL.classList.remove("flip-in");pageL.classList.add("flip-out");
+  setTimeout(()=>{go();pageL.classList.remove("flip-out");void pageL.offsetWidth;pageL.classList.add("flip-in");
+    setTimeout(()=>{pageL.classList.remove("flip-in");refitMaps()},480)},380);
 });
+window.addEventListener("hashchange",paintFold);
 paintFold();
 function fitAlbum(){albumIn.style.top=Math.min(18,window.innerHeight-albumIn.offsetHeight-90)+"px"}
 if(window.ResizeObserver)new ResizeObserver(fitAlbum).observe(albumIn);
